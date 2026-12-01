@@ -19,6 +19,14 @@
     "message": "Dicas e truques para administradores de servidores",
     "description": "The generated-index page description for category 'Admin Tips' in sidebar 'docSidebar'"
   },
+  "sidebar.docSidebar.category.Dataset Examples": {
+    "message": "Exemplos de conjunto de dados",
+    "description": "The label for category 'Dataset Examples' in sidebar 'docSidebar'"
+  },
+  "sidebar.docSidebar.category.Dataset Examples.link.generated-index.description": {
+    "message": "Exemplos de definições de conjuntos de dados",
+    "description": "The generated-index page description for category 'Dataset Examples' in sidebar 'docSidebar'"
+  },
   "sidebar.docSidebar.category.Contributing": {
     "message": "Contribuição",
     "description": "The label for category 'Contributing' in sidebar 'docSidebar'"

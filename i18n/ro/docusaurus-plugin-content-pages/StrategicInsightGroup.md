@@ -1,6 +1,6 @@
 #  ERDDAP - Strategic Insight Group
 
-Acest document este construit folosind pagini GitHub. Pentru a propune modificări ale documentului, consultați GitHub [fișier sursă](https://github.com/ERDDAP/erddap/blob/main/documentation/src/pages/StrategicInsightGroup.md) .
+Acest document este construit folosind pagini GitHub. Pentru a propune modificări ale documentului, consultați GitHub [fișier sursă](https://github.com/ERDDAP/erddap.github.io/blob/main/src/pages/StrategicInsightGroup.md) .
 
 ## Context{#background} 
  ERDDAP este un server de date științifice care oferă utilizatorilor o modalitate simplă, coerentă de a descărca subseturi de seturi de date științifice în formate de fișiere comune și de a face grafice și hărți. ERDDAP este Free and Open Source Software (FOS) iniţial dezvoltat la National Oceanic and Atmospheric Administration   ( NOAA ) Serviciul național pentru pescuit marin ( NMFS ) Southwest Fisheries Science Center ( SWFSC ) Divizia de cercetare în domeniul mediului ( ERD ) .
@@ -21,25 +21,25 @@ Pentru a ajuta ghid ERDDAP progresul și interacțiunea cu lumea globală ERDDAP
 ##  ERDDAP Perspectivă{#erddap-outlook} 
 ă ERDDAP comunitatea continuă să crească și este mai viguroasă decât oricând. Dezvoltarea ERDDAP -SIG oferă o oportunitate clară de a asigura susţinerea, creşterea şi dezvoltarea continuă a ERDDAP și să cultive impulsul ERDDAP a creat în comunitatea de gestionare a datelor în ultimul deceniu.
 
-## Apendicele A. Membrii SIG (din august 2024)  {#appendix-a--sig-members-as-of-august-2024} 
-* Mathew Biddle - NOAA /NOS/US IOOS (copreşedinte) 
-* Eugene Burger - NOAA /OAR/PMEL
+## Apendicele A. Membrii SIG (din mai 2026)  {#appendix-a--sig-members} 
+* Mathew Biddle - NOAA/NOS/US IOOS   (copreşedinte) 
+* Eugene Burger - NOAA/OAR/PMEL 
 * Seth Champagne - Laboratorul Naval de Cercetare U.S.
 * Conor Delaney - EMODnet (Observarea marină europeană Rețea de date) 
-* Chris John - NOAA / NMFS / SWFSC / ERD , MNE
-* Roy Mendelssohn - NOAA / NMFS / SWFSC / ERD 
-* Heather Nicholas - NOAA / NMFS / SWFSC 
-* Kevin O - NOAA /OAR/PMEL, UW/CIOCES (copreşedinte) 
+* Chris John - NOAA/NMFS/SWFSC/ERD , MNE
+* Roy Mendelssohn - NOAA/NMFS/SWFSC/ERD 
+* Heather Nicholas - NOAA/NMFS/SWFSC 
+* Kevin O - GOOS/WMO   (copreşedinte) 
 * Shane St Savage - Stiinta datelor Axiom
-* Micah Wengren - NOAA /NOS/US IOOS
+* Micah Wengren - NOAA/NOS/US IOOS 
 
 ### Fosti membri{#former-members} 
 * Filipe Fernandes - (SECOORA/IOOS)  
-* Toby Garfield - NOAA / NMFS / SWFSC / ERD   (Pensionat) 
+* Toby Garfield - NOAA/NMFS/SWFSC/ERD   (Pensionat) 
 * Alex Kerney - Golf of Maine Research Institute
 * Dale Robinson - NESDIS/CoastWatch, UCS/CIMEAS
 * Bob Simons - Creatorul ERDDAP   (Pensionat) 
 
 ---
 
-Acest document este construit folosind pagini GitHub. Pentru a propune modificări ale documentului, editați fișierul sursă GitHub la [https://github.com/ERDDAP/erddap/edit/main/documentation/src/pages/StrategicInsightGroup.md](https://github.com/ERDDAP/erddap/edit/main/documentation/src/pages/StrategicInsightGroup.md) 
+Acest document este construit folosind pagini GitHub. Pentru a propune modificări ale documentului, editați fișierul sursă GitHub la [ https://github.com/ERDDAP/erddap.github.io/blob/main/src/pages/StrategicInsightGroup.md ](https://github.com/ERDDAP/erddap.github.io/blob/main/src/pages/StrategicInsightGroup.md) 

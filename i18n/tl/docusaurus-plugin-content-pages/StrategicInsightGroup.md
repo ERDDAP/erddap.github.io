@@ -1,6 +1,6 @@
 #  ERDDAP - Strategic Insight Group
 
-Itinayo ang dokumentong ito gamit ang mga pahinang GitHub. Upang magmungkahi ng mga pagbabago sa dokumento, tingnan ang GitHub [pinagmulang talaksan](https://github.com/ERDDAP/erddap/blob/main/documentation/src/pages/StrategicInsightGroup.md) .
+Itinayo ang dokumentong ito gamit ang mga pahinang GitHub. Upang magmungkahi ng mga pagbabago sa dokumento, tingnan ang GitHub [pinagmulang talaksan](https://github.com/ERDDAP/erddap.github.io/blob/main/src/pages/StrategicInsightGroup.md) .
 
 ## Pinagmulan{#background} 
  ERDDAP ay isang siyentipikong tagapagsilbi ng impormasyon na nagbibigay sa mga gumagamit ng simple, di - nagbabagong paraan ng pag - download ng mga subset ng grid at tabular na siyentipikong mga dataset sa karaniwang mga format ng file at paggawa ng mga graph at mapa. ERDDAP ay Malaya at Open Software (MGA FOS) orihinal na ginawa sa National Oceanic and Atmospheric Administration   ( NOAA ) Paglilingkod ng Pambansang Marine Fisheries ( NMFS ) Southwest Fisheries Science Center ( SWFSC ) Paghahati sa Pananaliksik sa Kapaligiran ( ERD ) .
@@ -21,25 +21,25 @@ Upang tumulong ERDDAP pagsulong at interaksiyon sa globo ERDDAP Sambayanan, Isan
 ##  ERDDAP pananaw{#erddap-outlook} 
 Ang ERDDAP Ang komunidad ay patuloy na lumalago at lalong masigla higit kailanman. Ang pag - unlad ng ERDDAP -SIG nagbibigay ng malinaw na pagkakataon upang matiyak ang patuloy na suporta, paglaki at pag-unlad ng ERDDAP at linangin ang momentum ERDDAP ay lumikha sa komunidad ng data management sa nakalipas na dekada.
 
-## Isang Appendix A. SIG Members (noong Agosto, 2024)  {#appendix-a--sig-members-as-of-august-2024} 
-* Mathew Biddle - NOAA /NOS/US IOOS (co-chair) 
-* Si Eugene Burger - NOAA /OAR/PMEL
+## Isang Appendix A. SIG Members (noong Mayo, 2026)  {#appendix-a--sig-members} 
+* Mathew Biddle - NOAA/NOS/US IOOS   (co-chair) 
+* Si Eugene Burger - NOAA/OAR/PMEL 
 * Si Set Champagne - Naval Research Laboratory ng Estados Unidos
 * Conor Delaney - EMODnet (Pagdiriwang ng mga Marine sa Europa Data Network) 
-* Chris John - NOAA / NMFS / SWFSC / ERD , MNE
-* Roy Mendelssohn - NOAA / NMFS / SWFSC / ERD 
-* Heather Nicholas - NOAA / NMFS / SWFSC 
-* Kevin OixiBrien - NOAA /OAR/PMEL, UW/CIOCES (co-chair) 
+* Chris John - NOAA/NMFS/SWFSC/ERD , MNE
+* Roy Mendelssohn - NOAA/NMFS/SWFSC/ERD 
+* Heather Nicholas - NOAA/NMFS/SWFSC 
+* Kevin OixiBrien - GOOS/WMO   (co-chair) 
 * Shane St Savage - Axiom Data Science
-* Mikas Wengren - NOAA /NOS/US IOOS
+* Mikas Wengren - NOAA/NOS/US IOOS 
 
 ### Dating mga Miyembro{#former-members} 
 * Filipe Fernandes - (SECOORA/IOOS)  
-* Si Toby Garfield - NOAA / NMFS / SWFSC / ERD   (Nagretiro) 
+* Si Toby Garfield - NOAA/NMFS/SWFSC/ERD   (Nagretiro) 
 * Alex Kerney - Gulpo ng Maine Research Institute
 * Si Dale Robinson - NESDIS/CastWatch, UCS/CIMEAS
 * Bob Simons - Maylalang ng ERDDAP   (Nagretiro) 
 
 ---
 
-Itinayo ang dokumentong ito gamit ang mga pahinang GitHub. Upang magmungkahi ng mga pagbabago sa dokumento, isaayos ang talaksan ng source sa GitHub [https://github.com/ERDDAP/erddap/edit/main/documentation/src/pages/StrategicInsightGroup.md](https://github.com/ERDDAP/erddap/edit/main/documentation/src/pages/StrategicInsightGroup.md) 
+Itinayo ang dokumentong ito gamit ang mga pahinang GitHub. Upang magmungkahi ng mga pagbabago sa dokumento, isaayos ang talaksan ng source sa GitHub [ https://github.com/ERDDAP/erddap.github.io/blob/main/src/pages/StrategicInsightGroup.md ](https://github.com/ERDDAP/erddap.github.io/blob/main/src/pages/StrategicInsightGroup.md) 

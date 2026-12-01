@@ -1,6 +1,6 @@
 #  ERDDAP Strateginen Insight Group
 
-Tämä asiakirja on rakennettu GitHub-sivuilla. Jos haluat tehdä muutoksia asiakirjaan, katso GitHub. [Lähde tiedosto](https://github.com/ERDDAP/erddap/blob/main/documentation/src/pages/StrategicInsightGroup.md) .
+Tämä asiakirja on rakennettu GitHub-sivuilla. Jos haluat tehdä muutoksia asiakirjaan, katso GitHub. [Lähde tiedosto](https://github.com/ERDDAP/erddap.github.io/blob/main/src/pages/StrategicInsightGroup.md) .
 
 ## Taustalla{#background} 
  ERDDAP Se on tieteellinen tietopalvelin, joka antaa käyttäjille yksinkertaisen ja johdonmukaisen tavan ladata verkko- ja tabulaarisia tieteellisiä tietoaineistoja yhteisissä tiedostomuodoissa ja tehdä kaavioita ja karttoja. ERDDAP Free and Open Source -ohjelmisto (FOSS) alun perin kehitetty National Oceanic and Atmospheric Administration   ( NOAA ) Kansallinen merikalastuspalvelu ( NMFS ) Southwest Fisheries Science Center Näytä tarkat tiedot ( SWFSC ) Ympäristötutkimusyksikkö ( ERD ) .
@@ -21,25 +21,25 @@ Auta opastamaan ERDDAP Vuorovaikutus ja vuorovaikutus maailman kanssa ERDDAP Yht
 ##  ERDDAP Näkymät{#erddap-outlook} 
 The ERDDAP Yhteisö kasvaa ja on vahvempi kuin koskaan. Kehityksen ERDDAP SIG tarjoaa selkeän mahdollisuuden varmistaa jatkuvan tuen, kasvun ja kehityksen ERDDAP ja viljellä vauhtia ERDDAP tietohallintoyhteisössä viime vuosikymmenen aikana.
 
-## A. SIG jäsenet (Elokuussa 2024)  {#appendix-a--sig-members-as-of-august-2024} 
-* Maw Biddle Näytä tarkat tiedot - NOAA NOS/US IOOS (co-chair) 
-* Eugene Burger - NOAA Lähde/PMEL
+## A. SIG jäsenet (toukokuussa 2026)  {#appendix-a--sig-members} 
+* Maw Biddle Näytä tarkat tiedot - NOAA/NOS/US IOOS   (co-chair) 
+* Eugene Burger - NOAA/OAR/PMEL 
 * Seitsemän samppanjaa Yhdysvaltain laivaston tutkimuslaboratorio
 * Conor Delaney - EMODnet (käytetty) (Euroopan merien tarkkailu Tietoverkko) 
-* Chris John - NOAA // NMFS // SWFSC // ERD MNE
-* Roy Mendelssohn (käytetty) NOAA // NMFS // SWFSC // ERD 
-* Pääosat Nicholas - NOAA // NMFS // SWFSC 
-* Kevin O'Brien - NOAA OAR/PMEL, UW/CIOCES (co-chair) 
+* Chris John - NOAA/NMFS/SWFSC/ERD MNE
+* Roy Mendelssohn (käytetty) NOAA/NMFS/SWFSC/ERD 
+* Pääosat Nicholas - NOAA/NMFS/SWFSC 
+* Kevin O'Brien - GOOS/WMO   (co-chair) 
 * Shane St Savage - Axiom Data Science (käytetty)
-* Micah Wengren - NOAA NOS/US IOOS
+* Micah Wengren - NOAA/NOS/US IOOS 
 
 ### Entiset jäsenet{#former-members} 
 * Filippiinit - (SECOOOORA/IOOS)  
-* Pääosat Garfield - NOAA // NMFS // SWFSC // ERD   (Eläkkeellä) 
+* Pääosat Garfield - NOAA/NMFS/SWFSC/ERD   (Eläkkeellä) 
 * Alex Kerney, Maine Research Instituten lahden
 * Dale Robinson NESDIS/CoastWatch, UCS/CIMEAS
 * Bob Simons - Luoja ERDDAP   (Eläkkeellä) 
 
 ---
 
-Tämä asiakirja on rakennettu GitHub-sivuilla. Ehdottaa muutoksia asiakirjaan, muokkaa GitHub lähdetiedostoa [https://github.com/ERDDAP/erddap/edit/main/documentation/src/pages/StrategicInsightGroup.md](https://github.com/ERDDAP/erddap/edit/main/documentation/src/pages/StrategicInsightGroup.md) 
+Tämä asiakirja on rakennettu GitHub-sivuilla. Ehdottaa muutoksia asiakirjaan, muokkaa GitHub lähdetiedostoa [ https://github.com/ERDDAP/erddap.github.io/blob/main/src/pages/StrategicInsightGroup.md ](https://github.com/ERDDAP/erddap.github.io/blob/main/src/pages/StrategicInsightGroup.md) 

@@ -1,6 +1,6 @@
 #  ERDDAP Стратегическая аналитическая группа
 
-Этот документ построен с использованием страниц GitHub. Предложить изменения в документ см. GitHub [исходный файл](https://github.com/ERDDAP/erddap/blob/main/documentation/src/pages/StrategicInsightGroup.md) .
+Этот документ построен с использованием страниц GitHub. Предложить изменения в документ см. GitHub [исходный файл](https://github.com/ERDDAP/erddap.github.io/blob/main/src/pages/StrategicInsightGroup.md) .
 
 ## Предыстория{#background} 
  ERDDAP Это сервер научных данных, который предоставляет пользователям простой и последовательный способ загрузки подмножеств сетчатых и табличных научных наборов данных в общих форматах файлов и создания графиков и карт. ERDDAP Свободное и открытое программное обеспечение (Фосс) Первоначально разработанный в National Oceanic and Atmospheric Administration   ( NOAA ) Национальная служба морского рыболовства ( NMFS ) Юго-западный научный центр рыболовства ( SWFSC ) Отдел экологических исследований ( ERD ) .
@@ -21,25 +21,25 @@
 ##  ERDDAP прогноз{#erddap-outlook} 
 The ERDDAP Общество продолжает расти и становится более энергичным, чем когда-либо. Развитие этого ERDDAP SIG предоставляет четкую возможность обеспечить постоянную поддержку, рост и развитие. ERDDAP и развивать импульс ERDDAP За последнее десятилетие в сообществе управления данными было создано
 
-## Приложение А. Члены СИГ (по состоянию на август 2024 года)  {#appendix-a--sig-members-as-of-august-2024} 
-* Мэтью Биддл - NOAA /NOS/US IOOS (сопредседатель) 
-* Юджин Бургер - NOAA /OAR/PMEL
+## Приложение А. Члены СИГ (По состоянию на май 2026 года)  {#appendix-a--sig-members} 
+* Мэтью Биддл - NOAA/NOS/US IOOS   (сопредседатель) 
+* Юджин Бургер - NOAA/OAR/PMEL 
 * Сет Шампань Военно-морская исследовательская лаборатория США
 * Конор Делани - EMODnet (Европейское морское наблюдение Сеть Data Network) 
-* Крис Джон - NOAA / NMFS / SWFSC / ERD МНЕ
-* Рой Мендельсон - NOAA / NMFS / SWFSC / ERD 
-* Хизер Николас - NOAA / NMFS / SWFSC 
-* Кевин О’Брайен - NOAA /OAR/PMEL, UW/CIOCES (сопредседатель) 
+* Крис Джон - NOAA/NMFS/SWFSC/ERD МНЕ
+* Рой Мендельсон - NOAA/NMFS/SWFSC/ERD 
+* Хизер Николас - NOAA/NMFS/SWFSC 
+* Кевин О’Брайен - GOOS/WMO   (сопредседатель) 
 * Шейн Сент-Сэвидж - Axiom Data Science
-* Мика Венгрен - NOAA /NOS/US IOOS
+* Мика Венгрен - NOAA/NOS/US IOOS 
 
 ### Бывшие члены{#former-members} 
 * Филипе Фернандес - (SECOORA/IOOS)  
-* Тоби Гарфилд - NOAA / NMFS / SWFSC / ERD   (пенсионер) 
+* Тоби Гарфилд - NOAA/NMFS/SWFSC/ERD   (пенсионер) 
 * Алекс Керни - Научно-исследовательский институт залива Мэн
 * Дейл Робинсон - NESDIS/CoastWatch, UCS/CIMEAS
 * Боб Саймонс - создатель ERDDAP   (пенсионер) 
 
 ---
 
-Этот документ построен с использованием страниц GitHub. Чтобы предложить изменения в документе, отредактируйте исходный файл GitHub [https://github.com/ERDDAP/erddap/edit/main/documentation/src/pages/StrategicInsightGroup.md](https://github.com/ERDDAP/erddap/edit/main/documentation/src/pages/StrategicInsightGroup.md) 
+Этот документ построен с использованием страниц GitHub. Чтобы предложить изменения в документе, отредактируйте исходный файл GitHub [ https://github.com/ERDDAP/erddap.github.io/blob/main/src/pages/StrategicInsightGroup.md ](https://github.com/ERDDAP/erddap.github.io/blob/main/src/pages/StrategicInsightGroup.md) 

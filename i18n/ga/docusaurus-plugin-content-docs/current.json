@@ -19,6 +19,14 @@
     "message": "Tip agus scríobhaithe trick do riarthóirí freastalaí",
     "description": "The generated-index page description for category 'Admin Tips' in sidebar 'docSidebar'"
   },
+  "sidebar.docSidebar.category.Dataset Examples": {
+    "message": "Samplaí tacar sonraí",
+    "description": "The label for category 'Dataset Examples' in sidebar 'docSidebar'"
+  },
+  "sidebar.docSidebar.category.Dataset Examples.link.generated-index.description": {
+    "message": "Samplaí de sainmhínithe tacar sonraí",
+    "description": "The generated-index page description for category 'Dataset Examples' in sidebar 'docSidebar'"
+  },
   "sidebar.docSidebar.category.Contributing": {
     "message": "Ag cur",
     "description": "The label for category 'Contributing' in sidebar 'docSidebar'"

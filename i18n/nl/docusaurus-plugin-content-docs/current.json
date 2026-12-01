@@ -19,6 +19,14 @@
     "message": "Tip- en trucwrite-ups voor serverbeheerders",
     "description": "The generated-index page description for category 'Admin Tips' in sidebar 'docSidebar'"
   },
+  "sidebar.docSidebar.category.Dataset Examples": {
+    "message": "Dataset Voorbeelden",
+    "description": "The label for category 'Dataset Examples' in sidebar 'docSidebar'"
+  },
+  "sidebar.docSidebar.category.Dataset Examples.link.generated-index.description": {
+    "message": "Voorbeelden van datasetdefinities",
+    "description": "The generated-index page description for category 'Dataset Examples' in sidebar 'docSidebar'"
+  },
   "sidebar.docSidebar.category.Contributing": {
     "message": "Bijdragen",
     "description": "The label for category 'Contributing' in sidebar 'docSidebar'"

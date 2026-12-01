@@ -1,6 +1,6 @@
 #  ERDDAP - Strategic Insight Group
 
-Ten dokument jest zbudowany przy użyciu stron GitHub. Aby zaproponować zmiany w dokumencie, zobacz GitHub [plik źródłowy](https://github.com/ERDDAP/erddap/blob/main/documentation/src/pages/StrategicInsightGroup.md) .
+Ten dokument jest zbudowany przy użyciu stron GitHub. Aby zaproponować zmiany w dokumencie, zobacz GitHub [plik źródłowy](https://github.com/ERDDAP/erddap.github.io/blob/main/src/pages/StrategicInsightGroup.md) .
 
 ## Kontekst{#background} 
  ERDDAP jest serwerem danych naukowych, który daje użytkownikom prosty, spójny sposób na pobieranie podzbiorów danych naukowych w formie podręcznej i tabelarycznej we wspólnych formatach plików oraz tworzenie wykresów i map. ERDDAP jest Programy Free i Open Source (FOSS) pierwotnie opracowany w National Oceanic and Atmospheric Administration   ( NOAA ) Krajowa Służba Rybołówstwa Morskiego ( NMFS ) Southwest Fisheries Science Center ( SWFSC ) Dział Badań nad Środowiskiem ( ERD ) .
@@ -21,25 +21,25 @@ Aby pomóc przewodnik ERDDAP postęp i interakcje z globalnym ERDDAP społeczno�
 ##  ERDDAP Prognozy{#erddap-outlook} 
 W ERDDAP Społeczność nadal rośnie i jest bardziej energiczna niż kiedykolwiek. Rozwój ERDDAP -SIG stanowi wyraźną okazję do zapewnienia stałego wsparcia, wzrostu i rozwoju ERDDAP i pielęgnować pęd ERDDAP stworzył w społeczności zarządzania danymi w ciągu ostatniej dekady.
 
-## Dodatek A. Członkowie SIG (od sierpnia 2024 r.)  {#appendix-a--sig-members-as-of-august-2024} 
-* Mathew Biddle - NOAA / NOS / US IOOS (fotel współosobowy) 
-* Eugene Burger - NOAA / OAR / PMEL
+## Dodatek A. Członkowie SIG (od maja 2026 r.)  {#appendix-a--sig-members} 
+* Mathew Biddle - NOAA/NOS/US IOOS   (fotel współosobowy) 
+* Eugene Burger - NOAA/OAR/PMEL 
 * Seth Szampan - U.S. Naval Research Laboratory
 * Conor Delaney - EMODnet (Europejska Obserwacja Morska Sieć danych) 
-* Chris John... NOAA / NMFS / SWFSC / ERD , MNE
-* Roy Mendelssohn - NOAA / NMFS / SWFSC / ERD 
-* Heather Nicholas - NOAA / NMFS / SWFSC 
-* Kevin O 'Brien - NOAA / OAR / PMEL, UW / CIOCES (fotel współosobowy) 
+* Chris John... NOAA/NMFS/SWFSC/ERD , MNE
+* Roy Mendelssohn - NOAA/NMFS/SWFSC/ERD 
+* Heather Nicholas - NOAA/NMFS/SWFSC 
+* Kevin O 'Brien - GOOS/WMO   (fotel współosobowy) 
 * Shane St Savage - Axiom Data Science
-* Micah Wengren - NOAA / NOS / US IOOS
+* Micah Wengren - NOAA/NOS/US IOOS 
 
 ### Byli członkowie{#former-members} 
 * Filipe Fernandes - (SECOORA / IOOS)  
-* Toby Garfield - NOAA / NMFS / SWFSC / ERD   (Emerytowany) 
+* Toby Garfield - NOAA/NMFS/SWFSC/ERD   (Emerytowany) 
 * Alex Kerney - Instytut Badań Zatoki Maine
 * Dale Robinson - NESDIS / CoastWatch, UCS / CIMEAS
 * Bob Simons - twórca ERDDAP   (Emerytowany) 
 
 ---
 
-Ten dokument jest zbudowany przy użyciu stron GitHub. Aby zaproponować zmiany w dokumencie, edytuj plik źródłowy GitHub pod adresem [https://github.com/ERDDAP/erddap/edit/main/documentation/src/pages/StrategicInsightGroup.md](https://github.com/ERDDAP/erddap/edit/main/documentation/src/pages/StrategicInsightGroup.md) 
+Ten dokument jest zbudowany przy użyciu stron GitHub. Aby zaproponować zmiany w dokumencie, edytuj plik źródłowy GitHub pod adresem [ https://github.com/ERDDAP/erddap.github.io/blob/main/src/pages/StrategicInsightGroup.md ](https://github.com/ERDDAP/erddap.github.io/blob/main/src/pages/StrategicInsightGroup.md) 

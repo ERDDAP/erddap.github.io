@@ -63,10 +63,6 @@
     "message": "Breadcrumbs",
     "description": "The ARIA label for the breadcrumbs"
   },
-  "theme.docs.DocCard.categoryDescription.plurals": {
-    "message": "1 elem|{count}Termékek",
-    "description": "The default description for a category card in the generated index about how many items this category includes"
-  },
   "theme.docs.paginator.navAriaLabel": {
     "message": "Docs oldalak",
     "description": "The ARIA label for the docs pagination"
@@ -110,10 +106,6 @@
     "message": "Edit ezt az oldalt",
     "description": "The link label to edit the current page"
   },
-  "theme.common.headingLinkTitle": {
-    "message": "Közvetlen kapcsolat{heading}",
-    "description": "Title for link to heading"
-  },
   "theme.lastUpdated.atDate": {
     "message": "tovább{date}",
     "description": "The words used to describe on which date a page has been last updated"
@@ -126,13 +118,17 @@
     "message": "Utolsó frissítés{atDate}{byUser}",
     "description": "The sentence used to display when a page has been last updated, and by who"
   },
-  "theme.navbar.mobileVersionsDropdown.label": {
-    "message": "Verziók",
-    "description": "The label for the navbar versions dropdown on mobile view"
+  "theme.common.headingLinkTitle": {
+    "message": "Közvetlen kapcsolat{heading}",
+    "description": "Title for link to heading"
   },
   "theme.NotFound.title": {
     "message": "Nem talált oldal",
     "description": "The title of the 404 page"
+  },
+  "theme.navbar.mobileVersionsDropdown.label": {
+    "message": "Verziók",
+    "description": "The label for the navbar versions dropdown on mobile view"
   },
   "theme.tags.tagsListLabel": {
     "message": "Tagok:",
@@ -162,14 +158,6 @@
     "message": "figyelmeztetés",
     "description": "The default label used for the Warning admonition (:::warning)"
   },
-  "theme.AnnouncementBar.closeButtonAriaLabel": {
-    "message": "Bezárás",
-    "description": "The ARIA label for close button of announcement bar"
-  },
-  "theme.blog.sidebar.navAriaLabel": {
-    "message": "Blog a közelmúltban közzétett navigáció",
-    "description": "The ARIA label for recent posts in the blog sidebar"
-  },
   "theme.DocSidebarItem.expandCategoryAriaLabel": {
     "message": "Expand oldalbar kategória \"...\"{label}\"...\"",
     "description": "The ARIA label to expand the sidebar category"
@@ -182,14 +170,6 @@
     "message": "(új fülbe kerül)",
     "description": "The ARIA label for the external link icon"
   },
-  "theme.NavBar.navAriaLabel": {
-    "message": "Főoldal",
-    "description": "The ARIA label for the main navigation"
-  },
-  "theme.navbar.mobileLanguageDropdown.label": {
-    "message": "Nyelvek",
-    "description": "The label for the mobile language switcher dropdown"
-  },
   "theme.NotFound.p1": {
     "message": "Nem találtuk meg, amit kerestünk.",
     "description": "The first paragraph of the 404 page"
@@ -197,6 +177,14 @@
   "theme.NotFound.p2": {
     "message": "Kérjük, vegye fel a kapcsolatot a webhely tulajdonosával, amely az eredeti URL-hez kapcsolódik, és hagyja, hogy ismerje meg a kapcsolatát.",
     "description": "The 2nd paragraph of the 404 page"
+  },
+  "theme.NavBar.navAriaLabel": {
+    "message": "Főoldal",
+    "description": "The ARIA label for the main navigation"
+  },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "Nyelvek",
+    "description": "The label for the mobile language switcher dropdown"
   },
   "theme.TOCCollapsible.toggleButtonLabel": {
     "message": "Ezen az oldalon",
@@ -234,18 +222,6 @@
     "message": "Kezdőlap",
     "description": "The ARIA label for the home page in the breadcrumbs"
   },
-  "theme.docs.sidebar.collapseButtonTitle": {
-    "message": "Összeomlás oldalbar",
-    "description": "The title attribute for collapse button of doc sidebar"
-  },
-  "theme.docs.sidebar.collapseButtonAriaLabel": {
-    "message": "Összeomlás oldalbar",
-    "description": "The title attribute for collapse button of doc sidebar"
-  },
-  "theme.docs.sidebar.navAriaLabel": {
-    "message": "Docs oldalbar",
-    "description": "The ARIA label for the sidebar navigation"
-  },
   "theme.docs.sidebar.closeSidebarButtonAriaLabel": {
     "message": "Közeli navigációs bár",
     "description": "The ARIA label for close button of mobile sidebar"
@@ -258,6 +234,10 @@
     "message": "Toggle navigációs bár",
     "description": "The ARIA label for hamburger menu button of mobile navigation"
   },
+  "theme.blog.sidebar.navAriaLabel": {
+    "message": "Blog a közelmúltban közzétett navigáció",
+    "description": "The ARIA label for recent posts in the blog sidebar"
+  },
   "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
     "message": "Bővítse meg a lemaradást",
     "description": "The ARIA label of the button to expand the mobile dropdown navbar item"
@@ -265,6 +245,14 @@
   "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
     "message": "Összeomlik a leesés",
     "description": "The ARIA label of the button to collapse the mobile dropdown navbar item"
+  },
+  "theme.docs.sidebar.collapseButtonTitle": {
+    "message": "Összeomlás oldalbar",
+    "description": "The title attribute for collapse button of doc sidebar"
+  },
+  "theme.docs.sidebar.collapseButtonAriaLabel": {
+    "message": "Összeomlás oldalbar",
+    "description": "The title attribute for collapse button of doc sidebar"
   },
   "theme.docs.sidebar.expandButtonTitle": {
     "message": "Expand oldalbar",
@@ -274,21 +262,9 @@
     "message": "Expand oldalbar",
     "description": "The ARIA label and title attribute for expand button of doc sidebar"
   },
-  "theme.SearchBar.noResultsText": {
-    "message": "Nincs eredmény"
-  },
-  "theme.SearchBar.seeAllOutsideContext": {
-    "message": "Lásd az összes eredményt kívül \"{context}\""
-  },
-  "theme.SearchBar.searchInContext": {
-    "message": "Lásd az összes eredményt \"{context}\""
-  },
-  "theme.SearchBar.seeAll": {
-    "message": "Lásd az összes eredményt"
-  },
-  "theme.SearchBar.label": {
-    "message": "Keresés",
-    "description": "The ARIA label and placeholder for search button"
+  "theme.docs.sidebar.navAriaLabel": {
+    "message": "Docs oldalbar",
+    "description": "The ARIA label for the sidebar navigation"
   },
   "theme.SearchPage.existingResultsTitle": {
     "message": "Keresési eredmények \"{query}\"",
@@ -308,6 +284,22 @@
   "theme.SearchPage.noResultsText": {
     "message": "Nincsenek dokumentumok",
     "description": "The paragraph for empty search result"
+  },
+  "theme.SearchBar.noResultsText": {
+    "message": "Nincs eredmény"
+  },
+  "theme.SearchBar.seeAllOutsideContext": {
+    "message": "Lásd az összes eredményt kívül \"{context}\""
+  },
+  "theme.SearchBar.searchInContext": {
+    "message": "Lásd az összes eredményt \"{context}\""
+  },
+  "theme.SearchBar.seeAll": {
+    "message": "Lásd az összes eredményt"
+  },
+  "theme.SearchBar.label": {
+    "message": "Keresés",
+    "description": "The ARIA label and placeholder for search button"
   },
   "theme.blog.post.plurals": {
     "message": "Egy hozzászólás|{count}Hozzászólások",
@@ -348,6 +340,10 @@
   "theme.contentVisibility.draftBanner.message": {
     "message": "Ez az oldal egy tervezet. Csak a devben lesz látható, és kizárják a termelés építését.",
     "description": "The draft content banner message"
+  },
+  "theme.docs.DocCard.categoryDescription.plurals": {
+    "message": "1 elem|{count}Termékek",
+    "description": "The default description for a category card in the generated index about how many items this category includes"
   },
   "theme.ErrorPageContent.tryAgain": {
     "message": "Próbálj újra",

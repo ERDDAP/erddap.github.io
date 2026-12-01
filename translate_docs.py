@@ -22,6 +22,7 @@ markdown_formatting_line_start = [
     "#### ",
     "##### ",
     "###### ",
+    ":::",
 ]
 
 markdown_formatting_preserve_preceding_whitespace = [
@@ -78,6 +79,8 @@ dont_translate_strings = [
     "\"&amp;units=...\"",
     "\"&C;\"",
     "\"&micro;\"", # otherwise it is often dropped from the translation.   Only used in one place
+    "\"\_AsATable\"",
+    "\"\_global\"",
     # in messages.xml.
     "\"BLANK\"",
     "\"c/s\"",
@@ -144,7 +147,15 @@ dont_translate_strings = [
     "'*'",
     "'^'",
     "'='",
+    "\\u20AC",
     # <kbd> was here
+
+    # Affiliation abbreviations from the StrategicInsightGroup page.
+    "GOOS/WMO",
+    "NOAA/NOS/US IOOS",
+    "NOAA/OAR/PMEL",
+    "NOAA/NMFS/SWFSC/ERD",
+    "NOAA/NMFS/SWFSC",
 
     # All psuedo entities (used for param names, proper nouns, substitutions)
     #  MUST be here by themselves

@@ -19,6 +19,14 @@
     "message": "Vinkkejä ja temppuja palvelimen ylläpitäjille",
     "description": "The generated-index page description for category 'Admin Tips' in sidebar 'docSidebar'"
   },
+  "sidebar.docSidebar.category.Dataset Examples": {
+    "message": "Esimerkkejä datasta",
+    "description": "The label for category 'Dataset Examples' in sidebar 'docSidebar'"
+  },
+  "sidebar.docSidebar.category.Dataset Examples.link.generated-index.description": {
+    "message": "Esimerkkejä tietoaineiston määritelmistä",
+    "description": "The generated-index page description for category 'Dataset Examples' in sidebar 'docSidebar'"
+  },
   "sidebar.docSidebar.category.Contributing": {
     "message": "osallistuminen",
     "description": "The label for category 'Contributing' in sidebar 'docSidebar'"

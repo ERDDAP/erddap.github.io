@@ -19,6 +19,14 @@
     "message": "Tip ve hile sunucu yöneticileri için yazlar",
     "description": "The generated-index page description for category 'Admin Tips' in sidebar 'docSidebar'"
   },
+  "sidebar.docSidebar.category.Dataset Examples": {
+    "message": "Dataset Örnekleri",
+    "description": "The label for category 'Dataset Examples' in sidebar 'docSidebar'"
+  },
+  "sidebar.docSidebar.category.Dataset Examples.link.generated-index.description": {
+    "message": "Dataset tanımlarının örnekleri",
+    "description": "The generated-index page description for category 'Dataset Examples' in sidebar 'docSidebar'"
+  },
   "sidebar.docSidebar.category.Contributing": {
     "message": "katkıda bulunmak",
     "description": "The label for category 'Contributing' in sidebar 'docSidebar'"
