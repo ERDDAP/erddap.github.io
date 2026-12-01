@@ -41,7 +41,7 @@ The Deployment manifest manages the ERDDAP™ pod itself. We recommend using the
 As of November 2026, [v2.31.3](https://github.com/erddap/erddap/pkgs/container/erddap) was the latest version. It is wise to re-deploy occasionally to keep up with security vulnerabilities.
 :::
 
-In this configuration, we inject key environment variables to handle timezone settings, ensure Tomcat has the correct read/write permissions for the storage volume, and tell ERDDAP how to properly route URLs when sitting behind a Kubernetes Ingress. We also mount the PVC to `/erddapData` (the default `bigParentDirectory`). Since v2.31 the image entrypoint runs `chown -R` on `/usr/local/tomcat/content/erddap` and exits on failure, so the read-only ConfigMaps (`setup.xml`, `datasets.xml`) cannot be mounted there directly. Instead, a `copy-config` init container mounts the ConfigMaps under `/erddap-config` and copies both files into the `content/erddap` volume before the ERDDAP container starts.
+In this configuration, we inject key environment variables to handle timezone settings, ensure Tomcat has the correct read/write permissions for the storage volume, and tell ERDDAP™ how to properly route URLs when sitting behind a Kubernetes Ingress. We also mount the PVC to `/erddapData` (the default `bigParentDirectory`). Since v2.31 the image entrypoint runs `chown -R` on `/usr/local/tomcat/content/erddap` and exits on failure, so the read-only ConfigMaps (`setup.xml`, `datasets.xml`) cannot be mounted there directly. Instead, a `copy-config` init container mounts the ConfigMaps under `/erddap-config` and copies both files into the `content/erddap` volume before the ERDDAP container starts.
 
 Create a file named `deployment.yaml`:
 
