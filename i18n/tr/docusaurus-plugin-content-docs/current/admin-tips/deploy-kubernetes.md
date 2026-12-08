@@ -38,10 +38,10 @@ spec:
 Deployment ortaya çıkıyor ERDDAP™ pod'un kendisi. Resmi erddap/erddap Docker imajını uzun vadeli destekle kullanmayı tavsiye ederiz.
 
 :::Bilgi bilgi
-2026 Mayıs itibariyle, [v2.30.00.0](https://github.com/erddap/erddap/pkgs/container/erddap/779906687?tag=v2.30.0) En son versiyondu. Bazen güvenlik açıklarını tutmak için yeniden çalışmak akıllıcadır.
+2026 Kasım itibariyle, [v2.31.31.31.3](https://github.com/erddap/erddap/pkgs/container/erddap) En son versiyondu. Bazen güvenlik açıklarını tutmak için yeniden çalışmak akıllıcadır.
 :::
 
-Bu yapılandırmada, zaman bölgesi ayarlarını ele almak için önemli çevresel değişkenleri enjekte ediyoruz, Tomcat'ın depolama hacmi için doğru okuma / yazma iznine sahip olmasını ve depolama hacmine ilişkin bilgilerine sahip olmasını sağlayın. ERDDAP™ Bir Kubernetes İngress arkasında otururken URL'leri nasıl doğru bir şekilde rotalayın. Ayrıca PVC'yi PVC'yi de aktık `/erddapData`   (varsayılan varsayılan `Büyük Parent Yönetmeny` ) enjekte etmek için datasets.xml ve kurulum.xml into `/usr/local/tomcat/content/erddap` .
+Bu yapılandırmada, zaman bölgesi ayarlarını ele almak için önemli çevresel değişkenleri enjekte ediyoruz, Tomcat'ın depolama hacmi için doğru okuma / yazma iznine sahip olmasını ve depolama hacmine ilişkin bilgilerine sahip olmasını sağlayın. ERDDAP™ Bir Kubernetes İngress arkasında otururken URL'leri nasıl doğru bir şekilde rotalayın. Ayrıca PVC'yi PVC'yi de aktık `/erddapData`   (varsayılan varsayılan `Büyük Parent Yönetmeny` ) . v2.31'den bu yana görüntü giriş noktası çalışır ` ch` Onda `/usr/local/tomcat/content/erddap` Başarısızlık üzerine çıkıyor, bu yüzden okuma-sadece ConfigMaps ( `Kurulum.xml` , ` datasets.xml ` ) Doğrudan oraya monte edilemez. Bunun yerine, bir `kopya- yapılandırılmış` Init konteyner, ConfigMaps'i altüst eder `/erddap- yapılandırılmış` Ve hem dosyaları hem de kopyalar `İçerik/erddap` Daha önce hacim ERDDAP konteyner başlar.
 
 Create a file named Create a file name `Dağıtım.ya ml` :
 
@@ -60,9 +60,26 @@ spec:
       labels:
         app: erddap
     spec:
+      initContainers:
+      - name: copy-config
+        image: ghcr.io/erddap/erddap:v2.31.3
+        command:
+          - /bin/sh
+          - -c
+          - cp /erddap-config/setup/setup.xml /erddap-config/datasets/datasets.xml /usr/local/tomcat/content/erddap/
+        volumeMounts:
+        - name: erddap-storage
+          mountPath: /usr/local/tomcat/content/erddap
+          subPath: config
+        - name: setup-xml
+          mountPath: /erddap-config/setup
+          readOnly: true
+        - name: datasets-xml
+          mountPath: /erddap-config/datasets
+          readOnly: true
       containers:
       - name: erddap
-        image: ghcr.io/erddap/erddap:v2.30.0
+        image: ghcr.io/erddap/erddap:v2.31.3
         imagePullPolicy: "Always"
         ports:
         - name: http
@@ -120,6 +137,12 @@ spec:
       - name: erddap-storage
         persistentVolumeClaim:
           claimName: erddap-pvc
+      - name: setup-xml
+        configMap: 
+          name: setup-xml
+      - name: datasets-xml
+        configMap:
+          name: datasets-xml
 ```
 -  **TZ** : Tomcat sunucusu için zaman bölgesi ayarlar ve ERDDAP™ loglar.
 

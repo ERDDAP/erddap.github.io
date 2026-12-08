@@ -38,10 +38,10 @@ spec:
 Het Deployment manifest beheert de ERDDAP™ Pod zelf. Wij raden het gebruik van de officiële erddap/erdap Docker afbeelding met langdurige ondersteuning.
 
 :::info
-Vanaf mei 2026, [v2.30.0](https://github.com/erddap/erddap/pkgs/container/erddap/779906687?tag=v2.30.0) was de laatste versie. Het is verstandig om af en toe opnieuw in te zetten om de beveiligingskwetsbaarheden bij te houden.
+Vanaf november 2026, [v2.31.3](https://github.com/erddap/erddap/pkgs/container/erddap) was de laatste versie. Het is verstandig om af en toe opnieuw in te zetten om de beveiligingskwetsbaarheden bij te houden.
 :::
 
-In deze configuratie injecteren we belangrijke omgevingsvariabelen om tijdzone-instellingen te verwerken, ervoor te zorgen dat Tomcat de juiste lees-/schrijfrechten heeft voor het opslagvolume, en te vertellen ERDDAP™ hoe u URL's correct kunt routeren als u achter een Kubernetes-ingang zit. We monteren ook het PVC op `/erdapData`   (de standaard `bigParentDirectory` ) om de datasets.xml en setup.xml in `/usr/local/tomcat/content/erdap` .
+In deze configuratie injecteren we belangrijke omgevingsvariabelen om tijdzone-instellingen te verwerken, ervoor te zorgen dat Tomcat de juiste lees-/schrijfrechten heeft voor het opslagvolume, en te vertellen ERDDAP™ hoe u URL's correct kunt routeren als u achter een Kubernetes-ingang zit. We monteren ook het PVC op `/erdapData`   (de standaard `bigParentDirectory` ) . Sinds v2.31 draait het ingangspunt van de afbeelding `clown -R` op `/usr/local/tomcat/content/erdap` en verlaat bij storing, dus de alleen-lezen configuratiemaps ( `setup.xml` , ` datasets.xml ` ) kan daar niet direct worden gemonteerd. In plaats daarvan `kopiëren-config` init container koppelt de configuratiemaps onder `/erddap-config` en kopieert beide bestanden in de `inhoud/erdap` volume vóór de ERDDAP container begint.
 
 Een bestand aanmaken met de naam `implementation.yaml` :
 
@@ -60,9 +60,26 @@ spec:
       labels:
         app: erddap
     spec:
+      initContainers:
+      - name: copy-config
+        image: ghcr.io/erddap/erddap:v2.31.3
+        command:
+          - /bin/sh
+          - -c
+          - cp /erddap-config/setup/setup.xml /erddap-config/datasets/datasets.xml /usr/local/tomcat/content/erddap/
+        volumeMounts:
+        - name: erddap-storage
+          mountPath: /usr/local/tomcat/content/erddap
+          subPath: config
+        - name: setup-xml
+          mountPath: /erddap-config/setup
+          readOnly: true
+        - name: datasets-xml
+          mountPath: /erddap-config/datasets
+          readOnly: true
       containers:
       - name: erddap
-        image: ghcr.io/erddap/erddap:v2.30.0
+        image: ghcr.io/erddap/erddap:v2.31.3
         imagePullPolicy: "Always"
         ports:
         - name: http
@@ -120,6 +137,12 @@ spec:
       - name: erddap-storage
         persistentVolumeClaim:
           claimName: erddap-pvc
+      - name: setup-xml
+        configMap: 
+          name: setup-xml
+      - name: datasets-xml
+        configMap:
+          name: datasets-xml
 ```
 -  **TZ** : Stelt de tijdzone in voor de Tomcat-server en ERDDAP™ logs.
 

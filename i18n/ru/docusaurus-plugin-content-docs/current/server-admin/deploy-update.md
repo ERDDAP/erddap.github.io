@@ -11,8 +11,8 @@ sidebar_position: 2
 2. Если вы совершенствуетесь от ERDDAP™ Версия 2.18 или ниже, вы должны перейти на Java 25 (или новый) Похожие игры Tomcat 10 Смотрите регулярные ERDDAP™ Инструкции по установке для [ Java ](/docs/server-admin/deploy-install#java) и [Томкат](/docs/server-admin/deploy-install#tomcat) . Вам также придется скопировать _tomcat_/content/erddap От старой установки Tomcat до новой установки Tomcat.
 
 ## скачать{#download} 
-3. скачать [erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war) _tomcat_/webapps.
-     (версия 2.31.1, 719,561,982 байт, MD5=2F6D2B2992B3233CB918B80629A09853, от 2026-09-03) 
+3. скачать [erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.4/ERDDAP-2.31.4.war) ___ в `Tomcat/webapps` .
+     (версия 2.31.4, 718,218,131 байт, MD5=9DFBF6B6FA58F6A29254E11C5BFB146E, от 2026-12-06) 
      
 ## Сообщения.xml{#messagesxml} 
 4. 

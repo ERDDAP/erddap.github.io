@@ -357,9 +357,9 @@ het is een goed idee om te controleren of het resultaat goed gevormd XML is door
      
 ### Installeer de erddap. war-bestand{#install-the-erddapwar-file} 
 
-4. Op Linux, Mac en Windows, __downloaden [erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war) Naar binnen `tomcat/webapps` :
+4. Op Linux, Mac en Windows, __downloaden [erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.4/ERDDAP-2.31.4.war) Naar binnen `tomcat/webapps` :
 
-__Versie 2.11.1, 719,561.982 bytes, MD5=2F6D2B2992B3233CB918B80629A09853, gedateerd 2026-09-03__
+__Versie 2.11.4, 718,218,131 bytes, MD5=9DFBF6B6FA58F6A29254E11C5BFB146E, gedateerd 2026-12-06__
 
 Het .war bestand is groot omdat het hoge resolutie kustlijn, grens, en hoogte gegevens die nodig zijn om kaarten te maken bevat.
 
@@ -377,6 +377,7 @@ Sommige eerdere versies zijn ook beschikbaar.
    *  [2.28,1](https://github.com/ERDDAP/erddap/releases/download/v2.28.1/erddap.war)   (622,676,238 bytes, MD5=48b4226045f950c8a8d69ef9521b9bc9, gedateerd 2025-09-05) 
    *  [2,29,0](https://github.com/ERDDAP/erddap/releases/download/v2.29.0/erddap.war)   (706,788,135 bytes, MD5=A5ED0DCC8D46CA27640FFEB8CE4A8560, gedateerd 2025-12-15) 
    *  [2,30,0](https://github.com/ERDDAP/erddap/releases/download/v2.30.0/ERDDAP-2.30.0.war)   (706,939,121 bytes, MD5=CDC4B3D82A20B33A6623B85312F6DC21, gedateerd 2026-04-06) 
+   *  [2.3.1](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war)   (719,561.982 bytes, MD5=2F6D2B2992B3233CB918B80629A09853, gedateerd 2026-09-03) 
 
 ### Proxy instellen (specifieke inzet)  {#proxy} 
 

@@ -11,8 +11,8 @@ Hogyan készítsünk egy meglévő frissítést ERDDAP™ A szervered
 2. Ha frissülsz ERDDAP™ 2.18 vagy alul, át kell váltani Java 25. (vagy újabb) a kapcsolódó Tomcat 10. Lásd a rendszert ERDDAP™ telepítési utasítások [ Java ](/docs/server-admin/deploy-install#java) és [Tomcat](/docs/server-admin/deploy-install#tomcat) ... Meg kell másolnia is _tomcat_/content/erddap könyvtár a régi Tomcat telepítés az új Tomcat telepítés.
 
 ## Letöltés{#download} 
-3. Letöltés [erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war) _tomcat_/webapps .
-     (2.31.1, 719,561,982 bytes, MD5=2F6D2B2992B3233CB918B80629A09853, 2026-09-03) 
+3. Letöltés [erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.4/ERDDAP-2.31.4.war) Belépés `Tomcat/webapps` ...
+     (2.31.4, 718.218.131 bytes, MD5=9DFBF6B6FA58F6A29254E11C5BFB146E, 2026-12-06) 
      
 ## üzenetek.xml{#messagesxml} 
 4. 

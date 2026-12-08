@@ -357,9 +357,9 @@ Unzip `แก้ไขโครงการหลัก... .zip ` เข้า�
      
 ### ติดตั้งเอดแดป แฟ้มสงคราม{#install-the-erddapwar-file} 
 
-4. บนลินุกซ์, แมก, และวินโดวส์, _ดาวน์โหลด [เอดดาป](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war) _ใส่ `Tomcat/ webapps` .
+4. บนลินุกซ์, แมก, และวินโดวส์, _ดาวน์โหลด [เอดดาป](https://github.com/ERDDAP/erddap/releases/download/v2.31.4/ERDDAP-2.31.4.war) _ใส่ `Tomcat/ webapps` .
 
-_Version 2.31.1, 719,561,982 bytes, MD5=2F6D2B22932323B31848809853 ลงวันที่ 2026-09-03_BAR_
+_Version 2.31.4, 718,218,131 bytes, MD5=9DFFBF6F6F648666411C55BBB14646E, ลงวันที่ 2026-12-06_BAR_
 
 แฟ้ม .War นี้ ใหญ่ มาก เพราะ มี แนว ชายฝั่ง ที่ ดี เยี่ยม, ขอบ เขต, และ ข้อมูล ระดับ สูง ซึ่ง จําเป็น ต่อ การ สร้าง แผนที่.
 
@@ -377,6 +377,7 @@ _Version 2.31.1, 719,561,982 bytes, MD5=2F6D2B22932323B31848809853 ลงวั�
    *  [2.28.1](https://github.com/ERDDAP/erddap/releases/download/v2.28.1/erddap.war)   (622,676,238 ไบต์, MD5 =48b4226045950.8-90999099191919211b9c9, ลงวันที่ 2025-09-05.) 
    *  [2.29.0.](https://github.com/ERDDAP/erddap/releases/download/v2.29.0/erddap.war)   (706,788,135 ไบต์, MD5=A5EDEDDDCS84848484848FE484848484860, ลงวันที่ 2025-12-15.) 
    *  [2.30.0.](https://github.com/ERDDAP/erddap/releases/download/v2.30.0/ERDDAP-2.30.0.war)   (706,939,121 ไบต์, MD5=CDC4B3DB3A20484831-2323B853F6DC21, ลงวันที่ 2026-04-06.) 
+   *  [2.31.1](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war)   (719,561,982 bytes, MD5=2F6D2B2B2B323233B9184862909853 ลงวันที่ 2026-09-03.) 
 
 ### ปรับแต่งพร็อกซี (ใช้ค่าเฉพาะ)  {#proxy} 
 

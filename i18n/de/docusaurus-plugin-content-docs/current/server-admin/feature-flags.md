@@ -4,13 +4,13 @@ Diese Seite dokumentiert die im System verfügbaren Konfigurations-Flags. Diese 
 
 ##  **Flagge Lifecycle Legend** 
 
-*  **Stabil:** Beabsichtigt als langfristige Fahnen, um Administratoren zu ermöglichen, die Funktionalität zu ändern. Sicher für die Produktion.
+*  **Stabil:** Beabsichtigt als langfristige Fahnen, um Admins die Funktionalität zu ändern. Sicher für die Produktion.
 *  **Prüfung:** Eigenschaften, die zum Testen bereit sind. Diese werden entweder auf "Stable" absolvieren oder schließlich auf ihren Zielwert gesetzt und die Flagge entfernt.
-*  **Unterbau:** Derzeit hartcodiert, um falsch im Code, unabhängig von der Konfiguration. Das Feature ist noch nicht gebrauchsfertig.
+*  **Unterbau:** Derzeit hartcodiert, um im Code, unabhängig von der Konfiguration. Die Funktion ist noch nicht gebrauchsfertig.
 
 ##  **🚀 Optimierungen im Test** 
 
-Das sind Flaggen, die in Zukunft entfernt werden können.
+Dies sind Fahnen, die in der Zukunft entfernt werden können.
 
 ###  **TouchThreadOnlyWhenItems** 
 
@@ -39,7 +39,7 @@ Ermöglicht die Hintergrundaufgabe, die abgelaufene Elemente aus dem Cache gelö
 ###  **NcHeaderMakeFile** 
 
 Warenbezeichnung
-Wenn wahr, wird der Server die gesamte nc-Datei erzeugen, bevor das ncheader-Ergebnis erzeugt wird. Der neue (bevorzugt) Verhalten, wenn falsch ist, das ncheader-Ergebnis direkt zu erzeugen.
+Wenn zutreffend, wird der Server die gesamte nc-Datei erzeugen, bevor Sie das ncheader-Ergebnis erstellen. Der neue (bevorzugt) Verhalten, wenn falsch ist, das ncheader-Ergebnis direkt zu erzeugen.
 
  | Eigentum | Details | 
  | ---- | ---- | 
@@ -75,7 +75,7 @@ Ermöglicht die Erstellung von Subset-Tabellen in Hintergrundfäden, um die Lade
 ###  **NcMetadataForFileTable** 
 
 Warenbezeichnung
-Verwendung NetCDF Metadaten, um die Dateitabellenansicht zu bevölkern. Insbesondere, wenn eine nc-Datei für jede Variablen Ist_range enthält, kann der Datensatz geladen die gesamte Datei lesen.
+Verwendung NetCDF Metadaten, um die Dateitabellenansicht zu bevölkern. Insbesondere, wenn eine nc-Datei die Ist_range für jede Variable enthält, kann die Datensatz-Beladung die gesamte Datei ablesen.
 
  | Eigentum | Details | 
  | ---- | ---- | 
@@ -98,9 +98,9 @@ Kontrolliert, ob das System versucht, tatsächliche E-Mails zu senden (z.B. für
  |   **Langfristiges Ziel**   | wahr (Abhängig von admin config)   | 
  |   **Geschichte**   | Vermächtnis | 
 
-::
+:::Info Logic
 Dieses Flag wird dynamisch beim Start berechnet. Es ist standardmäßig falsch, es sei denn, alle benötigten SMTP-Anmeldeinformationen (host, port, user, passwort, from-address) werden streng in setup.xml bereitgestellt.
-:
+:::
 
 ###  **ShowLoadErrorsOnStatusPage** 
 
@@ -131,7 +131,7 @@ Stellt das Standardverhalten fest, ob die zugrunde liegenden Dateien eines Daten
 ###  **schnell starten** 
 
 Warenbezeichnung
-Wenn aktiviert, versucht das System schneller zu starten, indem bestimmte tiefe Validierungsprüfungen an Datensätzen während der Initialisierung übersprungen werden.
+Wenn aktiviert, versucht das System schneller zu starten, indem bestimmte tiefe Validierungsprüfungen bei Datensätzen während der Initialisierung übersprungen werden.
 
  | Eigentum | Details | 
  | ---- | ---- | 
@@ -191,7 +191,7 @@ Kontrolliert, ob politische Grenzen auf Karten gezogen werden können.
 ###  **KraftSynchronousLoading** 
 
 Warenbezeichnung
-Laden Sie Datensets synchron anstelle der abgeleiteten Hintergrundbelastung.
+Laden Sie Datensets synchron statt der abgeleiteten Hintergrundbelastung.
 
  | Eigentum | Details | 
  | ---- | ---- | 
@@ -385,6 +385,18 @@ Ermöglicht Cross-Origin Resource Sharing (CORS) Header auf HTTP-Antworten.
  |   **Aktueller Fehler**   | falsch | 
  |   **Langfristiges Ziel**   | auf Wunsch | 
  |   **Geschichte**   | Zusätzlich zu 2.26 | 
+
+###  **Verwendung422ForNoDataStatusCode** 
+
+Warenbezeichnung
+Antworten 422 Unverarbeitbare Inhalte anstelle von 404, wenn eine Anfrage einen realen Datensatz nennt, aber keine Daten übertrifft, zum Beispiel wenn eine Zeitbeschränkung jede Zeile ausschließt. Ein Client kann den Standard 404 nicht außer einem Datensatz erzählen, der nicht existiert, und proxies, die Clients nach wiederholten 404s verbieten, können normale leere Abfragen als Scannen behandeln. Aufenthalt im 4xx Bereich hält `?for_status () ` und die entsprechenden Kontrollen in anderen Kunden feuern. Ein Datensatz, der wirklich nicht da ist, beantwortet immer noch 404.
+
+ | Eigentum | Details | 
+ | ---- | ---- | 
+ |   **Lebenszyklus**   | stabil | 
+ |   **Aktueller Fehler**   | falsch | 
+ |   **Langfristiges Ziel**   | auf Wunsch | 
+ |   **Geschichte**   | Hinzugefügt in 2.32.0 | 
 
 ##  **🔍 Suche** 
 

@@ -7,6 +7,19 @@ title: "ERDDAP™ - Changes"
 
 Hier zijn de veranderingen in verband met elk ERDDAP™ Laat los.
 
+## Versie 2.11.4{#version-2314} 
+ (uitgebracht 2026-12-06) 
+
+*    **Wijzigingen** 
+      * Afhankelijkheid updates, de belangrijkste reden was om beveiligingsupdates in netcdf-java vastleggen, hoewel bijgewerkt alle afhankelijkheden naar de nieuwste versie.
+
+## Versie 2.11.3{#version-2313} 
+## Versie 2.11.2{#version-2312} 
+ (vrijgegeven 2026-11-19, 2026-11-20) 
+
+*    **Wijzigingen** 
+      * Docker veranderingen voor beveiliging kwetsbaarheden in Java   (toevoegen -XX:-UseBASE64 Intrinsiek aan de JAVA_OPTS) en Tomcat (bijgewerkte versie) 
+
 ## Versie 2.3.1{#version-2311} 
  (uitgebracht 2026-09-03) 
 

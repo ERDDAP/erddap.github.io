@@ -7,6 +7,19 @@ title: "ERDDAP™ - Changes"
 
 İşte her biri ile ilişkili değişiklikler ERDDAP™ salıver.
 
+## Version 2.31.41.41.4{#version-2314} 
+ (2026-12-06) 
+
+*    **Değişiklikler Değişiklikler Değişiklikler** 
+      * Bağımlılık güncelleştirmelerine bağlı olarak, ana sebep netcdf-java'da güvenlik güncellemelerini yakalamaktı, ancak tüm bağımlılıkları en son sürüme güncelledi.
+
+## Version 2.31.31.3{#version-2313} 
+## Version 2.31.21.21.21.2{#version-2312} 
+ (2026-11-19, 2026-11-20) 
+
+*    **Değişiklikler Değişiklikler Değişiklikler** 
+      * Docker güvenlik açıklarında güvenlik için değişiklikler Java   (-XX:-UseBASE64 Intrinsics to the JAVA_OPTS) Tomcat ve (güncellenmiş sürüm sürümü) 
+
 ## Version 2.31.11.1{#version-2311} 
  (2026-09-03 yayınlandı) 
 

@@ -7,6 +7,19 @@ title: "ERDDAP™ - Changes"
 
 Íme a változások, amelyek mindegyikhez kapcsolódnak ERDDAP™ kiadás.
 
+## Verzió 2.31.4{#version-2314} 
+ (2026-12-06) 
+
+*    **változások** 
+      * Függetlenségi frissítések, a fő oka a biztonsági frissítések rögzítése a netcdf-java, bár frissített minden függőség a legújabb verzió.
+
+## Verzió 2.31.3{#version-2313} 
+## Verzió 2.31.2{#version-2312} 
+ (2026-11-19, 2026-11-20) 
+
+*    **változások** 
+      * Docker megváltoztatja a biztonsági sebezhetőségeket Java   (-XX:-UseBASE64 Intrinsics a JAVA_OPTS-hez) Tomcat (frissített verzió) 
+
 ## Verzió 2.31.1{#version-2311} 
  (2026-09-03) 
 

@@ -7,6 +7,19 @@ title: "ERDDAP™ - Changes"
 
 Tässä ovat muutokset, jotka liittyvät jokaiseen ERDDAP™ Vapautuminen.
 
+## Versio 2.31.4{#version-2314} 
+ (2026-12-06 julkaistu) 
+
+*    **Muutoksia** 
+      * Riippuvuuspäivitykset, tärkein syy oli tallentaa tietoturvapäivitykset netcdf-java, vaikka päivittää kaikki riippuvuudet uusimpaan versioon.
+
+## Versio 2.31.3{#version-2313} 
+## Versio 2.31.2{#version-2312} 
+ (2026-11-19, 2026-11-20) 
+
+*    **Muutoksia** 
+      * Dockerin turvallisuushaavoittuvuuksien muutokset Java   (Lisätietoja: XX:-Usebase64 Sisältää JAVA_OPTS) Tomcat (Päivitetty versio) 
+
 ## Versio 2.31.1{#version-2311} 
  (2026-09-03) 
 

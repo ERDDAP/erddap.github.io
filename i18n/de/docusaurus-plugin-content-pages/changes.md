@@ -7,6 +7,19 @@ title: "ERDDAP™ - Changes"
 
 Hier sind die Änderungen, die jeder ERDDAP™ Veröffentlichung.
 
+## Artikel 2.31.4{#version-2314} 
+ (veröffentlicht 2026-12-06) 
+
+*    **Änderungen** 
+      * Abhängigkeitsaktualisierungen, der Hauptgrund war, Sicherheitsupdates in netcdf-java zu erfassen, obwohl aktualisiert alle Abhängigkeiten auf die neueste Version.
+
+## Artikel 2.31.3{#version-2313} 
+## Artikel 2.31.2{#version-2312} 
+ (veröffentlicht 2026-11-19, 2026-11-20) 
+
+*    **Änderungen** 
+      * Docker Änderungen für Sicherheitslücken in Java   (hinzufügen -XX:-UseBASE64 Intrinsics zu den JAVA_OPTS) und Tomcat (aktualisierte Version) 
+
 ## Artikel 2.31.1{#version-2311} 
  (veröffentlicht 2026-09-03) 
 

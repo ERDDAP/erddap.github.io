@@ -38,10 +38,10 @@ spec:
 รายการ การ ลง มือ ทํา งาน จัด การ ERDDAP™ กระสวยเอง เราขอแนะนําให้ใช้ภาพของอาร์ดแนป/เซอร์แดป ดอกเกอร์อย่างไม่เป็นทางการ
 
 :::ข้อมูล
-2026 เมื่อ พ.ศ. [v2.30.0](https://github.com/erddap/erddap/pkgs/container/erddap/779906687?tag=v2.30.0) เป็นฉบับล่าสุด เป็นการฉลาดที่บางครั้งจะลดความเร็วลง เพื่อตามความไม่มั่นคงของความปลอดภัย
+2026 เมื่อ พ.ศ. [v2.31.3](https://github.com/erddap/erddap/pkgs/container/erddap) เป็นฉบับล่าสุด เป็นการฉลาดที่บางครั้งจะลดความเร็วลง เพื่อตามความไม่มั่นคงของความปลอดภัย
 :::
 
-ในการปรับแต่งนี้ เราได้ฉีดตัวแปรแวดล้อมที่สําคัญ เพื่อจัดการการตั้งค่าเขตเวลา เพื่อให้แน่ใจว่าทอมแคทมีสิทธิ์ในการอ่าน/เขียนได้ถูกต้องสําหรับโวลต์จัดเก็บ และบอก ERDDAP™ วิธีทําเส้นทางที่อยู่ URL อย่างเหมาะสม เมื่อนั่งหลังคูเบอร์เน็ตต์แบบรุก เราเพิ่ม PVC ให้ `เคอร์ดัปดาต้า`   (ค่าปริยาย `เครื่อง มือ ขนาด ใหญ่` ) เพื่อฉีด datasets.xml และตั้งค่า.xml เข้าไป `/ usr/ local/tomcat/ content/erdap` .
+ในการปรับแต่งนี้ เราได้ฉีดตัวแปรแวดล้อมที่สําคัญ เพื่อจัดการการตั้งค่าเขตเวลา เพื่อให้แน่ใจว่าทอมแคทมีสิทธิ์ในการอ่าน/เขียนได้ถูกต้องสําหรับโวลต์จัดเก็บ และบอก ERDDAP™ วิธีทําเส้นทางที่อยู่ URL อย่างเหมาะสม เมื่อนั่งหลังคูเบอร์เน็ตต์แบบรุก เราเพิ่ม PVC ให้ `เคอร์ดัปดาต้า`   (ค่าปริยาย `เครื่อง มือ ขนาด ใหญ่` ) . เนื่องจาก v2. 31 เข้าสู่รูปภาพ `chin - R` บน `/ usr/ local/tomcat/ content/erdap` และออกเมื่อล้มเหลว ดังนั้น Mamps ที่อ่านเท่านั้นตั้งค่า ( `ตั้งค่า. xml` . ` datasets.xml ` ) ไม่สามารถติดตั้งได้โดยตรง แทน, `ปรับแต่งการคัดลอก` กล่อง init จะทําการเมานท์ MAMs ที่ปรับแต่งไว้ `ไดเรกทอรี` และคัดลอกแฟ้มทั้งสองเข้าไปใน `เนื้อหา/ serdap` ปริมาตรก่อน ERDDAP ตู้คอนเทนเนอร์เริ่ม
 
 สร้างแฟ้มชื่อ `เรียกใช้งาน aml` .
 
@@ -60,9 +60,26 @@ spec:
       labels:
         app: erddap
     spec:
+      initContainers:
+      - name: copy-config
+        image: ghcr.io/erddap/erddap:v2.31.3
+        command:
+          - /bin/sh
+          - -c
+          - cp /erddap-config/setup/setup.xml /erddap-config/datasets/datasets.xml /usr/local/tomcat/content/erddap/
+        volumeMounts:
+        - name: erddap-storage
+          mountPath: /usr/local/tomcat/content/erddap
+          subPath: config
+        - name: setup-xml
+          mountPath: /erddap-config/setup
+          readOnly: true
+        - name: datasets-xml
+          mountPath: /erddap-config/datasets
+          readOnly: true
       containers:
       - name: erddap
-        image: ghcr.io/erddap/erddap:v2.30.0
+        image: ghcr.io/erddap/erddap:v2.31.3
         imagePullPolicy: "Always"
         ports:
         - name: http
@@ -120,6 +137,12 @@ spec:
       - name: erddap-storage
         persistentVolumeClaim:
           claimName: erddap-pvc
+      - name: setup-xml
+        configMap: 
+          name: setup-xml
+      - name: datasets-xml
+        configMap:
+          name: datasets-xml
 ```
 -  **ขนาด TZ** . ตั้งค่าเขตเวลาสําหรับเซิร์ฟเวอร์ Tomcat ERDDAP™ ล็อก
 

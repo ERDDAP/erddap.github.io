@@ -11,8 +11,8 @@ Bagaimana Cara Melakukan Pembaruan ERDDAP™ Login
 2. Apabila Anda mengupgrade dari ERDDAP™ versi 2.18 atau di bawah ini, Anda perlu beralih ke Java 25 g (Sitemap) dan Tomcat terkait 10. Sitemap ERDDAP™ instruksi instalasi untuk [ Java ](/docs/server-admin/deploy-install#java) Login [Login](/docs/server-admin/deploy-install#tomcat) Sitemap Anda juga harus menyalin Anda Meme it _tomcat_/content/erddap direktori dari instalasi Tomcat lama Anda ke instalasi Tomcat baru Anda.
 
 ## Login{#download} 
-3. Login [Login](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war) ke _tomcat_/webapps.
-     (versi 2.31.1, 719,561,982 byte, MD5=2F6D2B2992B3233CB918B80629A09853, tanggal 2026-09-03) 
+3. Login [Login](https://github.com/ERDDAP/erddap/releases/download/v2.31.4/ERDDAP-2.31.4.war) Sitemap `Login` Sitemap
+     (versi 2.31.4, 718,218,131 byte, MD5=9DFBF6BFA58F6A29254E11C5B146E, tanggal 2026-12-06) 
      
 ## Login{#messagesxml} 
 4. 

@@ -1,520 +1,532 @@
-# Feature Flag
+# Feature Flags
 
-Denne side dokumenterer konfigurationsflag tilgængelige i systemet. Disse flag styre forskellige funktioner, eksperimentelle evner, og arv adfærd.
+Denne side dokumenterer konfigurationsflagene til rådighed i systemet. Disse flag styrer forskellige funktioner, eksperimentelle kapaciteter og arv adfærd.
 
-##  **Name** 
+##  **Flag Lifecycle Legend** 
 
-*  **Stabil:** Påtænkt som langsigtede flag for at gøre det muligt for administratorer at ændre funktionalitet. Sikker til produktion.
-*  **Test:** Funktioner, der er klar til test. Disse vil enten opgradere til "Stable" eller i sidste ende blive sat til deres målværdi og få flaget fjernet.
-*  **Under opførelse:** I øjeblikket hardkodet til false i koden, uanset konfiguration. Funktionen er endnu ikke klar til brug.
+*  **Stabil:** Forudbestilt så langsigtede flag for at tillade administratorer at ændre funktionalitet. Sikker til produktion.
+*  **Test:** Funktioner, der er klar til test. Disse vil enten blive uddannet til "Stable" eller i sidste ende blive sat til deres målværdi og har flaget fjernet.
+*  **Under konstruktion:** I øjeblikket hårdtkodet til falsk i koden, uanset konfiguration. Funktionerne er endnu ikke klar til brug.
 
-##  **Name Optimering af test** 
+##  **🚀 Optimering af test** 
 
 Det er flag, der sandsynligvis vil blive fjernet i fremtiden.
 
-###  **touchThreadOnlyWhenPets** 
+###  **touchThread OnlyNårItems** 
 
-Varebeskrivelse
-Optimeringsflag. Hvis sandt, den touch tråd kun kører, når der er elementer til at behandle.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Optimeringsflag. Hvis det er tilfældet, kører berøringstråden kun, når der er elementer til at behandle.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Test | 
- |   **Nuværende standard**   | true | 
- |   **Målsætning på lang sigt**   | true | 
- |   **Historie**   | Tilføjet under 2.29.0 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Test af test | 
+ |   **Nuværende Standard**   | sande sande sande sande | 
+ |   **Langsigtet Goal**   | sande sande sande sande | 
+ |   **Historiehistorie**   | Tilføjet i 2.29.0 | 
 
-###  **taskCacheClear** 
+###  **opgaveCacheClear** 
 
-Varebeskrivelse
-Aktiverer den baggrundsopgave der fjerner udløbne elementer fra cachen.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Aktiverer baggrundsopgaven, der fjerner udløbne elementer fra cachen.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Stabil | 
- |   **Nuværende standard**   | true | 
- |   **Målsætning på lang sigt**   | true | 
- |   **Historie**   | Tilføjet under 2.27.0 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Stable | 
+ |   **Nuværende Standard**   | sande sande sande sande | 
+ |   **Langsigtet Goal**   | sande sande sande sande | 
+ |   **Historiehistorie**   | Tilføjet i 2.27.0 | 
 
-###  **ncHeaderMakeFile** 
+###  **I nærheden af ncHeaderMakeFile** 
 
-Varebeskrivelse
-Hvis sandt serveren vil generere hele nc-fil, før du opretter ncheader resultat. Det nye (foretrækkes) adfærd, når falsk er at direkte generere ncheader resultat.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Hvis sand serveren vil generere hele nc-filen, før du opretter ncheader-resultatet. Den nye (foretrukket foretrukne) adfærd, når falsk er at direkte generere ncheader-resultatet.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Test | 
- |   **Nuværende standard**   | falsk | 
- |   **Målsætning på lang sigt**   | falsk | 
- |   **Historie**   | Tilføjet under 2.29.0 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Test af test | 
+ |   **Nuværende Standard**   | falsk | 
+ |   **Langsigtet Goal**   | falsk | 
+ |   **Historiehistorie**   | Tilføjet i 2.29.0 | 
 
-###  **use EddReflection** 
+###  **BrugEddReflection** 
 
-Varebeskrivelse
-Aktiverer brugen af Java Refleksion til instantiate EDD ( ERDDAP Datasæt) Timer.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Aktiver brugen af Java Refleksion til øjeblikkelige EDD ( ERDDAP Datasæt) klasser.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Test | 
- |   **Nuværende standard**   | true | 
- |   **Målsætning på lang sigt**   | true | 
- |   **Historie**   | Standard ændret til true i 2.28.0, tilføjet i 2.25 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Test af test | 
+ |   **Nuværende Standard**   | sande sande sande sande | 
+ |   **Langsigtet Goal**   | sande sande sande sande | 
+ |   **Historiehistorie**   | Standard ændret til ægte i 2.28.0, tilføjet i 2.25 | 
 
-###  **backgroundCreateSubsetTables** 
+###  **baggrundOpretSubsetTables** 
 
-Varebeskrivelse
-Giver mulighed for at delsætte tabeller, der skal oprettes i baggrundstråde for at forbedre dataenes loading tid.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Tillader, at undermapper skal oprettes i baggrundstråde for at forbedre datasæt indlæsningstiden.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Test | 
- |   **Nuværende standard**   | true | 
- |   **Målsætning på lang sigt**   | true | 
- |   **Historie**   | Tilføjet under 2.29.0 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Test af test | 
+ |   **Nuværende Standard**   | sande sande sande sande | 
+ |   **Langsigtet Goal**   | sande sande sande sande | 
+ |   **Historiehistorie**   | Tilføjet i 2.29.0 | 
 
-###  **use NcMetadataForFileTable** 
+###  **BrugNcMetadataForFileTable** 
 
-Varebeskrivelse
-Anvendelse NetCDF metadata til at befolke filtabelvisningen. Især hvis en nc-fil indeholder faktiske _ range for hver variabel, datasættet indlæsning kan springe læse hele filen.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Bruger NetCDF metadata til at simulere filtabelvisningen. Især hvis en nc-fil indeholder faktiske_range for hver variabel, kan datasættet indlæsning springe hele filen.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Stabil | 
- |   **Nuværende standard**   | true | 
- |   **Målsætning på lang sigt**   | true | 
- |   **Historie**   | Tilføjet under 2.29.0 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Stable | 
+ |   **Nuværende Standard**   | sande sande sande sande | 
+ |   **Langsigtet Goal**   | sande sande sande sande | 
+ |   **Historiehistorie**   | Tilføjet i 2.29.0 | 
 
-##  **Name** 
+##  **🛠 System & Core Behavior** 
 
-###  **email Isaktive** 
+###  **e-mail IsActive** 
 
-Varebeskrivelse
-Kontrollerer om systemet forsøger at sende rigtige e-mails (f.eks. for abonnementsopdateringer eller fejlrapporter) via den konfigurerede SMTP server.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Kontrol af, om systemet forsøger at sende faktiske e-mails (f.eks. til abonnementsopdateringer eller fejlrapporter) via den konfigurerede SMTP-server.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Stabil | 
- |   **Nuværende standard**   | falsk | 
- |   **Målsætning på lang sigt**   | true (Afhængig af admin config)   | 
- |   **Historie**   | Legacy | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Stable | 
+ |   **Nuværende Standard**   | falsk | 
+ |   **Langsigtet Goal**   | sande sande sande sande (Afhængigt af administrator config)   | 
+ |   **Historiehistorie**   | Legacy | 
 
-::: info Logic
-Dette flag beregnes dynamisk ved opstart. Det er standard at falsk, medmindre alle nødvendige SMTP-oplysninger (vært, havn, bruger, adgangskode, fra- adresse) er strengt fastsat i setup.xml.
-::
+:::info Logic
+Dette flag beregnes dynamisk ved opstart. Det svarer til falsk, medmindre alle nødvendige SMTP-legitimationsoplysninger (vært, port, bruger, adgangskode, fra-adresse) leveres strengt i opsætning.xml.
+:::
 
-###  **showLoadErrorsOnStatusPage** 
+###  **VisLoad FejlerOnStatusPage** 
 
-Varebeskrivelse
-Bestemmer om detaljerede datasætbelastningsfejl vises offentligt på statussiden.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Hvis detaljerede datasæt belastningsfejl vises offentligt på statussiden.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Stabil | 
- |   **Nuværende standard**   | true | 
- |   **Målsætning på lang sigt**   | indstillet som ønsket | 
- |   **Historie**   | Tilføjet i 2.25 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Stable | 
+ |   **Nuværende Standard**   | sande sande sande sande | 
+ |   **Langsigtet Goal**   | sæt som ønsket | 
+ |   **Historiehistorie**   | Tilføjet i 2.25 | 
 
-###  **defaultAccessibleViaFiles** 
+###  **StandardAccessibleViaFiles** 
 
-Varebeskrivelse
-Sætter standardopførsel for om et datasets underliggende filer kan tilgås i filtjenesten.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Angiver standardadfærden for, om et datasæts underliggende filer kan tilgås i filtjenesten.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Stabil | 
- |   **Nuværende standard**   | falsk | 
- |   **Målsætning på lang sigt**   | falsk | 
- |   **Historie**   | Tilføjet i 2.10 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Stable | 
+ |   **Nuværende Standard**   | falsk | 
+ |   **Langsigtet Goal**   | falsk | 
+ |   **Historiehistorie**   | Tilføjet i 2.10 | 
 
 ##  **Datasæt** 
 
-###  **quickGenstart** 
+###  **hurtigstart** 
 
-Varebeskrivelse
-Hvis aktiveret, systemet forsøger at starte hurtigere ved at springe visse dybe validering kontrol af datasæt under initialisering.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Hvis det er aktiveret, forsøger systemet at starte hurtigere ved at springe visse dybe valideringstjek på datasæt under initialisering.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Stabil | 
- |   **Nuværende standard**   | true | 
- |   **Målsætning på lang sigt**   | true | 
- |   **Historie**   | Tilføjet i 1.38 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Stable | 
+ |   **Nuværende Standard**   | sande sande sande sande | 
+ |   **Langsigtet Goal**   | sande sande sande sande | 
+ |   **Historiehistorie**   | Tilføjet i 1.38 | 
 
-###  **enableEnvParsing** 
+###  **aktivereEnvParsing** 
 
-Varebeskrivelse
-Aktiverer behandling af datasets.xml fil med en [StringSubstitutor](https://commons.apache.org/proper/commons-text/apidocs/org/apache/commons/text/StringSubstitutor.html) . Dette har mange anvendelser, herunder indstilling af private værdier (som adgangskoder) ved hjælp af miljøvariabler.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Aktivering af behandlingen datasets.xml fil med en [StrygSubstitutor](https://commons.apache.org/proper/commons-text/apidocs/org/apache/commons/text/StringSubstitutor.html) . Dette har mange anvendelser, herunder indstilling af private værdier (som adgangskoder) Brug af miljøvariabler.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Stabil | 
- |   **Nuværende standard**   | true | 
- |   **Målsætning på lang sigt**   | indstillet som ønsket | 
- |   **Historie**   | Tilføjet under 2.29.0 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Stable | 
+ |   **Nuværende Standard**   | sande sande sande sande | 
+ |   **Langsigtet Goal**   | sæt som ønsket | 
+ |   **Historiehistorie**   | Tilføjet i 2.29.0 | 
 
-###  **use SaxParser** 
+###  **Brug afSaxParser** 
 
-Varebeskrivelse
-Skifter den interne XML parsing motor til at bruge en SAX (Simple API for XML) Parser i stedet for DOM parser. Dette muliggør nogle nye avancerede funktioner som XInclude, og [brugerdefinerede visningsegenskaber](https://erddap.github.io/docs/server-admin/display-info?_highlight=usesaxparser#usage-instructions) .
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Switcher den interne XML parsing motor til at bruge en SAX (Enkel API til XML) parser i stedet for DOM parser. Dette gør det muligt for nogle nye avancerede funktioner som XInclude og [brugerdefinerede skærm attributter](https://erddap.github.io/docs/server-admin/display-info?_highlight=usesaxparser#usage-instructions) .
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Test | 
- |   **Nuværende standard**   | falsk | 
- |   **Målsætning på lang sigt**   | true | 
- |   **Historie**   | Tilføjet i 2.25 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Test af test | 
+ |   **Nuværende Standard**   | falsk | 
+ |   **Langsigtet Goal**   | sande sande sande sande | 
+ |   **Historiehistorie**   | Tilføjet i 2.25 | 
 
-###  **listPrivatDatasets** 
+###  **listePrivateDatasets** 
 
-Varebeskrivelse
-Bestemmer om private datasæt (dem, der kræver godkendelse) findes i hoveddatasætlisten.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Bestems, hvis private datasæt (dem, der kræver godkendelse) vises på listen over hoveddatasæt.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Stabil | 
- |   **Nuværende standard**   | falsk | 
- |   **Målsætning på lang sigt**   | falsk | 
- |   **Historie**   | Tilføjet i 1.20 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Stable | 
+ |   **Nuværende Standard**   | falsk | 
+ |   **Langsigtet Goal**   | falsk | 
+ |   **Historiehistorie**   | Tilføjet i 1.20 | 
 
-###  **politiskBundariesActive** 
+###  **Politiske ordsprog** 
 
-Varebeskrivelse
-Kontrollerer om politiske grænser kan tegnes på kort.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Kontrol af, om politiske grænser kan trækkes på kort.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Stabil | 
- |   **Nuværende standard**   | true | 
- |   **Målsætning på lang sigt**   | true | 
- |   **Historie**   | Tilføjet i 1.80 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Stable | 
+ |   **Nuværende Standard**   | sande sande sande sande | 
+ |   **Langsigtet Goal**   | sande sande sande sande | 
+ |   **Historiehistorie**   | Tilføjet i 1.80 | 
 
-###  **kraftSynkronousLoading** 
+###  **Styrkersyn** 
 
-Varebeskrivelse
-Indlæs datasæt synkront i stedet for udskudt baggrundsindlæsning.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Indlæs datasets synkront i stedet for defereret baggrund læsning.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Stabil | 
- |   **Nuværende standard**   | falsk | 
- |   **Målsætning på lang sigt**   | falsk | 
- |   **Historie**   | Tilføjet i 2.30 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Stable | 
+ |   **Nuværende Standard**   | falsk | 
+ |   **Langsigtet Goal**   | falsk | 
+ |   **Historiehistorie**   | Tilføjet i 2.30 | 
 
 ##  **Metadata og standarder** 
 
-###  **fgdcActive** 
+###  **FgdcActive** 
 
-Varebeskrivelse
-Genererer og serverer FGDC (Federal Geographic Dataudvalget) metadata.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Generer og tjener FGDC (Forbunds Geografisk Dataudvalg) metadata.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Stabil | 
- |   **Nuværende standard**   | true | 
- |   **Målsætning på lang sigt**   | true | 
- |   **Historie**   | Tilføjet i 1.38 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Stable | 
+ |   **Nuværende Standard**   | sande sande sande sande | 
+ |   **Langsigtet Goal**   | sande sande sande sande | 
+ |   **Historiehistorie**   | Tilføjet i 1.38 | 
 
-###  **iso19115 Aktiv** 
+###  **iso19115 Active Active Active** 
 
-Varebeskrivelse
-Genererer og serverer ISO 19115 metadata.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Generer og tjener ISO 19115 metadata.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Stabil | 
- |   **Nuværende standard**   | true | 
- |   **Målsætning på lang sigt**   | true | 
- |   **Historie**   | Tilføjet i 1.38 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Stable | 
+ |   **Nuværende Standard**   | sande sande sande sande | 
+ |   **Langsigtet Goal**   | sande sande sande sande | 
+ |   **Historiehistorie**   | Tilføjet i 1.38 | 
 
-###  **use Sisisiso19115** 
+###  **BrugSisISO19115** 
 
-Varebeskrivelse
-Bruger Apache SIS-biblioteket til at generere ISO 19115 metadata i stedet for den ældre generator. Hvis dette er på og bruger Sisisiso19139 er ikke på, standard IOS 19115 metadata vil være i ISO19115 _ 3 _ 2016 format. Hvis dette er falsk, vil standardformatet være i det ændrede ISO19115 _ 2-format.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Brug Apache SIS-biblioteket til at generere ISO 19115 metadata i stedet for den ældre generator. Hvis dette er på og brugSisISO19139 ikke er på, vil standard IOS 19115 metadata være i ISO19115_3_2016 format. Hvis dette er falsk, vil standardformatet være i den arv modificeret ISO19115_2 format.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Test | 
- |   **Nuværende standard**   | falsk | 
- |   **Målsætning på lang sigt**   | true | 
- |   **Historie**   | Tilføjet i 2.26 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Test af test | 
+ |   **Nuværende Standard**   | falsk | 
+ |   **Langsigtet Goal**   | sande sande sande sande | 
+ |   **Historiehistorie**   | Tilføjet i 2.26 | 
 
-###  **usSisiso19139** 
+###  **BrugSisISO19139** 
 
-Varebeskrivelse
-Bruger Apache SIS-biblioteket til at generere ISO19139 _ 2007 metadata.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Brug Apache SIS biblioteket til at generere ISO19139_2007 metadata.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Test | 
- |   **Nuværende standard**   | falsk | 
- |   **Målsætning på lang sigt**   | falsk | 
- |   **Historie**   | Tilføjet under 2.29.0 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Test af test | 
+ |   **Nuværende Standard**   | falsk | 
+ |   **Langsigtet Goal**   | falsk | 
+ |   **Historiehistorie**   | Tilføjet i 2.29.0 | 
 
-###  **jsonldActive** 
+###  **jsonActiveld** 
 
-Varebeskrivelse
-Genererer og serverer JSON- LD (Sammenkædede data) metadata.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Generer og tjener JSON-LD (Disse data) metadata.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Stabil | 
- |   **Nuværende standard**   | true | 
- |   **Målsætning på lang sigt**   | true | 
- |   **Historie**   | Legacy | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Stable | 
+ |   **Nuværende Standard**   | sande sande sande sande | 
+ |   **Langsigtet Goal**   | sande sande sande sande | 
+ |   **Historiehistorie**   | Legacy | 
 
-###  **generateCroissantSchema** 
+###  **generereCroissantSchema** 
 
-Varebeskrivelse
-Genererer "Croissant" metadata skema som standard skema for machine learning parathed.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Generer "Croissant" metadata schema som standard schema for maskinlæringsparathed.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Test | 
- |   **Nuværende standard**   | true | 
- |   **Målsætning på lang sigt**   | true | 
- |   **Historie**   | Tilføjet i 2.28.0 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Test af test | 
+ |   **Nuværende Standard**   | sande sande sande sande | 
+ |   **Langsigtet Goal**   | sande sande sande sande | 
+ |   **Historiehistorie**   | Tilføjet i 2.28.0 | 
 
-###  **variablesMust HaveIoosCategory** 
+###  **variablerMustHavIoosKategori** 
 
-Varebeskrivelse
-Kræver, at variabler skal have en IOOS kategori attribut.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Forstærker, at variabler skal have en IOOS kategori attribut.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Stabil | 
- |   **Nuværende standard**   | true | 
- |   **Målsætning på lang sigt**   | indstillet som ønsket | 
- |   **Historie**   | Legacy | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Stable | 
+ |   **Nuværende Standard**   | sande sande sande sande | 
+ |   **Langsigtet Goal**   | sæt som ønsket | 
+ |   **Historiehistorie**   | Legacy | 
 
-###  **includeNcCFSubsetVariabler** 
+###  **inkludereNcCFSubsetVariables** 
 
-Varebeskrivelse
-Legacy adfærd var at generere delsæt variabler kun for EDDTableFromNcCFFiles datasæt. Dette blev tilføjet til standard opførsel for EDDTableFromNcCFFiles at være i overensstemmelse med andre datasæt typer. Hvis du har brug for arven automatisk subsetVariables du kan aktivere dette. Den bedste løsning ville være at tilføje subsetVariables til datasætdefinitionen.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Legacy adfærd var at generere subset variabler kun til EDDTableFraNcCFFiles datasets. Dette blev tilføjet til standard adfærd for EDDTableFraNcCFFiles at være i overensstemmelse med andre datasæt typer. Hvis du har brug for arv automatisk subsetVariables Du kan aktivere dette. Den bedre løsning ville være at tilføje subsetVariables til definition af datasæt.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Test | 
- |   **Nuværende standard**   | falsk | 
- |   **Målsætning på lang sigt**   | falsk | 
- |   **Historie**   | Tilføjet i 2.26 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Test af test | 
+ |   **Nuværende Standard**   | falsk | 
+ |   **Langsigtet Goal**   | falsk | 
+ |   **Historiehistorie**   | Tilføjet i 2.26 | 
 
-##  **Abonnementer og anmeldelser** 
+##  **Abonnementer og meddelelser** 
 
-###  **abonnentSystemAktiv** 
+###  **Abonnement** 
 
-Varebeskrivelse
-Aktiverer e- mail- abonnementssystemet for datasæt opdateringer.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Aktiverer e-mail-abonnementssystemet for opdateringer af datasæt.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Stabil | 
- |   **Nuværende standard**   | true | 
- |   **Målsætning på lang sigt**   | true | 
- |   **Historie**   | Tilføjet i 1.14 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Stable | 
+ |   **Nuværende Standard**   | sande sande sande sande | 
+ |   **Langsigtet Goal**   | sande sande sande sande | 
+ |   **Historiehistorie**   | Tilføjet i 1.14 | 
 
-###  **subscribeToRemoteErddapDataset** 
+###  **Tilmeld dig vores nyhedsbrev** 
 
-Varebeskrivelse
-Tillader dette ERDDAP instans at abonnere på fjernbetjening ERDDAP Datasæt til opdateringer.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Tillader dette ERDDAP f.eks. at abonnere på fjern ERDDAP Datasæt til opdateringer.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Stabil | 
- |   **Nuværende standard**   | true | 
- |   **Målsætning på lang sigt**   | true | 
- |   **Historie**   | Tilføjet i 1.70 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Stable | 
+ |   **Nuværende Standard**   | sande sande sande sande | 
+ |   **Langsigtet Goal**   | sande sande sande sande | 
+ |   **Historiehistorie**   | Tilføjet i 1.70 | 
 
-###  **updateSubsRssOnFileChanges** 
+###  **OpdaterSubsRsOnFileChanges** 
 
-Varebeskrivelse
-Triggers abonnement og RSS opdateringer, når underliggende filer ændres. Den arv adfærd var kun at gøre opdateringer på datasæt genindlæsning (som nogle servere havde så sjældent som ugentlig) .
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Udløser abonnement og RSS opdateringer, når underliggende filer ændres. Den ældre adfærd var kun at foretage opdateringer på dataset reload (som nogle servere havde lige så uvist som ugentligt) .
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Stabil | 
- |   **Nuværende standard**   | true | 
- |   **Målsætning på lang sigt**   | true | 
- |   **Historie**   | Tilføjet i 2.26 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Stable | 
+ |   **Nuværende Standard**   | sande sande sande sande | 
+ |   **Langsigtet Goal**   | sande sande sande sande | 
+ |   **Historiehistorie**   | Tilføjet i 2.26 | 
 
-###  **Aktivér MqttBroker** 
+###  **Aktivering MqttBroker** 
 
-Varebeskrivelse
-Starter en intern MQTT mægler i programmet til at håndtere beskeder.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Starter en intern MQTT mægler inden for ansøgningen for at håndtere meddelelser.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Test | 
- |   **Nuværende standard**   | falsk | 
- |   **Målsætning på lang sigt**   | indstillet som ønsket | 
- |   **Historie**   | Tilføjet under 2.29.0 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Test af test | 
+ |   **Nuværende Standard**   | falsk | 
+ |   **Langsigtet Goal**   | sæt som ønsket | 
+ |   **Historiehistorie**   | Tilføjet i 2.29.0 | 
 
-###  **Name** 
+###  **Udgivelse afMqtttNotif** 
 
-Varebeskrivelse
-Aktiverer offentliggørelse af meddelelser (som datasætændringer) til MQTT mægler.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Aktiver udgivelse af meddelelser (som datasæt ændringer) til MQTT mægler.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Test | 
- |   **Nuværende standard**   | falsk | 
- |   **Målsætning på lang sigt**   | indstillet som ønsket | 
- |   **Historie**   | Tilføjet under 2.29.0 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Test af test | 
+ |   **Nuværende Standard**   | falsk | 
+ |   **Langsigtet Goal**   | sæt som ønsket | 
+ |   **Historiehistorie**   | Tilføjet i 2.29.0 | 
 
-##  **Name** 
+##  **Websider/konfigurering** 
 
-###  **use HeadersFor Url** 
+###  **Brug afHeadersFor Url** 
 
-Varebeskrivelse
-Tillader at bruge HTTP-overskrifter til at bestemme forespørgslens URL-detaljer (nyttige bag proxies) .
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Tillader at bruge HTTP-headere til at bestemme anmodnings-URL-oplysningerne (nyttige bag proxies) .
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Stabil | 
- |   **Nuværende standard**   | true | 
- |   **Målsætning på lang sigt**   | true | 
- |   **Historie**   | Standard ændret til true i 2.28.0, tilføjet i 2.27.0 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Stable | 
+ |   **Nuværende Standard**   | sande sande sande sande | 
+ |   **Langsigtet Goal**   | sande sande sande sande | 
+ |   **Historiehistorie**   | Standard ændret til ægte i 2.28.0, Tilføjet i 2.27.0 | 
 
-###  **Aktivér Kors** 
+###  **Aktivering Cors** 
 
-Varebeskrivelse
-Aktiverer deling af ressourcer på tværs af oprindelse (KORS) overskrifter på HTTP-svar.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Aktivering af Cross-Origin Resource (CORS) Overskrifter på HTTP-reaktioner.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Stabil | 
- |   **Nuværende standard**   | falsk | 
- |   **Målsætning på lang sigt**   | indstillet som ønsket | 
- |   **Historie**   | Tilføjet i 2.26 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Stable | 
+ |   **Nuværende Standard**   | falsk | 
+ |   **Langsigtet Goal**   | sæt som ønsket | 
+ |   **Historiehistorie**   | Tilføjet i 2.26 | 
 
-##  **Name** 
+###  **Brug422ForNoDataStatusCode** 
 
-###  **use LucenSearchEngine** 
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Spørgsmål og svar 422 Uprocessable indhold i stedet for 404, når en anmodning navne et rigtigt datasæt, men matcher ingen data, f.eks. når en tidsbegrænsning udelukker hver række. En klient kan ikke fortælle standard 404 bortset fra et datasæt, der ikke eksisterer, og proxies, der forbyder klienter efter gentagne 404'er kan behandle almindelige tomme forespørgsler som scanning. Ophold i 4xx serien holder `hæve_for_status () ` og de tilsvarende kontroller i andre klienter fyre. Et datasæt, der virkelig ikke er der stadig svar 404 enten.
 
-Varebeskrivelse
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Stable | 
+ |   **Nuværende Standard**   | falsk | 
+ |   **Langsigtet Goal**   | sæt som ønsket | 
+ |   **Historiehistorie**   | Tilføjet i 2.32.0 | 
+
+##  **🔍 Søg** 
+
+###  **Brug afLuceneSearchEngine** 
+
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
 Skifter den interne søgemaskine til at bruge Apache Lucene.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Test | 
- |   **Nuværende standard**   | falsk | 
- |   **Målsætning på lang sigt**   | ? | 
- |   **Historie**   | Legacy | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Test af test | 
+ |   **Nuværende Standard**   | falsk | 
+ |   **Langsigtet Goal**   | ? | 
+ |   **Historiehistorie**   | Legacy | 
 
-##  **Denne bevilling er bestemt til at dække følgende udgifter:** 
+##  **Tjenesteydelser og -protokoller** 
 
-###  **filesActive** 
+###  **filerActive** 
 
-Varebeskrivelse
-Aktiverer "Files" browservisningen for datasæt der understøtter den.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Aktiverer "Files" browservisning for datasæt, der understøtter det.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Stabil | 
- |   **Nuværende standard**   | true | 
- |   **Målsætning på lang sigt**   | true | 
- |   **Historie**   | Tilføjet i 1.58 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Stable | 
+ |   **Nuværende Standard**   | sande sande sande sande | 
+ |   **Langsigtet Goal**   | sande sande sande sande | 
+ |   **Historiehistorie**   | Tilføjet i 1.58 | 
 
-###  **convertersActive** 
+###  **OmformereActive** 
 
-Varebeskrivelse
-Aktiverer konverteringsværktøjer i UI.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Aktiverer konverteringsværktøjer i brugergrænsefladen.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Stabil | 
- |   **Nuværende standard**   | true | 
- |   **Målsætning på lang sigt**   | true | 
- |   **Historie**   | Tilføjet i 1.44 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Stable | 
+ |   **Nuværende Standard**   | sande sande sande sande | 
+ |   **Langsigtet Goal**   | sande sande sande sande | 
+ |   **Historiehistorie**   | Tilføjet i 1.44 | 
 
-###  **slideSorterActive** 
+###  **Klik her for at købe** 
 
-Varebeskrivelse
-Aktiverer slidesorteren.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Aktiverer Slide Sorter.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Stabil | 
- |   **Nuværende standard**   | true | 
- |   **Målsætning på lang sigt**   | true | 
- |   **Historie**   | Tilføjet i 1.44 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Stable | 
+ |   **Nuværende Standard**   | sande sande sande sande | 
+ |   **Langsigtet Goal**   | sande sande sande sande | 
+ |   **Historiehistorie**   | Tilføjet i 1.44 | 
 
-###  **dataProviderFormActive** 
+###  **DataProviderFormActive** 
 
-Varebeskrivelse
-Gør det muligt for dataudbyderne at indtaste metadata.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Aktiverer formularen, så dataudbydere kan indtaste metadata.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Stabil | 
- |   **Nuværende standard**   | true | 
- |   **Målsætning på lang sigt**   | true | 
- |   **Historie**   | Legacy | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Stable | 
+ |   **Nuværende Standard**   | sande sande sande sande | 
+ |   **Langsigtet Goal**   | sande sande sande sande | 
+ |   **Historiehistorie**   | Legacy | 
 
-###  **outOfDateDatasettsActive** 
+###  **afDateDatasetsActive** 
 
-Varebeskrivelse
-Aktiverer indberetning af dataserier uden for datoen.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Aktivering af forældede datasæt.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Stabil | 
- |   **Nuværende standard**   | true | 
- |   **Målsætning på lang sigt**   | true | 
- |   **Historie**   | Tilføjet i 1.82 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Stable | 
+ |   **Nuværende Standard**   | sande sande sande sande | 
+ |   **Langsigtet Goal**   | sande sande sande sande | 
+ |   **Historiehistorie**   | Tilføjet i 1.82 | 
 
 ###  **wmsActive** 
 
-Varebeskrivelse
-Aktiverer webkorttjenesten ( WMS ) interface.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Aktiver Web Map Service ( WMS ) interface.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Stabil | 
- |   **Nuværende standard**   | true | 
- |   **Målsætning på lang sigt**   | true | 
- |   **Historie**   | Tilføjet i 1.44 | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Stable | 
+ |   **Nuværende Standard**   | sande sande sande sande | 
+ |   **Langsigtet Goal**   | sande sande sande sande | 
+ |   **Historiehistorie**   | Tilføjet i 1.44 | 
 
 ###  **wmsClientActive** 
 
-Varebeskrivelse
-Aktiverer den interne WMS klientfunktioner.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Aktiverer det interne WMS klientfunktioner.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | Stabil | 
- |   **Nuværende standard**   | true | 
- |   **Målsætning på lang sigt**   | true | 
- |   **Historie**   | Legacy | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Stable | 
+ |   **Nuværende Standard**   | sande sande sande sande | 
+ |   **Langsigtet Goal**   | sande sande sande sande | 
+ |   **Historiehistorie**   | Legacy | 
 
-###  **geoServicesRestactive** 
+###  **geoservicesRestActive** 
 
-Varebeskrivelse
-Aktiverer RESTful interface til geospatiale tjenester. Ikke fuldt implementeret.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Aktivering af RESTful interface til Geospatial Services. Ikke fuldt implementeret.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | under opførelse | 
- |   **Nuværende standard**   | falsk (Hardkodet)   | 
- |   **Målsætning på lang sigt**   | true | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Under konstruktion | 
+ |   **Nuværende Standard**   | falsk (Hårdt kode)   | 
+ |   **Langsigtet Goal**   | sande sande sande sande | 
 
 ###  **wcsActive** 
 
-Varebeskrivelse
-Aktiverer webdækningstjenesten ( WCS ) interface. Ikke fuldt implementeret.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Aktiver Web Coverage Service ( WCS ) interface. Ikke fuldt implementeret.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | under opførelse | 
- |   **Nuværende standard**   | falsk (Hardkodet)   | 
- |   **Målsætning på lang sigt**   | true | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Under konstruktion | 
+ |   **Nuværende Standard**   | falsk (Hårdt kode)   | 
+ |   **Langsigtet Goal**   | sande sande sande sande | 
 
-###  **sosActive** 
+###  **SåsActive** 
 
-Varebeskrivelse
-Aktiverer Sensor Observation Service ( SOS ) interface.
+Beskrivelse Beskrivelse Beskrivelse Beskrivelse
+Aktivering af Sensorobservation Service ( SOS ) interface.
 
- | Ejendom | Detaljer | 
- | : -- -- | : -- -- | 
- |   **Livscyklus**   | under opførelse | 
- |   **Nuværende standard**   | falsk (Hardkodet)   | 
- |   **Målsætning på lang sigt**   | true | 
+ | Ejendom | Detaljer Detaljer | 
+ | :--- | :--- | 
+ |   **Livscyklus**   | Under konstruktion | 
+ |   **Nuværende Standard**   | falsk (Hårdt kode)   | 
+ |   **Langsigtet Goal**   | sande sande sande sande | 

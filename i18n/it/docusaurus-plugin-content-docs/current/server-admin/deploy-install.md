@@ -357,9 +357,9 @@ Modifiche a `erddap2.css` solo prendere effetto quando ERDDAP™ è riavviato e 
      
 ### Installare l'erddap. file di guerra{#install-the-erddapwar-file} 
 
-4. Su Linux, Mac e Windows, __download [erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war) D'accordo. `tomcat/webapps` :
+4. Su Linux, Mac e Windows, __download [erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.4/ERDDAP-2.31.4.war) D'accordo. `tomcat/webapps` :
 
-__Versione 2.31.1, 719,561,982 byte, MD5=2F6D2B2992B3233CB918B80629A09853, datata 2026-09-03_
+__Versione 2.31.4, 718,218,131 byte, MD5=9DFBF6B6FA58F6A29254E11C5BFB146E, datata 2026-12-06_
 
 Il file .war è grande perché contiene costi di alta risoluzione, confine e dati di elevazione necessari per creare mappe.
 
@@ -377,6 +377,7 @@ Sono disponibili anche alcune versioni precedenti.
    *  [2.28.1](https://github.com/ERDDAP/erddap/releases/download/v2.28.1/erddap.war)   (622,676,238 byte, MD5=48b4226045f950c8a8d69ef9521b9bc9, datata 2025-09-05) 
    *  [2.29.0](https://github.com/ERDDAP/erddap/releases/download/v2.29.0/erddap.war)   (706,788,135 byte, MD5=A5ED0DCC8D46CA27640FFEB8CE4A8560, datata 2025-12-15) 
    *  [2.3.](https://github.com/ERDDAP/erddap/releases/download/v2.30.0/ERDDAP-2.30.0.war)   (706,939,121 byte, MD5=CDC4B3D82A20B33A6623B85312F6DC21, datata 2026-04-06) 
+   *  [2.3.](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war)   (719,561,982 byte, MD5=2F6D2B2992B3233CB918B80629A09853, datata 2026-09-03) 
 
 ### Configurare il proxy (distribuzione specifica)  {#proxy} 
 

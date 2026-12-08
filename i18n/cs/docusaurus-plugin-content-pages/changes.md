@@ -7,6 +7,19 @@ title: "ERDDAP™ - Changes"
 
 Zde jsou změny spojené s každým ERDDAP™ Uvolnit.
 
+## Verze 2.31.4{#version-2314} 
+ (propuštěn 2026-12-06) 
+
+*    **Změny** 
+      * Aktualizace závislosti, hlavním důvodem bylo zachytit bezpečnostní aktualizace v netcdf-java, i když aktualizované všechny závislosti na nejnovější verzi.
+
+## Verze 2.31.3{#version-2313} 
+## Verze 2.31.2{#version-2312} 
+ (propuštěn 2026-11-19, 2026-11-20) 
+
+*    **Změny** 
+      * Docker změny pro bezpečnostní zranitelnost v Java   (add -XX:-UseBASE64 Intrinsics na JAVA_OPTS) a Tomcat (aktualizované znění) 
+
 ## Verze 2.31.1{#version-2311} 
  (propuštěn 2026-09-03) 
 

@@ -5,7 +5,7 @@ Questa pagina documenta le bandiere di configurazione disponibili nel sistema. Q
 ##  **Legenda del ciclo di vita della bandiera** 
 
 *  **Stabile:** Destinato come bandiere a lungo termine per consentire agli amministratori di cambiare funzionalità. Sicuro per la produzione.
-*  **Prova:** Caratteristiche che sono pronti per il test. Questi saranno laureati in "Stable" o eventualmente essere impostato al loro valore di destinazione e hanno rimosso la bandiera.
+*  **Prova:** Caratteristiche che sono pronti per il test. Questi saranno laureati in "Stable" o eventualmente essere impostato al loro valore di destinazione e hanno la bandiera rimosso.
 *  **In costruzione:** Attualmente hardcoded a false nel codice, indipendentemente dalla configurazione. La funzione non è ancora pronta per l'uso.
 
 ##  **🚀 Ottimizzazione dei test** 
@@ -15,11 +15,11 @@ Queste sono bandiere che potrebbero essere rimosse in futuro.
 ###  **toccare il solo quando esso** 
 
 Descrizione
-Bandiera di ottimizzazione. Se è vero, il thread touch viene eseguito solo quando ci sono elementi da elaborare.
+Bandiera di ottimizzazione. Se è vero, il thread touch funziona solo quando ci sono elementi da elaborare.
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Testing | 
+ |   **ciclo di vita**   | Testing | 
  |   **Corrente di default**   | vero | 
  |   **Obiettivo a lungo termine**   | vero | 
  |   **Storia**   | Aggiunto in 2.29.0 | 
@@ -31,7 +31,7 @@ Consente l'attività di sfondo che cancella gli elementi scaduti dalla cache.
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Stabile | 
+ |   **ciclo di vita**   | Stabile | 
  |   **Corrente di default**   | vero | 
  |   **Obiettivo a lungo termine**   | vero | 
  |   **Storia**   | Aggiunto in 2.27.0 | 
@@ -43,7 +43,7 @@ Se vero il server genererà l'intero file nc prima di creare il risultato nchead
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Testing | 
+ |   **ciclo di vita**   | Testing | 
  |   **Corrente di default**   | falso | 
  |   **Obiettivo a lungo termine**   | falso | 
  |   **Storia**   | Aggiunto in 2.29.0 | 
@@ -55,7 +55,7 @@ Consente l'uso di Java Riflessione su EDD istantaneo ( ERDDAP Dataset) classi.
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Testing | 
+ |   **ciclo di vita**   | Testing | 
  |   **Corrente di default**   | vero | 
  |   **Obiettivo a lungo termine**   | vero | 
  |   **Storia**   | Default cambiato in true in 2.28.0, aggiunto in 2.25 | 
@@ -67,7 +67,7 @@ Consente di creare tabelle sottoset in filetti di sfondo per migliorare il tempo
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Testing | 
+ |   **ciclo di vita**   | Testing | 
  |   **Corrente di default**   | vero | 
  |   **Obiettivo a lungo termine**   | vero | 
  |   **Storia**   | Aggiunto in 2.29.0 | 
@@ -75,11 +75,11 @@ Consente di creare tabelle sottoset in filetti di sfondo per migliorare il tempo
 ###  **utilizzareNcMetadataForFileTable** 
 
 Descrizione
-Usi NetCDF metadati per popolare la visualizzazione della tabella dei file. In particolare se un file nc include l'effettivo_range per ogni variabile, il caricamento del set di dati può saltare la lettura dell'intero file.
+Usi NetCDF metadati per popolare la visualizzazione della tabella dei file. In particolare se un file nc include l'effettivo_range per ogni variabile, il caricamento del dataset può saltare la lettura dell'intero file.
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Stabile | 
+ |   **ciclo di vita**   | Stabile | 
  |   **Corrente di default**   | vero | 
  |   **Obiettivo a lungo termine**   | vero | 
  |   **Storia**   | Aggiunto in 2.29.0 | 
@@ -89,16 +89,16 @@ Usi NetCDF metadati per popolare la visualizzazione della tabella dei file. In p
 ###  **email IsActive** 
 
 Descrizione
-Controlla se il sistema tenta di inviare e-mail effettive (ad es., per aggiornamenti o report di errore di abbonamento) tramite il server SMTP configurato.
+Controlla se il sistema tenta di inviare e-mail effettive (ad es., per aggiornamenti di abbonamento o report di errore) tramite il server SMTP configurato.
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Stabile | 
+ |   **ciclo di vita**   | Stabile | 
  |   **Corrente di default**   | falso | 
  |   **Obiettivo a lungo termine**   | vero (Dipendente da admin config)   | 
  |   **Storia**   | Legacy | 
 
-:::info Logic
+:::Informazioni Logica
 Questa bandiera è calcolata dinamicamente all'avvio. Si predefinisce per falso a meno che tutte le credenziali SMTP richieste (host, porta, utente, password, indirizzo) sono rigorosamente forniti in setup.xml.
 :::
 
@@ -109,7 +109,7 @@ Determina se gli errori di carico del set di dati dettagliati vengono visualizza
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Stabile | 
+ |   **ciclo di vita**   | Stabile | 
  |   **Corrente di default**   | vero | 
  |   **Obiettivo a lungo termine**   | impostato come desiderato | 
  |   **Storia**   | Aggiunto in 2.25 | 
@@ -117,11 +117,11 @@ Determina se gli errori di carico del set di dati dettagliati vengono visualizza
 ###  **defaultAccessibleViaFiles** 
 
 Descrizione
-Imposta il comportamento predefinito se i file sottostanti di un set di dati possono essere accessibili nel servizio file.
+Imposta il comportamento predefinito se i file sottostanti di un dataset possono essere accessibili nel servizio file.
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Stabile | 
+ |   **ciclo di vita**   | Stabile | 
  |   **Corrente di default**   | falso | 
  |   **Obiettivo a lungo termine**   | falso | 
  |   **Storia**   | Aggiunto in 2.10 | 
@@ -135,7 +135,7 @@ Se abilitato, il sistema tenta di avviare più velocemente saltando alcuni contr
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Stabile | 
+ |   **ciclo di vita**   | Stabile | 
  |   **Corrente di default**   | vero | 
  |   **Obiettivo a lungo termine**   | vero | 
  |   **Storia**   | Aggiunto in 1.38 | 
@@ -143,11 +143,11 @@ Se abilitato, il sistema tenta di avviare più velocemente saltando alcuni contr
 ###  **abilitareEnvParsing** 
 
 Descrizione
-Consente il trattamento datasets.xml file con [StringSubstitutore](https://commons.apache.org/proper/commons-text/apidocs/org/apache/commons/text/StringSubstitutor.html) . Questo ha molti usi, tra cui l'impostazione dei valori privati (come password) utilizzando variabili di ambiente.
+Consente il trattamento datasets.xml file con [StringSubstitutor](https://commons.apache.org/proper/commons-text/apidocs/org/apache/commons/text/StringSubstitutor.html) . Questo ha molti usi, tra cui l'impostazione dei valori privati (come password) utilizzando variabili di ambiente.
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Stabile | 
+ |   **ciclo di vita**   | Stabile | 
  |   **Corrente di default**   | vero | 
  |   **Obiettivo a lungo termine**   | impostato come desiderato | 
  |   **Storia**   | Aggiunto in 2.29.0 | 
@@ -159,7 +159,7 @@ Interruttore del motore di parsing XML interno per utilizzare un SAX (API sempli
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Testing | 
+ |   **ciclo di vita**   | Testing | 
  |   **Corrente di default**   | falso | 
  |   **Obiettivo a lungo termine**   | vero | 
  |   **Storia**   | Aggiunto in 2.25 | 
@@ -171,7 +171,7 @@ Determina se vengono impostati i dati privati (quelli che richiedono l'autentica
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Stabile | 
+ |   **ciclo di vita**   | Stabile | 
  |   **Corrente di default**   | falso | 
  |   **Obiettivo a lungo termine**   | falso | 
  |   **Storia**   | Aggiunto in 1.20 | 
@@ -183,7 +183,7 @@ Controllo se i confini politici possono essere tracciati sulle mappe.
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Stabile | 
+ |   **ciclo di vita**   | Stabile | 
  |   **Corrente di default**   | vero | 
  |   **Obiettivo a lungo termine**   | vero | 
  |   **Storia**   | Aggiunto in 1.80 | 
@@ -195,7 +195,7 @@ Caricare i dataset sincrono invece di carico di sfondo differito.
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Stabile | 
+ |   **ciclo di vita**   | Stabile | 
  |   **Corrente di default**   | falso | 
  |   **Obiettivo a lungo termine**   | falso | 
  |   **Storia**   | Aggiunto in 2.30 | 
@@ -209,7 +209,7 @@ Genera e serve FGDC (Repubblica federale di Germania Comitato dei dati) metadati
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Stabile | 
+ |   **ciclo di vita**   | Stabile | 
  |   **Corrente di default**   | vero | 
  |   **Obiettivo a lungo termine**   | vero | 
  |   **Storia**   | Aggiunto in 1.38 | 
@@ -221,7 +221,7 @@ Genera e serve metadati ISO 19115.
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Stabile | 
+ |   **ciclo di vita**   | Stabile | 
  |   **Corrente di default**   | vero | 
  |   **Obiettivo a lungo termine**   | vero | 
  |   **Storia**   | Aggiunto in 1.38 | 
@@ -233,7 +233,7 @@ Utilizza la libreria Apache SIS per generare metadati ISO 19115 invece del gener
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Testing | 
+ |   **ciclo di vita**   | Testing | 
  |   **Corrente di default**   | falso | 
  |   **Obiettivo a lungo termine**   | vero | 
  |   **Storia**   | Aggiunto in 2.26 | 
@@ -245,7 +245,7 @@ Utilizza la libreria Apache SIS per generare metadati ISO19139_2007.
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Testing | 
+ |   **ciclo di vita**   | Testing | 
  |   **Corrente di default**   | falso | 
  |   **Obiettivo a lungo termine**   | falso | 
  |   **Storia**   | Aggiunto in 2.29.0 | 
@@ -257,7 +257,7 @@ Genera e serve JSON-LD (Dati collegati) metadati.
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Stabile | 
+ |   **ciclo di vita**   | Stabile | 
  |   **Corrente di default**   | vero | 
  |   **Obiettivo a lungo termine**   | vero | 
  |   **Storia**   | Legacy | 
@@ -269,7 +269,7 @@ Genera lo schema dei metadati "Croissant" come schema predefinito per la prontez
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Testing | 
+ |   **ciclo di vita**   | Testing | 
  |   **Corrente di default**   | vero | 
  |   **Obiettivo a lungo termine**   | vero | 
  |   **Storia**   | Aggiunto in 2.28.0 | 
@@ -277,11 +277,11 @@ Genera lo schema dei metadati "Croissant" come schema predefinito per la prontez
 ###  **variabiliMustHaveIoosCategory** 
 
 Descrizione
-Forze che le variabili devono avere un attributo di categoria IOOS.
+Applica che le variabili devono avere un attributo di categoria IOOS.
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Stabile | 
+ |   **ciclo di vita**   | Stabile | 
  |   **Corrente di default**   | vero | 
  |   **Obiettivo a lungo termine**   | impostato come desiderato | 
  |   **Storia**   | Legacy | 
@@ -293,12 +293,12 @@ Il comportamento legacy era quello di generare variabili sottoset solo per EDDTa
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Testing | 
+ |   **ciclo di vita**   | Testing | 
  |   **Corrente di default**   | falso | 
  |   **Obiettivo a lungo termine**   | falso | 
  |   **Storia**   | Aggiunto in 2.26 | 
 
-##  **🔔 Abbonamenti e Notifiche** 
+##  **🔔 Abbonamento e Notifiche** 
 
 ###  **sottoscrizioneSystemActive** 
 
@@ -307,7 +307,7 @@ Consente il sistema di abbonamento e-mail per gli aggiornamenti di dataset.
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Stabile | 
+ |   **ciclo di vita**   | Stabile | 
  |   **Corrente di default**   | vero | 
  |   **Obiettivo a lungo termine**   | vero | 
  |   **Storia**   | Aggiunto in 1.14 | 
@@ -319,7 +319,7 @@ Questo permette ERDDAP istanza per abbonarsi a remoto ERDDAP set di dati per agg
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Stabile | 
+ |   **ciclo di vita**   | Stabile | 
  |   **Corrente di default**   | vero | 
  |   **Obiettivo a lungo termine**   | vero | 
  |   **Storia**   | Aggiunto in 1.70 | 
@@ -331,19 +331,19 @@ Abbonamento e RSS aggiornamenti quando i file sottostanti cambiano. Il comportam
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Stabile | 
+ |   **ciclo di vita**   | Stabile | 
  |   **Corrente di default**   | vero | 
  |   **Obiettivo a lungo termine**   | vero | 
  |   **Storia**   | Aggiunto in 2.26 | 
 
-###  **abilita abilita abilita abilita abilita abilita abilita abilita abilita abilita abilita abilita abilita MqttBroker** 
+###  **abilitare abilitare abilitare abilitare MqttBroker** 
 
 Descrizione
 Inizia un broker MQTT interno all'interno dell'applicazione per gestire la messaggistica.
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Testing | 
+ |   **ciclo di vita**   | Testing | 
  |   **Corrente di default**   | falso | 
  |   **Obiettivo a lungo termine**   | impostato come desiderato | 
  |   **Storia**   | Aggiunto in 2.29.0 | 
@@ -355,12 +355,12 @@ Consente la pubblicazione di notifiche (come le modifiche del dataset) al broker
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Testing | 
+ |   **ciclo di vita**   | Testing | 
  |   **Corrente di default**   | falso | 
  |   **Obiettivo a lungo termine**   | impostato come desiderato | 
  |   **Storia**   | Aggiunto in 2.29.0 | 
 
-##  **🌐 Intestazioni Web/Configurazione** 
+##  **Intestazioni/configurazione del Web** 
 
 ###  **utilizzareHeadersFor Ur** 
 
@@ -369,22 +369,34 @@ Consente di utilizzare intestazioni HTTP per determinare i dettagli dell'URL del
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Stabile | 
+ |   **ciclo di vita**   | Stabile | 
  |   **Corrente di default**   | vero | 
  |   **Obiettivo a lungo termine**   | vero | 
  |   **Storia**   | Default cambiato in true in 2.28.0, Aggiunto in 2.27.0 | 
 
-###  **abilita abilita abilita abilita abilita abilita abilita abilita abilita abilita abilita abilita abilita Cors** 
+###  **abilitare abilitare abilitare abilitare Cors** 
 
 Descrizione
-Consente la condivisione delle risorse cross-Origin (CORSI) intestazioni sulle risposte HTTP.
+Consente la condivisione delle risorse cross-Origin (CORS) intestazioni sulle risposte HTTP.
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Stabile | 
+ |   **ciclo di vita**   | Stabile | 
  |   **Corrente di default**   | falso | 
  |   **Obiettivo a lungo termine**   | impostato come desiderato | 
  |   **Storia**   | Aggiunto in 2.26 | 
+
+###  **use422ForNoDataStatusCode** 
+
+Descrizione
+Risposte 422 Contenuti non elaborabili al posto di 404 quando una richiesta nomina un set di dati reale ma non corrisponde a dati, ad esempio quando un limite di tempo esclude ogni riga. Un client non può dire il default 404 a parte un dataset che non esiste, e i proxy che vietano i client dopo ripetuti 404s possono trattare le domande vuote ordinarie come scansione. Soggiornare nella gamma 4xx mantiene `aumento_for_status () ` e i controlli equivalenti in altri clienti che sparano. Un set di dati che sinceramente non c'è ancora risposte 404 in entrambi i modi.
+
+ | Proprietà | Dettagli | 
+ | --- | --- | 
+ |   **ciclo di vita**   | Stabile | 
+ |   **Corrente di default**   | falso | 
+ |   **Obiettivo a lungo termine**   | impostato come desiderato | 
+ |   **Storia**   | Aggiunto in 2.32.0 | 
 
 ##  **🔍 Ricerca** 
 
@@ -395,7 +407,7 @@ Attiva il motore di ricerca interno per utilizzare Apache Lucene.
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Testing | 
+ |   **ciclo di vita**   | Testing | 
  |   **Corrente di default**   | falso | 
  |   **Obiettivo a lungo termine**   | ? | 
  |   **Storia**   | Legacy | 
@@ -409,7 +421,7 @@ Consente la visualizzazione del browser "Files" per i dataset che lo supportano.
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Stabile | 
+ |   **ciclo di vita**   | Stabile | 
  |   **Corrente di default**   | vero | 
  |   **Obiettivo a lungo termine**   | vero | 
  |   **Storia**   | Aggiunto in 1.58 | 
@@ -421,7 +433,7 @@ Consente gli strumenti di conversione nell'interfaccia utente.
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Stabile | 
+ |   **ciclo di vita**   | Stabile | 
  |   **Corrente di default**   | vero | 
  |   **Obiettivo a lungo termine**   | vero | 
  |   **Storia**   | Aggiunto in 1.44 | 
@@ -433,7 +445,7 @@ Attiva il Sorter Slide.
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Stabile | 
+ |   **ciclo di vita**   | Stabile | 
  |   **Corrente di default**   | vero | 
  |   **Obiettivo a lungo termine**   | vero | 
  |   **Storia**   | Aggiunto in 1.44 | 
@@ -441,11 +453,11 @@ Attiva il Sorter Slide.
 ###  **dataProviderFormActive** 
 
 Descrizione
-Consente ai provider di dati di inserire i metadati.
+Consente al modulo di consentire ai fornitori di dati di inserire metadati.
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Stabile | 
+ |   **ciclo di vita**   | Stabile | 
  |   **Corrente di default**   | vero | 
  |   **Obiettivo a lungo termine**   | vero | 
  |   **Storia**   | Legacy | 
@@ -457,7 +469,7 @@ Consente la segnalazione di dataset non aggiornati.
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Stabile | 
+ |   **ciclo di vita**   | Stabile | 
  |   **Corrente di default**   | vero | 
  |   **Obiettivo a lungo termine**   | vero | 
  |   **Storia**   | Aggiunto in 1.82 | 
@@ -469,7 +481,7 @@ Attiva il servizio Mappa Web ( WMS ) interfaccia.
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Stabile | 
+ |   **ciclo di vita**   | Stabile | 
  |   **Corrente di default**   | vero | 
  |   **Obiettivo a lungo termine**   | vero | 
  |   **Storia**   | Aggiunto in 1.44 | 
@@ -477,11 +489,11 @@ Attiva il servizio Mappa Web ( WMS ) interfaccia.
 ###  **wmsClientActive** 
 
 Descrizione
-Consente l'interno WMS funzioni client.
+Consente l'interno WMS caratteristiche del cliente.
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | Stabile | 
+ |   **ciclo di vita**   | Stabile | 
  |   **Corrente di default**   | vero | 
  |   **Obiettivo a lungo termine**   | vero | 
  |   **Storia**   | Legacy | 
@@ -493,8 +505,8 @@ Abilita il RESTful interfaccia per i servizi geospaziali. Non completamente impl
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | In costruzione | 
- |   **Corrente di default**   | falso (Hardcoded)   | 
+ |   **ciclo di vita**   | In costruzione | 
+ |   **Corrente di default**   | falso (Difficoltà)   | 
  |   **Obiettivo a lungo termine**   | vero | 
 
 ###  **wcsActive** 
@@ -504,17 +516,17 @@ Consente il servizio di copertura Web ( WCS ) interfaccia. Non completamente imp
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | In costruzione | 
- |   **Corrente di default**   | falso (Hardcoded)   | 
+ |   **ciclo di vita**   | In costruzione | 
+ |   **Corrente di default**   | falso (Difficoltà)   | 
  |   **Obiettivo a lungo termine**   | vero | 
 
-###  **sos Active** 
+###  **sos** 
 
 Descrizione
 Consente il servizio di osservazione dei sensori ( SOS ) interfaccia.
 
  | Proprietà | Dettagli | 
  | --- | --- | 
- |   **Ciclo di vita**   | In costruzione | 
- |   **Corrente di default**   | falso (Hardcoded)   | 
+ |   **ciclo di vita**   | In costruzione | 
+ |   **Corrente di default**   | falso (Difficoltà)   | 
  |   **Obiettivo a lungo termine**   | vero | 

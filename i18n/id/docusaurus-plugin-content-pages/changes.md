@@ -7,6 +7,19 @@ title: "ERDDAP™ - Changes"
 
 Berikut adalah perubahan yang terkait dengan masing-masing ERDDAP™ Sitemap
 
+## Versi 2.31.4{#version-2314} 
+ (dirilis 2026-12-06) 
+
+*    **Login** 
+      * Pembaruan ketergantungan, alasan utama adalah untuk menangkap pembaruan keamanan di netcdf-java, meskipun diperbarui semua dependensi ke versi terbaru.
+
+## Versi 2.31.3{#version-2313} 
+## Versi 2.31.2{#version-2312} 
+ (dirilis 2026-11-19, 2026-11-20) 
+
+*    **Login** 
+      * Perubahan Docker untuk kerentanan keamanan Java   (menambahkan -XX:-UseBASE64 Intrinsics untuk java_OPTS) dan Tomcat (versi terbaru) 
+
 ## Versi 2.31.1{#version-2311} 
  (dirilis 2026-09-03) 
 
