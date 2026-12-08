@@ -3,7 +3,7 @@ title: "ERDDAP™ Documentation"
 ---
 ## รุ่นล่าสุด ERDDAP™ รุ่น{#latest-erddap-version} 
 
-2.31.1, ดู [เปลี่ยนเอกสาร](/changes#version-2311) ถึง [ดาวน์โหลดมัน](https://github.com/ERDDAP/erddap/releases/tag/v2.31.1) .
+2.31.4 ดู [เปลี่ยนเอกสาร](/changes#version-2314) ถึง [ดาวน์โหลดมัน](https://github.com/ERDDAP/erddap/releases/tag/v2.31.4) .
 
 ##  ERDDAP™ ข้อมูล{#erddap-information} 
 

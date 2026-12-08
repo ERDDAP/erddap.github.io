@@ -357,9 +357,9 @@ _Version 1.0.1, 20683 Bagh, MD5=988099e7e74da59fe35ec96e96efa7b5, اخذ شدہ 
      
 ### ایوارڈ انسٹال کریں. جنگ فائل{#install-the-erddapwar-file} 
 
-4. لینکس، میک اور ونڈوز پر _ ڈاؤن لوڈ [ایوارڈ.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war) عمل میں `حرارت/webapps` :
+4. لینکس، میک اور ونڈوز پر _ ڈاؤن لوڈ [ایوارڈ.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.4/ERDDAP-2.31.4.war) عمل میں `حرارت/webapps` :
 
-_Version 2,31.1, 719,561,982 Bagh, MD5=2F6D2B2992B3233CB918B80629A09853, اخذ شدہ بتاریخ: 2026-09-03__
+_Version 2,31.4, 718,131 Bagh, MD5=9DFBF6F58F6A6A29254E11BFBBB146E, اخذ شدہ بتاریخ۔ 2026-12-06__
 
 .war فائل بہت بڑی ہے کیونکہ اس میں نقشہ سازی کے لیے اعلیٰ حلول ساحل، سرحد اور اوپری ڈیٹا کی ضرورت ہوتی ہے۔
 
@@ -377,6 +377,7 @@ _Version 2,31.1, 719,561,982 Bagh, MD5=2F6D2B2992B3233CB918B80629A09853, اخذ 
    *  [2.28.1](https://github.com/ERDDAP/erddap/releases/download/v2.28.1/erddap.war)   (622,676,238 Box, MD5=48b4226045f950c8d69ef9521b9bc99c9, اخذ شدہ بتاریخ 2025-09-05) 
    *  [2.29.0](https://github.com/ERDDAP/erddap/releases/download/v2.29.0/erddap.war)   (706,788,135 Bagh, MD5=A5DC8D46CA27640FEB8CE4A8560, اخذ شدہ بتاریخ 2025-12-15) 
    *  [2.30.0](https://github.com/ERDDAP/erddap/releases/download/v2.30.0/ERDDAP-2.30.0.war)   (706,939,121 Base, MD5=CDC4B3D82A20B33A6623B85312F6DC21, اخذ شدہ بتاریخ 2026-04-06 ^ ا ب پ ت ٹ ث ج چ ح خ د ڈ ذ ت ٹ ث ج چ ح خ د خ د ڈ خ د خ د ڈ ڈ ڈ ڈ ڈ ڈ ڈ ڈ ڈ ڈ ڈ ڈ شا شا شا شا شا د شا د شا د شا ہ  خ شا ہ شا ر شا ہ ہو تا ہے۔) 
+   *  [2.31.1](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war)   (719,561,982 Bagh, MD5=2F6D2B2992B3233CB918B80629A09853, اخذ شدہ بتاریخ 2026-09-03) 
 
 ### رنگ (اِس سلسلے میں خاص ہدایات)  {#proxy} 
 

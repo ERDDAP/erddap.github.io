@@ -38,10 +38,10 @@ spec:
 ডিপ্লোমা প্রকাশ করে দেয় ERDDAP™ নিজেকে মুক্ত করো। দীর্ঘ সময় ধরে সমর্থনের মাধ্যমে আমরা সরকারি/অনুরোধ/দাস ডকার ছবি ব্যবহার করার সুপারিশ করছি।
 
 :::তথ্য
-মে হতে, [v2 30. 30](https://github.com/erddap/erddap/pkgs/container/erddap/779906687?tag=v2.30.0) সর্বশেষ সংস্করণটা ছিল। মাঝে মাঝে নিরাপত্তার সাথে মানিয়ে নেয়া বিজ্ঞতার কাজ।
+নভেম্বরের ২০ তারিখের দিকে, [v23.3](https://github.com/erddap/erddap/pkgs/container/erddap) সর্বশেষ সংস্করণটা ছিল। মাঝে মাঝে নিরাপত্তার সাথে মানিয়ে নেয়া বিজ্ঞতার কাজ।
 :::
 
-এই কনফিগারেশনের মধ্যে, সময়ের অঞ্চল সংক্রান্ত বৈশিষ্ট্য পরিচালনার উদ্দেশ্যে ব্যবহারযোগ্য কি-বাইন্ডিং ভেরিয়েবল সংক্রান্ত তথ্য চিহ্নিত করা হয়। ভলিউম আন-লক করার সময় সঠিক অনুমতি প্রদান করা হবে এবং বলো: ERDDAP™ কোয়েরনেট ইনগ্রেসের পিছনে বসে কিভাবে পথ অনুসরণ করতে হয়। আমরা PVC কে মাউন্ট করেছি `/erraplad`   (ডিফল্ট `স্বয়ংক্রিয় সংরক্ষণের ডিরেক্টরি` ) প্রবেশ করতে datasets.xml এবং প্রস্তুতি নাও। `/usr/local/bin/ সুদের মাত্রা` . .
+এই কনফিগারেশনের মধ্যে, সময়ের অঞ্চল সংক্রান্ত বৈশিষ্ট্য পরিচালনার উদ্দেশ্যে ব্যবহারযোগ্য কি-বাইন্ডিং ভেরিয়েবল সংক্রান্ত তথ্য চিহ্নিত করা হয়। ভলিউম আন-লক করার সময় সঠিক অনুমতি প্রদান করা হবে এবং বলো: ERDDAP™ কোয়েরনেট ইনগ্রেসের পিছনে বসে কিভাবে পথ অনুসরণ করতে হয়। আমরা PVC কে মাউন্ট করেছি `/erraplad`   (ডিফল্ট `স্বয়ংক্রিয় সংরক্ষণের ডিরেক্টরি` ) . . V2.31 ছবিটি এন্ট্রি পয়েন্ট চালিত `হলুদ-আর` এর উপর `/usr/local/bin/ সুদের মাত্রা` ব্যর্থতার রাস্তা, তাই শুধুমাত্র পাঠযোগ্য কনফিগ তালিকা ( `উন্নত ব্যবস্থা।` '%s' ` datasets.xml ` ) ওখানে মাউন্ট করা যায় না। পরিবর্তে, `কপি-কনফিগ` Config প্রারম্ভে মাউন্ট করা হবে `/errap-কনফিগ` এবং উভয় ফাইলের মধ্যে অনুলিপি করুন `তথ্য/হার্ড` চিহ্নিত সময়ের পরে ভলিউম বন্ধ করা হবে ERDDAP কন্টেইনার শুরু হয়.
 
 একটি ফাইল নির্মাণ করুন `স্থাপনা` :
 
@@ -60,9 +60,26 @@ spec:
       labels:
         app: erddap
     spec:
+      initContainers:
+      - name: copy-config
+        image: ghcr.io/erddap/erddap:v2.31.3
+        command:
+          - /bin/sh
+          - -c
+          - cp /erddap-config/setup/setup.xml /erddap-config/datasets/datasets.xml /usr/local/tomcat/content/erddap/
+        volumeMounts:
+        - name: erddap-storage
+          mountPath: /usr/local/tomcat/content/erddap
+          subPath: config
+        - name: setup-xml
+          mountPath: /erddap-config/setup
+          readOnly: true
+        - name: datasets-xml
+          mountPath: /erddap-config/datasets
+          readOnly: true
       containers:
       - name: erddap
-        image: ghcr.io/erddap/erddap:v2.30.0
+        image: ghcr.io/erddap/erddap:v2.31.3
         imagePullPolicy: "Always"
         ports:
         - name: http
@@ -120,6 +137,12 @@ spec:
       - name: erddap-storage
         persistentVolumeClaim:
           claimName: erddap-pvc
+      - name: setup-xml
+        configMap: 
+          name: setup-xml
+      - name: datasets-xml
+        configMap:
+          name: datasets-xml
 ```
 -  **তাজি** : টম্যাট সার্ভার এবং সময় অঞ্চল নির্ধারণ করে ERDDAP™ লগ।
 

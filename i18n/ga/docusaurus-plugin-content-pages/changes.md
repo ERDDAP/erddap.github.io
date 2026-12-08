@@ -7,6 +7,19 @@ title: "ERDDAP™ - Changes"
 
 Seo iad na hathruithe a bhaineann le gach ERDDAP™ scaoileadh.
 
+## Leagan 2.31.4{#version-2314} 
+ (scaoileadh 2026-12-06) 
+
+*    **Amharc ar gach eolas** 
+      * nuashonruithe Spleáchas, ba é an chúis is mó a ghabháil nuashonruithe slándála i netcdf-java, cé go cothrom le dáta go léir dependencies leagan is déanaí.
+
+## Leagan 2.31.3{#version-2313} 
+## Leagan 2.31.2{#version-2312} 
+ (2026-11-19, 2026-11-20) 
+
+*    **Amharc ar gach eolas** 
+      * Athruithe Docker do leochaileachtaí slándála i Java   (ag cur -XX:-UseBASE64 Intrinsics don JAVA_OPTS) agus Tomcat (leagan nuashonraithe) 
+
 ## Leagan 2.31.1{#version-2311} 
  (2026-09-03 scaoileadh) 
 

@@ -1,520 +1,532 @@
 # Bandeiras de Característica
 
-Esta página documenta as opções de configuração disponíveis no sistema. Essas bandeiras controlam várias características, capacidades experimentais e comportamentos legados.
+Esta página documenta as bandeiras de configuração disponíveis no sistema. Essas bandeiras controlam vários recursos, capacidades experimentais e comportamentos legados.
 
-##  **Legenda do ciclo de vida da bandeira** 
+##  **Bandeira Lifecycle Legenda** 
 
-*  **Estável:** Destinado como sinalizadores de longo prazo para permitir que os administradores alterem a funcionalidade. Seguro para a produção.
-*  **Teste:** Características que estão prontas para testes. Estes serão graduados em "Stable" ou eventualmente serão definidos para o seu valor alvo e ter a bandeira removida.
-*  **Em Construção:** Atualmente é codificado para false no código, independentemente da configuração. O recurso ainda não está pronto para uso.
+*  **Estável:** Destinado como bandeiras de longo prazo para permitir que os administradores alterem a funcionalidade. Seguro para a produção.
+*  **Teste:** Características que estão prontas para testes. Estes vão se formar para "Stable" ou eventualmente ser definido para o seu valor alvo e ter a bandeira removida.
+*  **Em construção:** Atualmente hardcoded para false no código, independentemente da configuração. O recurso ainda não está pronto para uso.
 
-##  **□ Otimizações nos testes** 
+##  **🚀 Otimizações em testes** 
 
-Estas são bandeiras susceptíveis de serem removidas no futuro.
+Estas são bandeiras susceptíveis de ser removidas no futuro.
 
-###  **Toque somente no tópicoQuando o item** 
+###  **toque Só quando aparece** 
 
-Designação das mercadorias
-Sinal de otimização. Se true, o tópico de toque só é executado quando existem itens para processar.
+Descrição
+Bandeira de otimização. Se for verdade, o thread touch só é executado quando há itens para processar.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
- |   **Ciclo de vida**   | Teste | 
+ | Eu... | Eu... | 
+ |   **Ciclo de vida**   | Testes | 
  |   **Padrão atual**   | verdadeiro | 
- |   **Objectivo a longo prazo**   | verdadeiro | 
- |   **Histórico**   | Adicionado em 2.29.0 | 
+ |   **Objetivo de longo prazo**   | verdadeiro | 
+ |   **História**   | Adicionado em 2.29.0 | 
 
 ###  **tarefaCacheClear** 
 
-Designação das mercadorias
-Activa a tarefa de fundo que limpa os itens expirados da 'cache'.
+Descrição
+Permite a tarefa de fundo que limpa itens expirados do cache.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
+ | Eu... | Eu... | 
  |   **Ciclo de vida**   | Estável | 
  |   **Padrão atual**   | verdadeiro | 
- |   **Objectivo a longo prazo**   | verdadeiro | 
- |   **Histórico**   | Adicionado em 2.27.0 | 
+ |   **Objetivo de longo prazo**   | verdadeiro | 
+ |   **História**   | Adicionado em 2.27.0 | 
 
 ###  **ncHeaderMakeFile** 
 
-Designação das mercadorias
-Se true o servidor irá gerar o arquivo nc inteiro antes de criar o resultado ncheader. A nova (preferido) comportamento quando false é gerar diretamente o resultado ncheader.
+Descrição
+Se for verdade, o servidor irá gerar todo o arquivo nc antes de criar o resultado ncheader. O novo (preferido) comportamento quando false é gerar diretamente o resultado do ncheader.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
- |   **Ciclo de vida**   | Teste | 
+ | Eu... | Eu... | 
+ |   **Ciclo de vida**   | Testes | 
  |   **Padrão atual**   | falso | 
- |   **Objectivo a longo prazo**   | falso | 
- |   **Histórico**   | Adicionado em 2.29.0 | 
+ |   **Objetivo de longo prazo**   | falso | 
+ |   **História**   | Adicionado em 2.29.0 | 
 
-###  **useEddReflexão** 
+###  **useReflexão Edd** 
 
-Designação das mercadorias
-Permite o uso de Java Reflexão para instanciar o EDD ( ERDDAP Conjunto de dados) aulas.
+Descrição
+Permite o uso de Java Reflexão para instantâneo EDD ( ERDDAP Conjunto de dados) aulas.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
- |   **Ciclo de vida**   | Teste | 
+ | Eu... | Eu... | 
+ |   **Ciclo de vida**   | Testes | 
  |   **Padrão atual**   | verdadeiro | 
- |   **Objectivo a longo prazo**   | verdadeiro | 
- |   **Histórico**   | Padrão alterado para verdadeiro em 2.28.0, adicionado em 2.25 | 
+ |   **Objetivo de longo prazo**   | verdadeiro | 
+ |   **História**   | O padrão mudou para true em 2.28.0, adicionado em 2.25 | 
 
-###  **fundoCriarSubsetTables** 
+###  **backgroundCreateSubsetTables** 
 
-Designação das mercadorias
-Permite que tabelas de subconjuntos sejam criadas em threads de fundo para melhorar o tempo de carregamento dos conjuntos de dados.
+Descrição
+Permite que as tabelas subdefinidas sejam criadas em threads de fundo para melhorar o tempo de carregamento dos conjuntos de dados.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
- |   **Ciclo de vida**   | Teste | 
+ | Eu... | Eu... | 
+ |   **Ciclo de vida**   | Testes | 
  |   **Padrão atual**   | verdadeiro | 
- |   **Objectivo a longo prazo**   | verdadeiro | 
- |   **Histórico**   | Adicionado em 2.29.0 | 
+ |   **Objetivo de longo prazo**   | verdadeiro | 
+ |   **História**   | Adicionado em 2.29.0 | 
 
-###  **useNcMetadataForFileTable** 
+###  **useMetadata para tabela de arquivos** 
 
-Designação das mercadorias
-Usos NetCDF metadados para povoar a visão da tabela de arquivos. Em particular, se um arquivo nc inclui real_range para cada variável, o carregamento do conjunto de dados pode pular a leitura do arquivo inteiro.
+Descrição
+Usos NetCDF metadados para preencher a exibição da tabela de arquivos. Em particular, se um arquivo nc inclui real_range para cada variável, o carregamento do conjunto de dados pode pular a leitura de todo o arquivo.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
+ | Eu... | Eu... | 
  |   **Ciclo de vida**   | Estável | 
  |   **Padrão atual**   | verdadeiro | 
- |   **Objectivo a longo prazo**   | verdadeiro | 
- |   **Histórico**   | Adicionado em 2.29.0 | 
+ |   **Objetivo de longo prazo**   | verdadeiro | 
+ |   **História**   | Adicionado em 2.29.0 | 
 
-##  **Comportamento do Sistema & Núcleo** 
+##  **r Comportamento de Sistema e Núcleo** 
 
-###  **e- mail IsActive** 
+###  **e-mail Ativar** 
 
-Designação das mercadorias
-Controla se o sistema tenta enviar e-mails reais (Por exemplo, para atualizações de assinatura ou relatórios de erro) através do servidor SMTP configurado.
+Descrição
+Controla se o sistema tenta enviar e-mails reais (por exemplo, para atualizações de assinatura ou relatórios de erro) através do servidor SMTP configurado.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
+ | Eu... | Eu... | 
  |   **Ciclo de vida**   | Estável | 
  |   **Padrão atual**   | falso | 
- |   **Objectivo a longo prazo**   | verdadeiro (Dependendo da configuração do administrador)   | 
- |   **Histórico**   | Legado | 
+ |   **Objetivo de longo prazo**   | verdadeiro (Dependente da configuração de admin)   | 
+ |   **História**   | Legado | 
 
 :::info Lógica
-Esta bandeira é calculada dinamicamente na inicialização. O padrão é false a menos que todas as credenciais SMTP necessárias (máquina, porta, usuário, senha, endereço) são estritamente fornecidos em setup.xml.
+Esta bandeira é calculada dinamicamente na inicialização. Ele padrão para false a menos que todas as credenciais SMTP necessárias (host, porta, usuário, senha, de endereço) são estritamente fornecidos em setup.xml.
 :::
 
-###  **showLoadErrorsOnStatusPage** 
+###  **mostrarLoadErrorsOnStatusPage** 
 
-Designação das mercadorias
-Determina se erros de carga detalhados são exibidos publicamente na página de status.
+Descrição
+Determina se os erros de carga de conjunto de dados detalhados são exibidos publicamente na página de status.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
+ | Eu... | Eu... | 
  |   **Ciclo de vida**   | Estável | 
  |   **Padrão atual**   | verdadeiro | 
- |   **Objectivo a longo prazo**   | definir como desejado | 
- |   **Histórico**   | Adicionado em 2.25 | 
+ |   **Objetivo de longo prazo**   | definido como desejado | 
+ |   **História**   | Adicionado em 2.25 | 
 
-###  **por omissãoAcessívelViaFiles** 
+###  **defaultAccessibleViaFiles** 
 
-Designação das mercadorias
+Descrição
 Define o comportamento padrão para se os arquivos subjacentes de um conjunto de dados podem ser acessados no serviço de arquivos.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
+ | Eu... | Eu... | 
  |   **Ciclo de vida**   | Estável | 
  |   **Padrão atual**   | falso | 
- |   **Objectivo a longo prazo**   | falso | 
- |   **Histórico**   | Adicionado em 2.10 | 
+ |   **Objetivo de longo prazo**   | falso | 
+ |   **História**   | Adicionado em 2.10 | 
 
-##  **Datasets** 
+##  **s Datasets** 
 
-###  **start rápido** 
+###  **O que é isso?** 
 
-Designação das mercadorias
-Se habilitado, o sistema tenta iniciar mais rápido pulando certas verificações profundas de validação de conjuntos de dados durante a inicialização.
+Descrição
+Se ativado, o sistema tenta começar mais rápido pulando algumas verificações profundas de validação em conjuntos de dados durante a inicialização.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
+ | Eu... | Eu... | 
  |   **Ciclo de vida**   | Estável | 
  |   **Padrão atual**   | verdadeiro | 
- |   **Objectivo a longo prazo**   | verdadeiro | 
- |   **Histórico**   | Adicionado em 1.38 | 
+ |   **Objetivo de longo prazo**   | verdadeiro | 
+ |   **História**   | Adicionado em 1.38 | 
 
-###  **enableEnvParsing** 
+###  **habilitar a participação** 
 
-Designação das mercadorias
-Activa o processamento da datasets.xml arquivo com um [Substitutor de Textos](https://commons.apache.org/proper/commons-text/apidocs/org/apache/commons/text/StringSubstitutor.html) . Isto tem muitos usos, incluindo definir valores privados (como senhas) utilizando variáveis de ambiente.
+Descrição
+Permite o processamento datasets.xml arquivo com um [Segmento Substituto](https://commons.apache.org/proper/commons-text/apidocs/org/apache/commons/text/StringSubstitutor.html) . Isso tem muitos usos, incluindo definir valores privados (como senhas) usando variáveis de ambiente.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
+ | Eu... | Eu... | 
  |   **Ciclo de vida**   | Estável | 
  |   **Padrão atual**   | verdadeiro | 
- |   **Objectivo a longo prazo**   | definir como desejado | 
- |   **Histórico**   | Adicionado em 2.29.0 | 
+ |   **Objetivo de longo prazo**   | definido como desejado | 
+ |   **História**   | Adicionado em 2.29.0 | 
 
-###  **useSaxParser** 
+###  **uso deParser** 
 
-Designação das mercadorias
-Muda o motor interno de análise XML para usar um SAX (API simples para XML) analisador em vez do analisador DOM. Isto permite algumas novas funcionalidades avançadas como o XInclude, e [atributos de exibição personalizados](https://erddap.github.io/docs/server-admin/display-info?_highlight=usesaxparser#usage-instructions) .
+Descrição
+Troca o motor de análise XML interno para usar um SAX (API simples para XML) parser em vez do parser DOM. Isso permite que algumas novas funcionalidades avançadas como o XInclude, e [atributos de exibição personalizados](https://erddap.github.io/docs/server-admin/display-info?_highlight=usesaxparser#usage-instructions) .
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
- |   **Ciclo de vida**   | Teste | 
+ | Eu... | Eu... | 
+ |   **Ciclo de vida**   | Testes | 
  |   **Padrão atual**   | falso | 
- |   **Objectivo a longo prazo**   | verdadeiro | 
- |   **Histórico**   | Adicionado em 2.25 | 
+ |   **Objetivo de longo prazo**   | verdadeiro | 
+ |   **História**   | Adicionado em 2.25 | 
 
 ###  **listPrivateDatasets** 
 
-Designação das mercadorias
-Determina se conjuntos de dados privados (os que requerem autenticação) aparecer na lista de dados principal.
+Descrição
+Determina se conjuntos de dados privados (aqueles que requerem autenticação) aparecer na lista principal de conjuntos de dados.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
+ | Eu... | Eu... | 
  |   **Ciclo de vida**   | Estável | 
  |   **Padrão atual**   | falso | 
- |   **Objectivo a longo prazo**   | falso | 
- |   **Histórico**   | Adicionado em 1.20 | 
+ |   **Objetivo de longo prazo**   | falso | 
+ |   **História**   | Adicionado em 1.20 | 
 
-###  **Limites políticosActive** 
+###  **políticaBoundaries Ação** 
 
-Designação das mercadorias
-Controla se os limites políticos podem ser traçados em mapas.
+Descrição
+Controles se as fronteiras políticas podem ser traçadas nos mapas.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
+ | Eu... | Eu... | 
  |   **Ciclo de vida**   | Estável | 
  |   **Padrão atual**   | verdadeiro | 
- |   **Objectivo a longo prazo**   | verdadeiro | 
- |   **Histórico**   | Adicionado em 1.80 | 
+ |   **Objetivo de longo prazo**   | verdadeiro | 
+ |   **História**   | Adicionado em 1.80 | 
 
-###  **forceSyncronousLoading** 
+###  **forçaSincronousLoading** 
 
-Designação das mercadorias
+Descrição
 Carregar conjuntos de dados síncronos em vez de carga de fundo diferida.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
+ | Eu... | Eu... | 
  |   **Ciclo de vida**   | Estável | 
  |   **Padrão atual**   | falso | 
- |   **Objectivo a longo prazo**   | falso | 
- |   **Histórico**   | Adicionado em 2.30 | 
+ |   **Objetivo de longo prazo**   | falso | 
+ |   **História**   | Adicionado em 2.30 | 
 
-##  **Metadados & Normas** 
+##  **s Metadata & Standards** 
 
-###  **fgdcActive** 
+###  **fgdc Ação** 
 
-Designação das mercadorias
-Gera e serve FGDC (Geográfica Federal Comité de dados) metadados.
+Descrição
+Gera e serve FGDC (Geografia Federal Comissão de dados) metadados.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
+ | Eu... | Eu... | 
  |   **Ciclo de vida**   | Estável | 
  |   **Padrão atual**   | verdadeiro | 
- |   **Objectivo a longo prazo**   | verdadeiro | 
- |   **Histórico**   | Adicionado em 1.38 | 
+ |   **Objetivo de longo prazo**   | verdadeiro | 
+ |   **História**   | Adicionado em 1.38 | 
 
-###  **iso19115 Activo** 
+###  **INSTITUIÇÕES Activo** 
 
-Designação das mercadorias
+Descrição
 Gera e serve metadados ISO 19115.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
+ | Eu... | Eu... | 
  |   **Ciclo de vida**   | Estável | 
  |   **Padrão atual**   | verdadeiro | 
- |   **Objectivo a longo prazo**   | verdadeiro | 
- |   **Histórico**   | Adicionado em 1.38 | 
+ |   **Objetivo de longo prazo**   | verdadeiro | 
+ |   **História**   | Adicionado em 1.38 | 
 
-###  **usarSisISO19115** 
+###  **useSisISO19115** 
 
-Designação das mercadorias
-Usa a biblioteca Apache SIS para gerar metadados ISO 19115 em vez do gerador legado. Se isso estiver ligado e o usoSisISO19139 não estiver ligado, os metadados padrão do IOS 19115 estarão no formato ISO19115_3_2016. Se isso for falso, o formato padrão estará no formato ISO19115_2.
+Descrição
+Usa a biblioteca Apache SIS para gerar metadados ISO 19115 em vez do gerador legado. Se isso estiver ligado e usar o SisISO19139 não estiver ligado, os metadados IOS 19115 padrão estarão no formato ISO19115_3_2016. Se este for false, o formato padrão estará no formato ISO19115_2 modificado legado.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
- |   **Ciclo de vida**   | Teste | 
+ | Eu... | Eu... | 
+ |   **Ciclo de vida**   | Testes | 
  |   **Padrão atual**   | falso | 
- |   **Objectivo a longo prazo**   | verdadeiro | 
- |   **Histórico**   | Adicionado em 2.26 | 
+ |   **Objetivo de longo prazo**   | verdadeiro | 
+ |   **História**   | Adicionado em 2.26 | 
 
-###  **usoSisISO19139** 
+###  **useSisISO19139** 
 
-Designação das mercadorias
+Descrição
 Usa a biblioteca Apache SIS para gerar metadados ISO19139_2007.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
- |   **Ciclo de vida**   | Teste | 
+ | Eu... | Eu... | 
+ |   **Ciclo de vida**   | Testes | 
  |   **Padrão atual**   | falso | 
- |   **Objectivo a longo prazo**   | falso | 
- |   **Histórico**   | Adicionado em 2.29.0 | 
+ |   **Objetivo de longo prazo**   | falso | 
+ |   **História**   | Adicionado em 2.29.0 | 
 
 ###  **jsonldActive** 
 
-Designação das mercadorias
-Gera e serve JSON-LD (Dados Ligados) metadados.
+Descrição
+Gera e serve JSON-LD (Dados ligados) metadados.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
+ | Eu... | Eu... | 
  |   **Ciclo de vida**   | Estável | 
  |   **Padrão atual**   | verdadeiro | 
- |   **Objectivo a longo prazo**   | verdadeiro | 
- |   **Histórico**   | Legado | 
+ |   **Objetivo de longo prazo**   | verdadeiro | 
+ |   **História**   | Legado | 
 
-###  **gerarCroissantSchema** 
+###  **Gerenciador de arquivos** 
 
-Designação das mercadorias
+Descrição
 Gera o esquema de metadados "Croissant" como o esquema padrão para a prontidão de aprendizado de máquina.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
- |   **Ciclo de vida**   | Teste | 
+ | Eu... | Eu... | 
+ |   **Ciclo de vida**   | Testes | 
  |   **Padrão atual**   | verdadeiro | 
- |   **Objectivo a longo prazo**   | verdadeiro | 
- |   **Histórico**   | Adicionado em 2.28.0 | 
+ |   **Objetivo de longo prazo**   | verdadeiro | 
+ |   **História**   | Adicionado em 2.28.0 | 
 
-###  **Variáveis devem terIoosCategoria** 
+###  **variáveisMustHaveIoosCategoria** 
 
-Designação das mercadorias
-Força que as variáveis devem ter um atributo categoria IOOS.
+Descrição
+Fortalece que as variáveis devem ter um atributo de categoria IOOS.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
+ | Eu... | Eu... | 
  |   **Ciclo de vida**   | Estável | 
  |   **Padrão atual**   | verdadeiro | 
- |   **Objectivo a longo prazo**   | definir como desejado | 
- |   **Histórico**   | Legado | 
+ |   **Objetivo de longo prazo**   | definido como desejado | 
+ |   **História**   | Legado | 
 
-###  **includeNcCFSubsetVariables** 
+###  **incluir NcCF SubsetVariables** 
 
-Designação das mercadorias
-O comportamento legado foi gerar variáveis de subconjunto apenas para os conjuntos de dados EDDTableFromNcCFFiles. Isto foi adicionado para padrão o comportamento para EDDTableFromNcCFFiles para ser consistente com outros tipos de conjunto de dados. Se você precisar do legado automático subsetVariables Você pode habilitar isso. A melhor solução seria adicionar subsetVariables à definição do conjunto de dados.
+Descrição
+O comportamento de legado foi gerar variáveis subconjuntas apenas para conjuntos de dados EDDTableFromNcCFFiles. Isso foi adicionado para padrão o comportamento para EDDTableFromNcCFFiles para ser consistente com outros tipos de conjuntos de dados. Se você precisar do legado automático subsetVariables você pode ativar isso. A melhor solução seria adicionar subsetVariables para a definição de conjunto de dados.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
- |   **Ciclo de vida**   | Teste | 
+ | Eu... | Eu... | 
+ |   **Ciclo de vida**   | Testes | 
  |   **Padrão atual**   | falso | 
- |   **Objectivo a longo prazo**   | falso | 
- |   **Histórico**   | Adicionado em 2.26 | 
+ |   **Objetivo de longo prazo**   | falso | 
+ |   **História**   | Adicionado em 2.26 | 
 
-##  **Assinaturas e Notificações** 
+##  **s Subscrições e Notificações** 
 
-###  **subscriptionSystemActive** 
+###  **subscrição Sistema Ativo** 
 
-Designação das mercadorias
-Activa o sistema de subscrição de e- mail para actualizações de conjuntos de dados.
-
- | Propriedade | Detalhes | 
- | ...---- | ...---- | 
- |   **Ciclo de vida**   | Estável | 
- |   **Padrão atual**   | verdadeiro | 
- |   **Objectivo a longo prazo**   | verdadeiro | 
- |   **Histórico**   | Adicionado em 1.14 | 
-
-###  **subscreverParaRemoteErddapDataset** 
-
-Designação das mercadorias
-Permite isto ERDDAP instância para subscrever o remoto ERDDAP conjuntos de dados para atualizações.
+Descrição
+Permite o sistema de assinatura por e-mail para atualizações de conjuntos de dados.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
+ | Eu... | Eu... | 
  |   **Ciclo de vida**   | Estável | 
  |   **Padrão atual**   | verdadeiro | 
- |   **Objectivo a longo prazo**   | verdadeiro | 
- |   **Histórico**   | Adicionado em 1.70 | 
+ |   **Objetivo de longo prazo**   | verdadeiro | 
+ |   **História**   | Adicionado em 1.14 | 
 
-###  **atualizarSubsRssOnFileChanges** 
+###  **Assinatura de dados** 
 
-Designação das mercadorias
-Inscrição de gatilhos e RSS atualizações quando os arquivos subjacentes mudam. O comportamento legado foi apenas para fazer atualizações no reload de dataset (que alguns servidores tinham tão raramente como semanalmente) .
+Descrição
+Permite isso ERDDAP exemplo para se inscrever no remoto ERDDAP datasets para atualizações.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
+ | Eu... | Eu... | 
  |   **Ciclo de vida**   | Estável | 
  |   **Padrão atual**   | verdadeiro | 
- |   **Objectivo a longo prazo**   | verdadeiro | 
- |   **Histórico**   | Adicionado em 2.26 | 
+ |   **Objetivo de longo prazo**   | verdadeiro | 
+ |   **História**   | Adicionado em 1.70 | 
 
-###  **activar MqttBroker** 
+###  **updateSubsRssOnFileChanges** 
 
-Designação das mercadorias
+Descrição
+Assinatura de acionadores e RSS atualizações quando os arquivos subjacentes mudam. O comportamento legado era apenas fazer atualizações sobre a recarga de conjuntos de dados (que alguns servidores tinham tão pouco como semanalmente) .
+
+ | Propriedade | Detalhes | 
+ | Eu... | Eu... | 
+ |   **Ciclo de vida**   | Estável | 
+ |   **Padrão atual**   | verdadeiro | 
+ |   **Objetivo de longo prazo**   | verdadeiro | 
+ |   **História**   | Adicionado em 2.26 | 
+
+###  **habilitar MqtttBroker** 
+
+Descrição
 Inicia um corretor MQTT interno dentro do aplicativo para lidar com mensagens.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
- |   **Ciclo de vida**   | Teste | 
+ | Eu... | Eu... | 
+ |   **Ciclo de vida**   | Testes | 
  |   **Padrão atual**   | falso | 
- |   **Objectivo a longo prazo**   | definir como desejado | 
- |   **Histórico**   | Adicionado em 2.29.0 | 
+ |   **Objetivo de longo prazo**   | definido como desejado | 
+ |   **História**   | Adicionado em 2.29.0 | 
 
-###  **publicarMqttNotif** 
+###  **Anúncio grátis para sua empresa** 
 
-Designação das mercadorias
-Permite a publicação de notificações (como alterações no conjunto de dados) ao corretor da MQTT.
+Descrição
+Permite a publicação de notificações (como alterações de dataset) para a corretora MQTT.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
- |   **Ciclo de vida**   | Teste | 
+ | Eu... | Eu... | 
+ |   **Ciclo de vida**   | Testes | 
  |   **Padrão atual**   | falso | 
- |   **Objectivo a longo prazo**   | definir como desejado | 
- |   **Histórico**   | Adicionado em 2.29.0 | 
+ |   **Objetivo de longo prazo**   | definido como desejado | 
+ |   **História**   | Adicionado em 2.29.0 | 
 
-##  **Cabeçalhos/Configuração Web** 
+##  **tion Cabeçalhos da Web / configuração** 
 
-###  **Use o HeadersFor Url** 
+###  **Usar Headers para Url.** 
 
-Designação das mercadorias
-Permite usar cabeçalhos HTTP para determinar os detalhes do URL da solicitação (útil atrás de proxies) .
+Descrição
+Permite usar cabeçalhos HTTP para determinar os detalhes do URL de solicitação (útil atrás de proxies) .
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
+ | Eu... | Eu... | 
  |   **Ciclo de vida**   | Estável | 
  |   **Padrão atual**   | verdadeiro | 
- |   **Objectivo a longo prazo**   | verdadeiro | 
- |   **Histórico**   | Padrão alterado para verdadeiro em 2.28.0, Adicionado em 2.27.0 | 
+ |   **Objetivo de longo prazo**   | verdadeiro | 
+ |   **História**   | Default mudou para true em 2.28.0, adicionado em 2.27.0 | 
 
-###  **activar Cors** 
+###  **habilitar Cors** 
 
-Designação das mercadorias
-Activa a Partilha de Recursos de Origem Cruzada (CORS) cabeçalhos nas respostas HTTP.
+Descrição
+Permite a partilha de recursos Cross-Origin (CORSÃO) cabeçalhos em respostas HTTP.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
+ | Eu... | Eu... | 
  |   **Ciclo de vida**   | Estável | 
  |   **Padrão atual**   | falso | 
- |   **Objectivo a longo prazo**   | definir como desejado | 
- |   **Histórico**   | Adicionado em 2.26 | 
+ |   **Objetivo de longo prazo**   | definido como desejado | 
+ |   **História**   | Adicionado em 2.26 | 
 
-##  **Pesquisar** 
+###  **use422ForNoDataStatusCode** 
 
-###  **UseLucineSearch Engine** 
-
-Designação das mercadorias
-Muda o motor de busca interno para usar o Apache Lucene.
+Descrição
+Respostas 422 Conteúdo não processável em vez de 404 quando uma solicitação nomeia um conjunto de dados real, mas não corresponde a nenhum dado, por exemplo, quando uma restrição de tempo exclui cada linha. Um cliente não pode contar o padrão 404 além de um conjunto de dados que não existe, e proxies que banem os clientes após 404s repetidos podem tratar consultas vazias ordinárias como digitalização. Ficar no intervalo 4xx mantém `eleg_for_status () ` e as verificações equivalentes em outros clientes disparando. Um conjunto de dados que realmente não está lá ainda responde 404 de qualquer maneira.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
- |   **Ciclo de vida**   | Teste | 
+ | Eu... | Eu... | 
+ |   **Ciclo de vida**   | Estável | 
  |   **Padrão atual**   | falso | 
- |   **Objectivo a longo prazo**   | ? | 
- |   **Histórico**   | Legado | 
+ |   **Objetivo de longo prazo**   | definido como desejado | 
+ |   **História**   | Adicionado em 2.32.0 | 
 
-##  **Serviços & Protocolos** 
+##  **  Pesquisa** 
 
-###  **ficheirosActive** 
+###  **usar LuceneSearchEngine** 
 
-Designação das mercadorias
-Activa a vista do navegador "Arquivos" para conjuntos de dados que o suportam.
-
- | Propriedade | Detalhes | 
- | ...---- | ...---- | 
- |   **Ciclo de vida**   | Estável | 
- |   **Padrão atual**   | verdadeiro | 
- |   **Objectivo a longo prazo**   | verdadeiro | 
- |   **Histórico**   | Adicionado em 1.58 | 
-
-###  **conversoresActive** 
-
-Designação das mercadorias
-Activa as ferramentas de conversão na UI.
+Descrição
+Alterna o motor de busca interno para usar o Apache Lucene.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
+ | Eu... | Eu... | 
+ |   **Ciclo de vida**   | Testes | 
+ |   **Padrão atual**   | falso | 
+ |   **Objetivo de longo prazo**   | ? | 
+ |   **História**   | Legado | 
+
+##  **s Serviços e Protocolos** 
+
+###  **arquivos Ativar** 
+
+Descrição
+Permite a visualização do navegador "Files" para conjuntos de dados que o suportam.
+
+ | Propriedade | Detalhes | 
+ | Eu... | Eu... | 
  |   **Ciclo de vida**   | Estável | 
  |   **Padrão atual**   | verdadeiro | 
- |   **Objectivo a longo prazo**   | verdadeiro | 
- |   **Histórico**   | Adicionado em 1.44 | 
+ |   **Objetivo de longo prazo**   | verdadeiro | 
+ |   **História**   | Adicionado em 1.58 | 
+
+###  **conversoresAtiva** 
+
+Descrição
+Permite ferramentas de conversão na interface do usuário.
+
+ | Propriedade | Detalhes | 
+ | Eu... | Eu... | 
+ |   **Ciclo de vida**   | Estável | 
+ |   **Padrão atual**   | verdadeiro | 
+ |   **Objetivo de longo prazo**   | verdadeiro | 
+ |   **História**   | Adicionado em 1.44 | 
 
 ###  **slideSorterActive** 
 
-Designação das mercadorias
-Activa a Ordenação de Slides.
+Descrição
+Permite o Slide Sorter.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
+ | Eu... | Eu... | 
  |   **Ciclo de vida**   | Estável | 
  |   **Padrão atual**   | verdadeiro | 
- |   **Objectivo a longo prazo**   | verdadeiro | 
- |   **Histórico**   | Adicionado em 1.44 | 
+ |   **Objetivo de longo prazo**   | verdadeiro | 
+ |   **História**   | Adicionado em 1.44 | 
 
 ###  **dataProviderFormActive** 
 
-Designação das mercadorias
-Activa o formulário que permite aos fornecedores de dados introduzir metadados.
+Descrição
+Permite que o formulário permita que os provedores de dados insiram metadados.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
+ | Eu... | Eu... | 
  |   **Ciclo de vida**   | Estável | 
  |   **Padrão atual**   | verdadeiro | 
- |   **Objectivo a longo prazo**   | verdadeiro | 
- |   **Histórico**   | Legado | 
+ |   **Objetivo de longo prazo**   | verdadeiro | 
+ |   **História**   | Legado | 
 
-###  **OutOfDateDatasetsActive** 
+###  **outOfDateDatasetsActive** 
 
-Designação das mercadorias
-Permite o relatório de conjuntos de dados desatualizados.
+Descrição
+Permite o relato de conjuntos de dados desatualizados.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
+ | Eu... | Eu... | 
  |   **Ciclo de vida**   | Estável | 
  |   **Padrão atual**   | verdadeiro | 
- |   **Objectivo a longo prazo**   | verdadeiro | 
- |   **Histórico**   | Adicionado em 1.82 | 
+ |   **Objetivo de longo prazo**   | verdadeiro | 
+ |   **História**   | Adicionado em 1.82 | 
 
 ###  **wmsActive** 
 
-Designação das mercadorias
-Activa o Serviço de Mapa Web ( WMS ) interface.
+Descrição
+Permite o serviço Web Map ( WMS ) interface.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
+ | Eu... | Eu... | 
  |   **Ciclo de vida**   | Estável | 
  |   **Padrão atual**   | verdadeiro | 
- |   **Objectivo a longo prazo**   | verdadeiro | 
- |   **Histórico**   | Adicionado em 1.44 | 
+ |   **Objetivo de longo prazo**   | verdadeiro | 
+ |   **História**   | Adicionado em 1.44 | 
 
 ###  **wmsClientActive** 
 
-Designação das mercadorias
-Activa o interior WMS Características do cliente.
+Descrição
+Permite o interno WMS características do cliente.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
+ | Eu... | Eu... | 
  |   **Ciclo de vida**   | Estável | 
  |   **Padrão atual**   | verdadeiro | 
- |   **Objectivo a longo prazo**   | verdadeiro | 
- |   **Histórico**   | Legado | 
+ |   **Objetivo de longo prazo**   | verdadeiro | 
+ |   **História**   | Legado | 
 
 ###  **geoServicesRestActive** 
 
-Designação das mercadorias
-Activar a RESTful interface para Serviços Geoespaciais. Não totalmente implementado.
+Descrição
+Permite o RESTful interface para Geospatial Services. Não totalmente implementado.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
- |   **Ciclo de vida**   | Em Construção | 
- |   **Padrão atual**   | falso (Codificado)   | 
- |   **Objectivo a longo prazo**   | verdadeiro | 
+ | Eu... | Eu... | 
+ |   **Ciclo de vida**   | Construção | 
+ |   **Padrão atual**   | falso (Códigos rígidos)   | 
+ |   **Objetivo de longo prazo**   | verdadeiro | 
 
-###  **wcsActive** 
+###  **Ativação** 
 
-Designação das mercadorias
-Activa o Serviço de Cobertura Web ( WCS ) interface. Não totalmente implementado.
+Descrição
+Permite o Serviço de Cobertura da Web ( WCS ) interface. Não totalmente implementado.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
- |   **Ciclo de vida**   | Em Construção | 
- |   **Padrão atual**   | falso (Codificado)   | 
- |   **Objectivo a longo prazo**   | verdadeiro | 
+ | Eu... | Eu... | 
+ |   **Ciclo de vida**   | Construção | 
+ |   **Padrão atual**   | falso (Códigos rígidos)   | 
+ |   **Objetivo de longo prazo**   | verdadeiro | 
 
 ###  **sosActive** 
 
-Designação das mercadorias
-Activa o Serviço de Observação do Sensor ( SOS ) interface.
+Descrição
+Permite o Serviço de Observação do Sensor ( SOS ) interface.
 
  | Propriedade | Detalhes | 
- | ...---- | ...---- | 
- |   **Ciclo de vida**   | Em Construção | 
- |   **Padrão atual**   | falso (Codificado)   | 
- |   **Objectivo a longo prazo**   | verdadeiro | 
+ | Eu... | Eu... | 
+ |   **Ciclo de vida**   | Construção | 
+ |   **Padrão atual**   | falso (Códigos rígidos)   | 
+ |   **Objetivo de longo prazo**   | verdadeiro | 

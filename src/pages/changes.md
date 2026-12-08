@@ -7,6 +7,19 @@ ERDDAP™ is a great example of [User-Driven Innovation](https://en.wikipedia.or
 
 Here are the changes associated with each ERDDAP™ release.
 
+## Version 2.31.4 {#version-2314}
+(released 2026-12-06)
+
+*   **Changes**
+      * Dependency updates, the main reason was to capture security updates in netcdf-java, though updated all dependencies to latest version.
+
+## Version 2.31.3 {#version-2313}
+## Version 2.31.2 {#version-2312}
+(released 2026-11-19, 2026-11-20)
+
+*   **Changes**
+      * Docker changes for security vulnerabilities in Java (adding -XX:-UseBASE64Intrinsics to the JAVA_OPTS) and Tomcat (updated version)
+
 ## Version 2.31.1 {#version-2311}
 (released 2026-09-03)
 

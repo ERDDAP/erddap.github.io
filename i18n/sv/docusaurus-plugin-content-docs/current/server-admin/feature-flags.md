@@ -75,7 +75,7 @@ Tillåter att subset tabeller skapas i bakgrundstrådar för att förbättra dat
 ###  **AnvändNcMetadataForFileTable** 
 
 Beskrivning
-Användning NetCDF metadata för att fylla filtabellvyn. I synnerhet om en nc-fil innehåller faktisk_range för varje variabel kan datasetbelastningen hoppa över att läsa hela filen.
+Användning NetCDF metadata för att fylla filtabellvyn. I synnerhet om en nc-fil innehåller faktisk_range för varje variabel kan dataset-laddningen hoppa över att läsa hela filen.
 
  | Fastighet | Detaljer | 
  | -------- | -------- | 
@@ -86,7 +86,7 @@ Användning NetCDF metadata för att fylla filtabellvyn. I synnerhet om en nc-fi
 
 ##  **System & Core Behavior** 
 
-###  **e-post e-post e-post e-post e-post e-post e-post e-post e-post e-post e-post e-post e-post e-post e-post e-post e-post e-mail e-post e-post e-post e-post e-post e-post e-post e-post e-post e-post e-mail e-mail e-post e-post e-post e-post e-post e-post e-post e-post e-post e-mail e-post e-post e-mail e-mail e-mail e-mail e-mail e-post e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e-mail e IsAktiv** 
+###  **e-post e-post e-post e-post e-post e-post e-post IsActive** 
 
 Beskrivning
 Kontrollerar om systemet försöker skicka faktiska e-postmeddelanden (t.ex. för abonnemangsuppdateringar eller felrapporter) via konfigurerad SMTP-server.
@@ -98,9 +98,9 @@ Kontrollerar om systemet försöker skicka faktiska e-postmeddelanden (t.ex. fö
  |   **Långsiktigt mål**   | sanning sant (Beroende på admin config)   | 
  |   **Historia historia**   | Legacy | 
 
-Info Logic
+:::Info Logic
 Denna flagga beräknas dynamiskt vid start. Det standarder för falskt om inte alla krävs SMTP-uppgifter (värd, port, användare, lösenord, från-adress) är strikt tillhandahålls i setup.xml.
-::::::
+:::
 
 ###  **ShowLoadErrorsOnStatusPage** 
 
@@ -214,7 +214,7 @@ Genererar och tjänar FGDC (Federal Geographic Datakommittén) metadata.
  |   **Långsiktigt mål**   | sanning sant | 
  |   **Historia historia**   | Tillagd i 1.38 | 
 
-###  **iso19115 Aktivt** 
+###  **iso19115 Aktiv** 
 
 Beskrivning
 Genererar och serverar ISO 19115 metadata.
@@ -315,7 +315,7 @@ Möjliggör e-postabonnemangssystemet för datasetuppdateringar.
 ###  **Prenumerera påRemoteErddapDataset** 
 
 Beskrivning
-Tillåter detta ERDDAP instans att prenumerera på fjärrkontroll ERDDAP dataset för uppdateringar.
+Tillåter detta ERDDAP instans att prenumerera på fjärrkontroll ERDDAP Dataset för uppdateringar.
 
  | Fastighet | Detaljer | 
  | -------- | -------- | 
@@ -336,7 +336,7 @@ Triggers prenumeration och RSS uppdateringar när underliggande filer ändras. D
  |   **Långsiktigt mål**   | sanning sant | 
  |   **Historia historia**   | Tillagd i 2,26 | 
 
-###  **möjliggöra MqttBroker** 
+###  **aktivera MqttBroker** 
 
 Beskrivning
 Startar en intern MQTT-mäklare inom ansökan för att hantera meddelanden.
@@ -374,7 +374,7 @@ Tillåter att använda HTTP-rubriker för att bestämma begäran URL-information
  |   **Långsiktigt mål**   | sanning sant | 
  |   **Historia historia**   | Standard ändrades till sant i 2.28.0, Added in 2.27.0 | 
 
-###  **möjliggöra Cors** 
+###  **aktivera Cors** 
 
 Beskrivning
 Möjliggör Cross-Origin Resource Sharing (Kor) rubriker på HTTP svar.
@@ -385,6 +385,18 @@ Möjliggör Cross-Origin Resource Sharing (Kor) rubriker på HTTP svar.
  |   **Nuvarande standard**   | falska lögner | 
  |   **Långsiktigt mål**   | som önskat | 
  |   **Historia historia**   | Tillagd i 2,26 | 
+
+###  **Använd422ForNoDataStatusCode** 
+
+Beskrivning
+Svar 422 Obearbetat innehåll istället för 404 när en förfrågan namnger en riktig datamängd men matchar inga data, till exempel när en tidsbegränsning utesluter varje rad. En klient kan inte berätta för standard 404 förutom en datamängd som inte existerar, och proxyer som förbjuder kunder efter upprepade 404 kan behandla vanliga tomma frågor som skanning. Att stanna i 4xx-området håller `__for_status () ` och motsvarande kontroller i andra klienter som skjuter. En datamängd som verkligen inte finns svarar fortfarande 404.
+
+ | Fastighet | Detaljer | 
+ | -------- | -------- | 
+ |   **Livscykel**   | Stabilt | 
+ |   **Nuvarande standard**   | falska lögner | 
+ |   **Långsiktigt mål**   | som önskat | 
+ |   **Historia historia**   | Tillagd i 2.32.0 | 
 
 ##  **· Häftad sökning** 
 
@@ -412,7 +424,7 @@ Möjliggör webbläsarvyn "Files" för dataset som stöder den.
  |   **Livscykel**   | Stabilt | 
  |   **Nuvarande standard**   | sanning sant | 
  |   **Långsiktigt mål**   | sanning sant | 
- |   **Historia historia**   | Tillagd i 1,58 | 
+ |   **Historia historia**   | Tillagd i 1.58 | 
 
 ###  **konverterareActive** 
 
@@ -424,7 +436,7 @@ Möjliggör konverteringsverktyg i UI.
  |   **Livscykel**   | Stabilt | 
  |   **Nuvarande standard**   | sanning sant | 
  |   **Långsiktigt mål**   | sanning sant | 
- |   **Historia historia**   | Tillagd i 1,44 | 
+ |   **Historia historia**   | Tillagd i 1.44 | 
 
 ###  **Bilder från SorterActive** 
 
@@ -436,7 +448,7 @@ Möjliggör Slide Sorter.
  |   **Livscykel**   | Stabilt | 
  |   **Nuvarande standard**   | sanning sant | 
  |   **Långsiktigt mål**   | sanning sant | 
- |   **Historia historia**   | Tillagd i 1,44 | 
+ |   **Historia historia**   | Tillagd i 1.44 | 
 
 ###  **DataProviderFormActive** 
 
@@ -450,7 +462,7 @@ Möjliggör formuläret så att dataleverantörer kan mata in metadata.
  |   **Långsiktigt mål**   | sanning sant | 
  |   **Historia historia**   | Legacy | 
 
-###  **outOfDateDatasetsAktiv** 
+###  **outOfDateDatasetsActive** 
 
 Beskrivning
 Möjliggör rapportering av out-of-date dataset.
@@ -472,7 +484,7 @@ Möjliggör Web Map Service ( WMS ) gränssnitt.
  |   **Livscykel**   | Stabilt | 
  |   **Nuvarande standard**   | sanning sant | 
  |   **Långsiktigt mål**   | sanning sant | 
- |   **Historia historia**   | Tillagd i 1,44 | 
+ |   **Historia historia**   | Tillagd i 1.44 | 
 
 ###  **WmsClientActive** 
 

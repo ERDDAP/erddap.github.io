@@ -3,7 +3,7 @@ title: "ERDDAP™ Documentation"
 ---
 ## Dernière ERDDAP™ version{#latest-erddap-version} 
 
-2.31.1, voir [modifier la documentation](/changes#version-2311) et [le télécharger](https://github.com/ERDDAP/erddap/releases/tag/v2.31.1) .
+2.31.4, voir [modifier la documentation](/changes#version-2314) et [le télécharger](https://github.com/ERDDAP/erddap/releases/tag/v2.31.4) .
 
 ##  ERDDAP™ Informations{#erddap-information} 
 

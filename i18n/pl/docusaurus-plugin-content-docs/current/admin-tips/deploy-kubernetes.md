@@ -38,10 +38,10 @@ spec:
 manifest wdrożeniowy zarządza ERDDAP™ Sam się poddam. Polecamy korzystanie z oficjalnego obrazu erddap / erddap Docker z długoterminowym wsparciem.
 
 :::info
-Od maja 2026 r. [v2.30.0](https://github.com/erddap/erddap/pkgs/container/erddap/779906687?tag=v2.30.0) była najnowszą wersją. Rozsądnie jest od czasu do czasu przeprowadzać relokację, aby nadążyć za słabościami w zakresie bezpieczeństwa.
+Od listopada 2026 r. [v2.31.3](https://github.com/erddap/erddap/pkgs/container/erddap) była najnowszą wersją. Rozsądnie jest od czasu do czasu przeprowadzać relokację, aby nadążyć za słabościami w zakresie bezpieczeństwa.
 :::
 
-W tej konfiguracji wstrzykujemy kluczowe zmienne środowiskowe, aby obsługiwać ustawienia strefy czasowej, zapewnić Tomcat ma poprawne uprawnienia do odczytu / zapisu dla pojemności pamięci i powiedzieć ERDDAP™ jak prawidłowo śledzić adresy URL siedząc za Kubernetes Ingress. Montujemy również PVC do `/ erddapData`   (domyślny `bigParentDirectory` ) do wstrzyknięcia datasets.xml i setup.xml do `/ usr / local / tomcat / content / erddap` .
+W tej konfiguracji wstrzykujemy kluczowe zmienne środowiskowe, aby obsługiwać ustawienia strefy czasowej, zapewnić Tomcat ma poprawne uprawnienia do odczytu / zapisu dla pojemności pamięci i powiedzieć ERDDAP™ jak prawidłowo śledzić adresy URL siedząc za Kubernetes Ingress. Montujemy również PVC do `/ erddapData`   (domyślny `bigParentDirectory` ) . Od v2.31 image entrypoint działa `chown -R` dnia `/ usr / local / tomcat / content / erddap` i wyjść przy awarii, więc tylko read- Configuration Maps ( `setup.xml` , ` datasets.xml ` ) nie można tam bezpośrednio zamontować. Zamiast tego, `copy- config` init kontener montuje mapy konfiguracyjne pod `/ erddap- config` i kopie obu plików do `content / erddap` objętość przed ERDDAP Zaczyna się kontener.
 
 Utwórz nazwany plik `loyment.yaml` :
 
@@ -60,9 +60,26 @@ spec:
       labels:
         app: erddap
     spec:
+      initContainers:
+      - name: copy-config
+        image: ghcr.io/erddap/erddap:v2.31.3
+        command:
+          - /bin/sh
+          - -c
+          - cp /erddap-config/setup/setup.xml /erddap-config/datasets/datasets.xml /usr/local/tomcat/content/erddap/
+        volumeMounts:
+        - name: erddap-storage
+          mountPath: /usr/local/tomcat/content/erddap
+          subPath: config
+        - name: setup-xml
+          mountPath: /erddap-config/setup
+          readOnly: true
+        - name: datasets-xml
+          mountPath: /erddap-config/datasets
+          readOnly: true
       containers:
       - name: erddap
-        image: ghcr.io/erddap/erddap:v2.30.0
+        image: ghcr.io/erddap/erddap:v2.31.3
         imagePullPolicy: "Always"
         ports:
         - name: http
@@ -120,6 +137,12 @@ spec:
       - name: erddap-storage
         persistentVolumeClaim:
           claimName: erddap-pvc
+      - name: setup-xml
+        configMap: 
+          name: setup-xml
+      - name: datasets-xml
+        configMap:
+          name: datasets-xml
 ```
 -  **TZ** : Ustawia strefę czasową serwera Tomcat i ERDDAP™ logi.
 

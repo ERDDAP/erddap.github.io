@@ -38,10 +38,10 @@ spec:
 部署表管理 ERDDAP™ 躲起來 我們建議使用官方的 erddap/erddap Docker 影像,
 
 :::信息
-截至2026年5月, [v2.30.0](https://github.com/erddap/erddap/pkgs/container/erddap/779906687?tag=v2.30.0) 是最新版本。 偶爾重新部署是明智的,
+截至2026年11月, [v2.31.3](https://github.com/erddap/erddap/pkgs/container/erddap) 是最新版本。 偶爾重新部署是明智的,
 :::
 
-在此設定中, 我們插入關鍵環境變數來處理時區設定, 確保Tomcat有正確的讀/ 寫儲存音量的權限, 並告知 ERDDAP™ 坐在 Kubernetes 入侵 后面時如何正确路徑 URL 。 我們把聚氯乙烯升到 `/ erddapData 資料`   (默认 `大家长會` ) 插入 datasets.xml 设置. xml 成 `/usr/ 本地/tomcat/內容/erddap` .
+在此設定中, 我們插入關鍵環境變數來處理時區設定, 確保Tomcat有正確的讀/ 寫儲存音量的權限, 並告知 ERDDAP™ 坐在 Kubernetes 入侵 后面時如何正确路徑 URL 。 我們把聚氯乙烯升到 `/ erddapData 資料`   (默认 `大家长會` ) . 自 v2.31 起, 影像入口執行 `色調 - R` 於 `/usr/ 本地/tomcat/內容/erddap` 在失敗時退出, 所以只讀配置Maps ( `設定. xml` , ` datasets.xml ` ) 不能直接挂載在那里。 相反,a `复制配置` init 容器上載配置圖 `/ erddap 配置` 將檔案复制到 `內容/ erddap` 音量之前 ERDDAP 容器開始 。
 
 建立名为檔案 `已部署。` :
 
@@ -60,9 +60,26 @@ spec:
       labels:
         app: erddap
     spec:
+      initContainers:
+      - name: copy-config
+        image: ghcr.io/erddap/erddap:v2.31.3
+        command:
+          - /bin/sh
+          - -c
+          - cp /erddap-config/setup/setup.xml /erddap-config/datasets/datasets.xml /usr/local/tomcat/content/erddap/
+        volumeMounts:
+        - name: erddap-storage
+          mountPath: /usr/local/tomcat/content/erddap
+          subPath: config
+        - name: setup-xml
+          mountPath: /erddap-config/setup
+          readOnly: true
+        - name: datasets-xml
+          mountPath: /erddap-config/datasets
+          readOnly: true
       containers:
       - name: erddap
-        image: ghcr.io/erddap/erddap:v2.30.0
+        image: ghcr.io/erddap/erddap:v2.31.3
         imagePullPolicy: "Always"
         ports:
         - name: http
@@ -120,6 +137,12 @@ spec:
       - name: erddap-storage
         persistentVolumeClaim:
           claimName: erddap-pvc
+      - name: setup-xml
+        configMap: 
+          name: setup-xml
+      - name: datasets-xml
+        configMap:
+          name: datasets-xml
 ```
 -  **TZ** : 設定Tomcat 伺服器的時區, ERDDAP™ 木
 

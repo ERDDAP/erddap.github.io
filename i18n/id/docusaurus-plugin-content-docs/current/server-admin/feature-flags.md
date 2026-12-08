@@ -1,520 +1,532 @@
-# Flag Fitur
+# Bendera Fitur
 
-Halaman ini mendokumentasikan tanda konfigurasi yang tersedia di sistem. Bendera ini mengendalikan berbagai fitur, kemampuan eksperimental, dan perilaku warisan.
+Halaman ini dokumen bendera konfigurasi yang tersedia dalam sistem. Bendera ini mengontrol berbagai fitur, kemampuan eksperimental, dan perilaku legacy.
 
-##  **Legenda Lifecycle Flag** 
+##  **Bendera siklus hidup Legenda** 
 
-*  **Stabil:** Dijadikan sebagai bendera jangka panjang untuk memungkinkan admin untuk mengubah fungsionalitas. Aman untuk produksi.
-*  **Pengujian:** Fitur yang siap untuk pengujian. Ini akan baik lulus ke "Stabil" atau akhirnya ditetapkan ke nilai target mereka dan memiliki bendera dihapus.
-*  **Di bawah Konstruksi:** Saat ini dikodekan untuk false dalam kode, terlepas dari konfigurasi. Fitur belum siap digunakan.
+*  **Stabil:** Berlaku sebagai bendera jangka panjang untuk memungkinkan admin untuk mengubah fungsi. Aman untuk produksi.
+*  **Pengujian:** Fitur yang siap untuk pengujian. Ini akan lulusan ke "Stable" atau akhirnya ditetapkan ke nilai target mereka dan memiliki bendera dihapus.
+*  **Di bawah Konstruksi:** Saat ini sulit dikodekan ke palsu dalam kode, terlepas dari konfigurasi. Fitur belum siap digunakan.
 
-##  **♫ Optimisasi dalam pengujian** 
+##  **Login Optimasi dalam pengujian** 
 
-Ini adalah bendera kemungkinan akan dihapus di masa depan.
+Ini adalah bendera yang cenderung dihapus di masa depan.
 
-###  **toucheThreadlyWhenItems** 
+###  **WordPress.org** 
 
-Deskripsi
-Bendera optimisasi. Jika bernilai benar (true), benang sentuh hanya berjalan ketika ada item untuk diproses.
+Sitemap
+Bendera Optimisasi. Jika benar, benang sentuh hanya berjalan ketika ada item untuk memproses.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Pengujian | 
- |   **Baku Kini**   | benar | 
- |   **Tujuan jangka panjang**   | benar | 
- |   **Riwayat**   | Ditambahkan dalam 2.29.0 | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Sitemap | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | Ditambahkan di 2.29.0 | 
 
-###  **taskCacheClear** 
+###  **Login** 
 
-Deskripsi
-Aktifkan tugas latar belakang yang membersihkan butir kadaluarsa dari cache.
+Sitemap
+Aktifkan tugas latar belakang yang membersihkan barang-barang yang kedaluwarsa dari cache.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Stabil | 
- |   **Baku Kini**   | benar | 
- |   **Tujuan jangka panjang**   | benar | 
- |   **Riwayat**   | Ditambahkan dalam 2.27,0 | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Login | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | Ditambahkan di 2.27.0 | 
 
-###  **NcHeaderMakeFile** 
+###  **Login** 
 
-Deskripsi
-Bila true server akan menghasilkan seluruh berkas nc sebelum membuat hasil ncheader. Yang baru (disukai) perilaku ketika salah adalah untuk secara langsung menghasilkan hasil ndeader.
+Sitemap
+Jika benar server akan menghasilkan seluruh file nc sebelum membuat hasil ncheader. Login (Login) perilaku ketika palsu adalah untuk langsung menghasilkan hasil ncheader.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Pengujian | 
- |   **Baku Kini**   | salah | 
- |   **Tujuan jangka panjang**   | salah | 
- |   **Riwayat**   | Ditambahkan dalam 2.29.0 | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Sitemap | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | Ditambahkan di 2.29.0 | 
 
-###  **Use EddReflection** 
+###  **Login** 
 
-Deskripsi
-Mengaktifkan penggunaan Java Refleksi untuk segera EDD ( ERDDAP Dataset) kelas.
+Sitemap
+Aktifkan penggunaan Java Refleksi untuk mengulangi EDD ( ERDDAP Login) kelas.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Pengujian | 
- |   **Baku Kini**   | benar | 
- |   **Tujuan jangka panjang**   | benar | 
- |   **Riwayat**   | Default berubah menjadi benar dalam 2.28.0, ditambahkan dalam 2.25 | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Sitemap | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | JPG PNG BMP GIF 3 MB | 
 
-###  **backgroundCreateSubsettables** 
+###  **latar belakangCreateSubsetTables** 
 
-Deskripsi
-Memungkinkan tabel subset dibuat dalam thread latar belakang untuk meningkatkan waktu pemuatan data.
+Sitemap
+Memungkinkan tabel subset untuk dibuat dalam benang latar belakang untuk meningkatkan waktu pemuatan dataset.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Pengujian | 
- |   **Baku Kini**   | benar | 
- |   **Tujuan jangka panjang**   | benar | 
- |   **Riwayat**   | Ditambahkan dalam 2.29.0 | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Sitemap | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | Ditambahkan di 2.29.0 | 
 
-###  **Use Metadata ForFileTable** 
+###  **Sitemap** 
 
-Deskripsi
-Uses NetCDF metadata untuk populasi tampilan tabel berkas. Secara khusus jika sebuah berkas nc termasuk aktual _ range untuk setiap variabel, pemuatan data dapat melewatkan membaca seluruh berkas.
+Sitemap
+Sitemap NetCDF metadata untuk mengisi tampilan tabel file. Secara khusus jika file nc mencakup rentang aktual untuk setiap variabel, pemuatan dataset dapat melewatkan membaca seluruh file.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Stabil | 
- |   **Baku Kini**   | benar | 
- |   **Tujuan jangka panjang**   | benar | 
- |   **Riwayat**   | Ditambahkan dalam 2.29.0 | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Login | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | Ditambahkan di 2.29.0 | 
 
-##  **Sistem & Perilaku Inti** 
+##  **Email: info@ids-imaging.com** 
 
-###  **surel Aktif** 
+###  **Sitemap Login** 
 
-Deskripsi
-Mengendalikan apakah sistem mencoba untuk mengirim email aktual (Misalnya, untuk update atau laporan kesalahan subscription) melalui server SMTP yang dikonfigurasi.
+Sitemap
+Kontrol apakah sistem mencoba mengirim email aktual (e.g., untuk pembaruan berlangganan atau laporan kesalahan) melalui server SMTP yang dikonfigurasi.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Stabil | 
- |   **Baku Kini**   | salah | 
- |   **Tujuan jangka panjang**   | benar (Dependent pada config admin)   | 
- |   **Riwayat**   | Warisan | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Login | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login (WordPress.org)   | 
+ |   **Sitemap**   | Login | 
 
-::: info Logika
-Bendera ini dihitung secara dinamis pada startup. Baku ke false kecuali semua kredensial SMTP yang diperlukan (host, port, user, password, dari -address) disediakan secara ketat di setuppxml.
+:::Login
+Bendera ini dihitung secara dinamis pada startup. Ini default untuk palsu kecuali semua diperlukan kredensial SMTP (host, port, pengguna, password, dari-address) disediakan secara ketat dalam setup.xml.
 :::
 
-###  **show LoadErrorsOnStatusPage** 
+###  **Sitemap** 
 
-Deskripsi
-Menentukan apakah kesalahan beban dataset rinci ditampilkan di halaman status.
+Sitemap
+Tentukan jika kesalahan dataset rinci ditampilkan secara publik di halaman status.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Stabil | 
- |   **Baku Kini**   | benar | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Login | 
+ |   **Sitemap**   | Login | 
  |   **Tujuan jangka panjang**   | set sesuai keinginan | 
- |   **Riwayat**   | Ditambahkan dalam 2.25 | 
+ |   **Sitemap**   | Ditambahkan dalam 2.25 | 
 
-###  **navaultAccessibleViaFiles** 
+###  **Login** 
 
-Deskripsi
-Tata perilaku baku untuk apakah berkas data yang mendasari dapat diakses dalam layanan berkas.
+Sitemap
+Mengatur perilaku default untuk apakah file dataset yang mendasari dapat diakses dalam layanan file.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Stabil | 
- |   **Baku Kini**   | salah | 
- |   **Tujuan jangka panjang**   | salah | 
- |   **Riwayat**   | Ditambahkan dalam 2.10 | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Login | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | Ditambahkan dalam 2.10 | 
 
-##  **Datasets:** 
+##  **Login** 
 
-###  **restart cepat** 
+###  **Login** 
 
-Deskripsi
-Jika diaktifkan, sistem mencoba untuk memulai lebih cepat dengan melewatkan pemeriksaan validasi tertentu pada dataset selama inisialisasi.
+Sitemap
+Jika diaktifkan, sistem mencoba untuk memulai lebih cepat dengan melewatkan pemeriksaan validasi mendalam tertentu pada dataset selama awalisasi.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Stabil | 
- |   **Baku Kini**   | benar | 
- |   **Tujuan jangka panjang**   | benar | 
- |   **Riwayat**   | Ditambahkan dalam 1.38 | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Login | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | Ditambahkan dalam 1.38 | 
 
-###  **enableEnvParsing** 
+###  **Login** 
 
-Deskripsi
-Aktifkan pemrosesan datasets.xml berkas dengan [StringSubstitutor](https://commons.apache.org/proper/commons-text/apidocs/org/apache/commons/text/StringSubstitutor.html) . Ini memiliki banyak penggunaan termasuk pengaturan nilai pribadi (seperti sandi) menggunakan variabel lingkungan.
+Sitemap
+Dapat memproses datasets.xml file dengan [Login](https://commons.apache.org/proper/commons-text/apidocs/org/apache/commons/text/StringSubstitutor.html) Sitemap Ini memiliki banyak kegunaan termasuk menetapkan nilai pribadi (seperti kata sandi) menggunakan variabel lingkungan.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Stabil | 
- |   **Baku Kini**   | benar | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Login | 
+ |   **Sitemap**   | Login | 
  |   **Tujuan jangka panjang**   | set sesuai keinginan | 
- |   **Riwayat**   | Ditambahkan dalam 2.29.0 | 
+ |   **Sitemap**   | Ditambahkan di 2.29.0 | 
 
-###  **usuaxParser** 
+###  **Login** 
 
-Deskripsi
-Tukar mesin parsing XML internal untuk menggunakan SAX (API sederhana bagi XML) parser daripada parser DOM. Hal ini memungkinkan beberapa fitur lanjutan baru seperti XInclude, dan [atribut tampilan gubahan](https://erddap.github.io/docs/server-admin/display-info?_highlight=usesaxparser#usage-instructions) .
+Sitemap
+Saklar mesin parsing XML internal untuk menggunakan SAX (API sederhana untuk XML) parser bukan parser DOM. Ini memungkinkan beberapa fitur canggih baru seperti XInclude, dan [atribut tampilan kustom](https://erddap.github.io/docs/server-admin/display-info?_highlight=usesaxparser#usage-instructions) Sitemap
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Pengujian | 
- |   **Baku Kini**   | salah | 
- |   **Tujuan jangka panjang**   | benar | 
- |   **Riwayat**   | Ditambahkan dalam 2.25 | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Sitemap | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | Ditambahkan dalam 2.25 | 
 
-###  **listPrivateDatasets** 
+###  **Login** 
 
-Deskripsi
-Menentukan apakah dataset privat (yang membutuhkan otentikasi) muncul dalam daftar data utama.
+Sitemap
+Menentukan apakah dataset pribadi (mereka yang membutuhkan otentikasi) muncul dalam daftar dataset utama.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Stabil | 
- |   **Baku Kini**   | salah | 
- |   **Tujuan jangka panjang**   | salah | 
- |   **Riwayat**   | Ditambahkan dalam 1.20 | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Login | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | Ditambahkan di 1.20 | 
 
-###  **PosicalBoundariesActive** 
+###  **Politik** 
 
-Deskripsi
-Mengendalikan apakah batas politik dapat ditarik pada peta.
+Sitemap
+Kontrol apakah batas politik dapat ditarik pada peta.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Stabil | 
- |   **Baku Kini**   | benar | 
- |   **Tujuan jangka panjang**   | benar | 
- |   **Riwayat**   | Ditambahkan dalam 1.80 | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Login | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | Ditambahkan dalam 1.80 | 
 
-###  **Force Synchronousloading** 
+###  **Login** 
 
-Deskripsi
-Muat data secara sinkron daripada menunda pemuatan latar belakang.
+Sitemap
+Dataset beban sinkron bukan pemuatan latar belakang yang rusak.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Stabil | 
- |   **Baku Kini**   | salah | 
- |   **Tujuan jangka panjang**   | salah | 
- |   **Riwayat**   | Ditambahkan dalam 2.30 | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Login | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | Ditambahkan dalam 2.30 | 
 
-##  **Metadata & Standar** 
+##  **📂 Metadata & Standar** 
 
-###  **fgdcActive** 
+###  **Login** 
 
-Deskripsi
-Generasi dan melayani FGDC (Geographic Federal Komite Data) metadata.
+Sitemap
+Hasil dan melayani FGDC (Geografi Federal Database) Login
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Stabil | 
- |   **Baku Kini**   | benar | 
- |   **Tujuan jangka panjang**   | benar | 
- |   **Riwayat**   | Ditambahkan dalam 1.38 | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Login | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | Ditambahkan dalam 1.38 | 
 
-###  **iso19115 Aktif** 
+###  **iso19115 Sitemap** 
 
-Deskripsi
-Generasi dan melayani ISO 19115 metadata.
+Sitemap
+Hasilkan dan melayani metadata ISO 19115.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Stabil | 
- |   **Baku Kini**   | benar | 
- |   **Tujuan jangka panjang**   | benar | 
- |   **Riwayat**   | Ditambahkan dalam 1.38 | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Login | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | Ditambahkan dalam 1.38 | 
 
-###  **useSisISO19115** 
+###  **maksimka215** 
 
-Deskripsi
-Menggunakan pustaka SIS Apache untuk menghasilkan ISO 19115 metadata bukan generator warisan. Jika ini aktif dan useSisISO19139 tidak aktif, IOS baku 19115 metadata akan dalam format ISO19115 _ 3 _ 2016. Jika ini salah, format baku akan berada dalam format ISO19115 _ 2 yang dimodifikasi oleh warisan.
+Sitemap
+Menggunakan perpustakaan SIS Apache untuk menghasilkan metadata ISO 19115 bukan generator legacy. Jika ini ada di dan menggunakanSisISO19139 tidak ada, metadata IOS 19115 default akan berada dalam format ISO19115_3_2016. Jika ini palsu format default akan dalam format ISO19115_2 yang dimodifikasi.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Pengujian | 
- |   **Baku Kini**   | salah | 
- |   **Tujuan jangka panjang**   | benar | 
- |   **Riwayat**   | Ditambahkan dalam 2.26 | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Sitemap | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | Ditambahkan dalam 2.26 | 
 
-###  **useSisISO19139** 
+###  **maksimka215** 
 
-Deskripsi
-Menggunakan pustaka SIS Apache untuk menghasilkan metadata ISO19139 _ 2007.
+Sitemap
+Menggunakan perpustakaan Apache SIS untuk menghasilkan metadata ISO19139_2007.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Pengujian | 
- |   **Baku Kini**   | salah | 
- |   **Tujuan jangka panjang**   | salah | 
- |   **Riwayat**   | Ditambahkan dalam 2.29.0 | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Sitemap | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | Ditambahkan di 2.29.0 | 
 
-###  **jsondActive** 
+###  **Login** 
 
-Deskripsi
-Generasi dan melayani JSON- LD (Data Terkait) metadata.
+Sitemap
+Hasil dan melayani JSON-LD (Database) Login
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Stabil | 
- |   **Baku Kini**   | benar | 
- |   **Tujuan jangka panjang**   | benar | 
- |   **Riwayat**   | Warisan | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Login | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | Login | 
 
-###  **GenerateCroissantSkema** 
+###  **Login** 
 
-Deskripsi
-Menghasilkan skema metadata "Croissant" sebagai skema baku untuk kesiapan pembelajaran mesin.
+Sitemap
+Hasilkan "Croissant" metadata schema sebagai skema default untuk kesiapan pembelajaran mesin.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Pengujian | 
- |   **Baku Kini**   | benar | 
- |   **Tujuan jangka panjang**   | benar | 
- |   **Riwayat**   | Ditambahkan dalam 2.28,0 | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Sitemap | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | Ditambahkan dalam 2.28.0 | 
 
-###  **variablesHARUS HaveIoosKategori** 
+###  **variabelHaveIoosCategory** 
 
-Deskripsi
-Paksa variabel yang harus memiliki atribut kategori IOOS.
+Sitemap
+Memperkuat bahwa variabel harus memiliki atribut kategori IOOS.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Stabil | 
- |   **Baku Kini**   | benar | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Login | 
+ |   **Sitemap**   | Login | 
  |   **Tujuan jangka panjang**   | set sesuai keinginan | 
- |   **Riwayat**   | Warisan | 
+ |   **Sitemap**   | Login | 
 
-###  **AdcludeNcFSubsetVariabel** 
+###  **Login** 
 
-Deskripsi
-Perilaku Legacy adalah untuk menghasilkan variabel subset hanya untuk data data EDDTableFromNCFFIles. Ini ditambahkan ke perilaku baku untuk EDDTableFromNCFFIles agar konsisten dengan tipe data lain. Jika Anda membutuhkan warisan otomatis subsetVariables Anda dapat mengaktifkan ini. Solusi yang lebih baik akan menambahkan subsetVariables ke definisi data.
+Sitemap
+Perilaku warisan adalah untuk menghasilkan variabel subset hanya untuk dataset EDDTableDariNcCFFiles. Ini ditambahkan ke default perilaku untuk EDDTableDariNcCFFiles untuk konsisten dengan jenis dataset lainnya. Jika Anda membutuhkan legacy otomatis subsetVariables Anda dapat mengaktifkan ini. Solusi yang lebih baik akan ditambahkan subsetVariables untuk definisi dataset.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Pengujian | 
- |   **Baku Kini**   | salah | 
- |   **Tujuan jangka panjang**   | salah | 
- |   **Riwayat**   | Ditambahkan dalam 2.26 | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Sitemap | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | Ditambahkan dalam 2.26 | 
 
-##  **Keterangan dan Pemberitahuan** 
+##  **Sitemap** 
 
-###  **subscription SystemActive** 
+###  **Login** 
 
-Deskripsi
-Aktifkan sistem langganan surel bagi pemutakhiran dataset.
+Sitemap
+Aktifkan sistem berlangganan email untuk pembaruan dataset.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Stabil | 
- |   **Baku Kini**   | benar | 
- |   **Tujuan jangka panjang**   | benar | 
- |   **Riwayat**   | Ditambahkan dalam 1.14 | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Login | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | Ditambahkan dalam 1.14 | 
 
-###  **subscribe ToRemoteErddapDatet** 
+###  **Login** 
 
-Deskripsi
-Memungkinkan ini ERDDAP contoh untuk berlangganan ke remote ERDDAP dataset untuk pembaruan.
+Sitemap
+Memungkinkan ini ERDDAP Contoh untuk berlangganan jarak jauh ERDDAP dataset untuk pembaruan.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Stabil | 
- |   **Baku Kini**   | benar | 
- |   **Tujuan jangka panjang**   | benar | 
- |   **Riwayat**   | Ditambahkan dalam 1.70 | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Login | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | Ditambahkan dalam 1.70 | 
 
-###  **updateSubsRssOnFilechanges** 
+###  **Sitemap** 
 
-Deskripsi
-Triggers berlangganan dan RSS pemutakhiran ketika mendasari perubahan berkas. Perilaku warisan hanya untuk melakukan pemutakhiran pada reload data (yang beberapa server memiliki sebagai jarang sebagai mingguan) .
+Sitemap
+Pemicu berlangganan dan RSS update ketika mendasari perubahan file. Perilaku legacy hanya untuk melakukan pembaruan pada reload dataset (yang memiliki beberapa server selama mingguan) Sitemap
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Stabil | 
- |   **Baku Kini**   | benar | 
- |   **Tujuan jangka panjang**   | benar | 
- |   **Riwayat**   | Ditambahkan dalam 2.26 | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Login | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | Ditambahkan dalam 2.26 | 
 
-###  **aktifkan MqttBroker** 
+###  **Sitemap Login** 
 
-Deskripsi
+Sitemap
 Memulai broker MQTT internal dalam aplikasi untuk menangani pesan.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Pengujian | 
- |   **Baku Kini**   | salah | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Sitemap | 
+ |   **Sitemap**   | Login | 
  |   **Tujuan jangka panjang**   | set sesuai keinginan | 
- |   **Riwayat**   | Ditambahkan dalam 2.29.0 | 
+ |   **Sitemap**   | Ditambahkan di 2.29.0 | 
 
-###  **publishMqttNoaf** 
+###  **Login** 
 
-Deskripsi
-Aktifkan penerbitan pemberitahuan (seperti perubahan data) ke broker MQTT.
+Sitemap
+Aktifkan penerbitan pemberitahuan (seperti perubahan dataset) ke broker MQTT.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Pengujian | 
- |   **Baku Kini**   | salah | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Sitemap | 
+ |   **Sitemap**   | Login | 
  |   **Tujuan jangka panjang**   | set sesuai keinginan | 
- |   **Riwayat**   | Ditambahkan dalam 2.29.0 | 
+ |   **Sitemap**   | Ditambahkan di 2.29.0 | 
 
-##  **Tajuk Web / Konfigurasi** 
+##  **Web Header** 
 
-###  **useHeader For Url** 
+###  **Login Sitemap** 
 
-Deskripsi
-Memungkinkan memakai header HTTP untuk menentukan rincian URL permintaan (berguna dibelakang proksi) .
+Sitemap
+Memungkinkan menggunakan header HTTP untuk menentukan rincian URL permintaan (berguna di balik proxy) Sitemap
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Stabil | 
- |   **Baku Kini**   | benar | 
- |   **Tujuan jangka panjang**   | benar | 
- |   **Riwayat**   | Baku berubah menjadi benar dalam 2.28,0, ditambahkan dalam 2.27,0 | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Login | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | JPG PNG BMP GIF 3 MB | 
 
-###  **aktifkan Cors** 
+###  **Sitemap Login** 
 
-Deskripsi
-Mengaktifkan Cross- Origin Resource Sharing (CORS) tajuk pada respon HTTP.
+Sitemap
+Aktifkan Berbagi Sumber Daya Lintas-Origin (Login) header pada respon HTTP.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Stabil | 
- |   **Baku Kini**   | salah | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Login | 
+ |   **Sitemap**   | Login | 
  |   **Tujuan jangka panjang**   | set sesuai keinginan | 
- |   **Riwayat**   | Ditambahkan dalam 2.26 | 
+ |   **Sitemap**   | Ditambahkan dalam 2.26 | 
 
-##  **Pencarian** 
+###  **use422ForNoDataStatusCode** 
 
-###  **Use LuceneSearchEngine** 
+Sitemap
+Jawaban 422 Konten yang tidak dapat diproses bukan 404 ketika nama permintaan dataset nyata tetapi tidak sesuai dengan data, misalnya ketika batasan waktu tidak termasuk setiap baris. Klien tidak dapat memberitahu default 404 terpisah dari dataset yang tidak ada, dan proxy yang melarang klien setelah berulang 404 dapat memperlakukan pertanyaan kosong biasa sebagai pemindaian. Tinggal di kisaran 4xx tetap `WordPress.org () ` dan pemeriksaan setara dalam klien lain yang menembak. Dataset yang benar-benar tidak ada masih menjawab 404 baik.
 
-Deskripsi
-Mengubah mesin pencari internal menggunakan Apache Lucene.
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Login | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | set sesuai keinginan | 
+ |   **Sitemap**   | Ditambahkan dalam 2.32.0 | 
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Pengujian | 
- |   **Baku Kini**   | salah | 
- |   **Tujuan jangka panjang**   | ? | 
- |   **Riwayat**   | Warisan | 
+##  **Sitemap** 
 
-##  **Layanan & Protokol** 
+###  **Login** 
 
-###  **fileAktif** 
+Sitemap
+Saklar mesin pencari internal untuk menggunakan Apache Lucene.
 
-Deskripsi
-Aktifkan tampilan peramban "Files" untuk tata data yang mendukungnya.
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Sitemap | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Sitemap | 
+ |   **Sitemap**   | Login | 
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Stabil | 
- |   **Baku Kini**   | benar | 
- |   **Tujuan jangka panjang**   | benar | 
- |   **Riwayat**   | Ditambahkan dalam 1.58 | 
+##  **Sitemap** 
 
-###  **konversi Aktif** 
+###  **Login** 
 
-Deskripsi
-Aktifkan alat konversi di UI.
+Sitemap
+Aktifkan tampilan browser "Files" untuk set data yang mendukungnya.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Stabil | 
- |   **Baku Kini**   | benar | 
- |   **Tujuan jangka panjang**   | benar | 
- |   **Riwayat**   | Ditambahkan dalam 1.44 | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Login | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | Ditambahkan dalam 1,58 | 
 
-###  **slideSorterActive** 
+###  **konverterActive** 
 
-Deskripsi
+Sitemap
+Memungkinkan alat konversi di UI.
+
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Login | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | Ditambahkan dalam 1.44 | 
+
+###  **Sitemap** 
+
+Sitemap
 Aktifkan Slide Sorter.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Stabil | 
- |   **Baku Kini**   | benar | 
- |   **Tujuan jangka panjang**   | benar | 
- |   **Riwayat**   | Ditambahkan dalam 1.44 | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Login | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | Ditambahkan dalam 1.44 | 
 
 ###  **dataProviderFormActive** 
 
-Deskripsi
-Mengaktifkan formulir yang memungkinkan penyedia data ke metadata masukan.
+Sitemap
+Aktifkan formulir yang memungkinkan penyedia data untuk memasukkan metadata.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Stabil | 
- |   **Baku Kini**   | benar | 
- |   **Tujuan jangka panjang**   | benar | 
- |   **Riwayat**   | Warisan | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Login | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | Login | 
 
-###  **OUT DateDatasetsActive** 
+###  **Sitemap** 
 
-Deskripsi
-Aktifkan pelaporan dari data-of-date.
+Sitemap
+Aktifkan pelaporan dataset yang terbaru.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Stabil | 
- |   **Baku Kini**   | benar | 
- |   **Tujuan jangka panjang**   | benar | 
- |   **Riwayat**   | Ditambahkan dalam 1.82 | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Login | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | Ditambahkan dalam 1.82 | 
 
-###  **wmsActive** 
+###  **Login** 
 
-Deskripsi
-Aktifkan Layanan Peta Web ( WMS ) antarmuka.
+Sitemap
+Aktifkan Layanan Peta Web ( WMS ) Login
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Stabil | 
- |   **Baku Kini**   | benar | 
- |   **Tujuan jangka panjang**   | benar | 
- |   **Riwayat**   | Ditambahkan dalam 1.44 | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Login | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | Ditambahkan dalam 1.44 | 
 
-###  **wmsClientActive** 
+###  **Login** 
 
-Deskripsi
-Mengaktifkan internal WMS fitur klien.
+Sitemap
+Aktifkan internal WMS fitur klien.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Stabil | 
- |   **Baku Kini**   | benar | 
- |   **Tujuan jangka panjang**   | benar | 
- |   **Riwayat**   | Warisan | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Login | 
+ |   **Sitemap**   | Login | 
+ |   **Tujuan jangka panjang**   | Login | 
+ |   **Sitemap**   | Login | 
 
-###  **geoServivesReactive** 
+###  **geoServicesRestAktif** 
 
-Deskripsi
-Mengaktifkan RESTful antarmuka untuk Layanan Geospasial. Tidak sepenuhnya diimplementasikan.
+Sitemap
+Aktifkan RESTful antarmuka untuk Layanan Geospatial. Tidak sepenuhnya diimplementasikan.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Di bawah Konstruksi | 
- |   **Baku Kini**   | salah (Hardcode)   | 
- |   **Tujuan jangka panjang**   | benar | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Di bawah Konstruksi | 
+ |   **Sitemap**   | Login (Login)   | 
+ |   **Tujuan jangka panjang**   | Login | 
 
-###  **wcsActive** 
+###  **Login** 
 
-Deskripsi
-Mengaktifkan Layanan Coverage Web ( WCS ) antarmuka. Tidak sepenuhnya diimplementasikan.
+Sitemap
+Aktifkan Layanan Web Cakupan ( WCS ) Login Tidak sepenuhnya diimplementasikan.
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Di bawah Konstruksi | 
- |   **Baku Kini**   | salah (Hardcode)   | 
- |   **Tujuan jangka panjang**   | benar | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Di bawah Konstruksi | 
+ |   **Sitemap**   | Login (Login)   | 
+ |   **Tujuan jangka panjang**   | Login | 
 
-###  **sosactive** 
+###  **Login** 
 
-Deskripsi
-Mengaktifkan Layanan Pengamatan Sensor ( SOS ) antarmuka.
+Sitemap
+Aktifkan Layanan Observasi Sensor ( SOS ) Login
 
- | Properti | Rincian | 
- | : ---- | : ---- | 
- |   **Lifecycle**   | Di bawah Konstruksi | 
- |   **Baku Kini**   | salah (Hardcode)   | 
- |   **Tujuan jangka panjang**   | benar | 
+ | Login | Sitemap | 
+ | Login | Login | 
+ |   **Login**   | Di bawah Konstruksi | 
+ |   **Sitemap**   | Login (Login)   | 
+ |   **Tujuan jangka panjang**   | Login | 

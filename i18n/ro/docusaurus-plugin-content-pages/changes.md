@@ -7,6 +7,19 @@ title: "ERDDAP™ - Changes"
 
 Aici sunt modificările asociate cu fiecare ERDDAP™ Eliberare.
 
+## Versiunea 2.31.4{#version-2314} 
+ (eliberat 2026-12-06) 
+
+*    **Modificări** 
+      * Actualizări de dependență, principalul motiv a fost de a captura actualizări de securitate în netcdf-java, deși actualizate toate dependențele la ultima versiune.
+
+## Versiunea 2.31.3{#version-2313} 
+## Versiunea 2.31.2{#version-2312} 
+ (eliberat 2026-11-19, 2026-11-20) 
+
+*    **Modificări** 
+      * Modificări Docker pentru vulnerabilităţi de securitate în Java   (adăugare -XX:-UseBASE64 Intrinsics to the JAVA_OPTS) şi Tomcat (versiune actualizată) 
+
 ## Versiunea 231.1{#version-2311} 
  (eliberat 2026-09-03) 
 

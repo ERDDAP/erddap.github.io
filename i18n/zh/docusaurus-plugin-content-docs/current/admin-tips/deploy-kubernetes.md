@@ -38,10 +38,10 @@ spec:
 部署清单管理 ERDDAP™ 潜伏自己。 我们建议使用官方的 erddap/erddap Docker 图像,长期支持。
 
 :::信息
-截止2026年5月, [页:1](https://github.com/erddap/erddap/pkgs/container/erddap/779906687?tag=v2.30.0) 是最新的版本。 明智的做法是偶尔重新部署以适应安全方面的弱点。
+截止2026年11月, [页:1](https://github.com/erddap/erddap/pkgs/container/erddap) 是最新的版本。 明智的做法是偶尔重新部署以适应安全方面的弱点。
 :::
 
-在这个配置中,我们注入关键环境变量来处理时区设置,确保Tomcat有正确的存储音量读写权限,并告诉 ERDDAP™ 当坐在库伯涅兹入侵之后时如何正确路径 URL 。 我们还把聚氯乙烯挂到 `/erddapData 数据`   (默认 `大家长会` ) 输入 datasets.xml 并设置.xml 进入 `/usr/当地/Tomcat/内容/erddap` 。 。 。 。
+在这个配置中,我们注入关键环境变量来处理时区设置,确保Tomcat有正确的存储音量读写权限,并告诉 ERDDAP™ 当坐在库伯涅兹入侵之后时如何正确路径 URL 。 我们还把聚氯乙烯挂到 `/erddapData 数据`   (默认 `大家长会` ) 。 。 。 v2.31起,图像入口运行 `颜色 - R` 打开 `/usr/当地/Tomcat/内容/erddap` 在失败时退出, 因此只读配置 ( `设置. xml` , (中文). ` datasets.xml ` ) 无法直接挂载。 相反,a `复制配置` 内置容器将配置图挂在 `/erddap-配置` 复制文件到 `内容/erddap` 音量在 ERDDAP 容器开始。
 
 创建名为的文件 `部署. yaml` 数字 :
 
@@ -60,9 +60,26 @@ spec:
       labels:
         app: erddap
     spec:
+      initContainers:
+      - name: copy-config
+        image: ghcr.io/erddap/erddap:v2.31.3
+        command:
+          - /bin/sh
+          - -c
+          - cp /erddap-config/setup/setup.xml /erddap-config/datasets/datasets.xml /usr/local/tomcat/content/erddap/
+        volumeMounts:
+        - name: erddap-storage
+          mountPath: /usr/local/tomcat/content/erddap
+          subPath: config
+        - name: setup-xml
+          mountPath: /erddap-config/setup
+          readOnly: true
+        - name: datasets-xml
+          mountPath: /erddap-config/datasets
+          readOnly: true
       containers:
       - name: erddap
-        image: ghcr.io/erddap/erddap:v2.30.0
+        image: ghcr.io/erddap/erddap:v2.31.3
         imagePullPolicy: "Always"
         ports:
         - name: http
@@ -120,6 +137,12 @@ spec:
       - name: erddap-storage
         persistentVolumeClaim:
           claimName: erddap-pvc
+      - name: setup-xml
+        configMap: 
+          name: setup-xml
+      - name: datasets-xml
+        configMap:
+          name: datasets-xml
 ```
 -  **特兹** 数字 : 设置Tomcat服务器的时区和 ERDDAP™ 木头。
 

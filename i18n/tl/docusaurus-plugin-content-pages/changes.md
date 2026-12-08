@@ -7,6 +7,19 @@ title: "ERDDAP™ - Changes"
 
 Narito ang mga pagbabagong nauugnay sa bawat isa ERDDAP™ paglaya.
 
+## Bersiyong 2.31.4{#version-2314} 
+ (inilabas 2026-12-06) 
+
+*    **Mga pagbabago** 
+      * Dependency updates, ang pangunahing dahilan ay upang bihagin ang mga security update sa netcdf-java, bagaman inaapruba ang lahat ng dependencies sa pinakabagong bersyon.
+
+## Bersiyong 2.31.3{#version-2313} 
+## Bersiyong 2.31.2{#version-2312} 
+ (inilabas noong 2026-11-19, 2026-11-20) 
+
+*    **Mga pagbabago** 
+      * Ang docker ay nagbabago para sa mga pagbabago sa seguridad sa Java   (magdagdag -XX:-UseBASE64 Mga Intrinsic sa JAVA_OPTS) at ang Tomcat (bagong bersiyon) 
+
 ## Bersiyong 2.31.1{#version-2311} 
  (inilabas noong 2026-09-03) 
 

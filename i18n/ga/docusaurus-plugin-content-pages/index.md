@@ -3,7 +3,7 @@ title: "ERDDAP™ Documentation"
 ---
 ## Déan Teagmháil Linn ERDDAP™ leagan leagan{#latest-erddap-version} 
 
-2.31.1, féach an [data recovery](/changes#version-2311) agus [íoslódáil](https://github.com/ERDDAP/erddap/releases/tag/v2.31.1) .
+2.31.4, féach [data recovery](/changes#version-2314) agus [íoslódáil](https://github.com/ERDDAP/erddap/releases/tag/v2.31.4) .
 
 ##  ERDDAP™ Eochairfhocal information{#erddap-information} 
 

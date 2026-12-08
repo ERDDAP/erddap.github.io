@@ -3,7 +3,7 @@ title: "ERDDAP™ Documentation"
 ---
 ## Legutóbb ERDDAP™ verzió{#latest-erddap-version} 
 
-2.31.1 lásd: [változások dokumentáció](/changes#version-2311) és [Töltse le](https://github.com/ERDDAP/erddap/releases/tag/v2.31.1) ...
+2.31.4 lásd: [változások dokumentáció](/changes#version-2314) és [Töltse le](https://github.com/ERDDAP/erddap/releases/tag/v2.31.4) ...
 
 ##  ERDDAP™ információ{#erddap-information} 
 
