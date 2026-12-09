@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">与 datasets.xml 文件 | ERDDAP™ Documentation</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://erddap.github.io/zh/img/noaa_simple.gif"><meta data-rh="true" name="twitter:image" content="https://erddap.github.io/zh/img/noaa_simple.gif"><meta data-rh="true" property="og:url" content="https://erddap.github.io/zh/docs/server-admin/datasets"><meta data-rh="true" property="og:locale" content="zh"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" property="og:locale:alternate" content="bn"><meta data-rh="true" property="og:locale:alternate" content="zt"><meta data-rh="true" property="og:locale:alternate" content="cs"><meta data-rh="true" property="og:locale:alternate" content="da"><meta data-rh="true" property="og:locale:alternate" content="nl"><meta data-rh="true" property="og:locale:alternate" content="fi"><meta data-rh="true" property="og:locale:alternate" content="fr"><meta data-rh="true" property="og:locale:alternate" content="de"><meta data-rh="true" property="og:locale:alternate" content="el"><meta data-rh="true" property="og:locale:alternate" content="hi"><meta data-rh="true" property="og:locale:alternate" content="hu"><meta data-rh="true" property="og:locale:alternate" content="id"><meta data-rh="true" property="og:locale:alternate" content="ga"><meta data-rh="true" property="og:locale:alternate" content="it"><meta data-rh="true" property="og:locale:alternate" content="ja"><meta data-rh="true" property="og:locale:alternate" content="ko"><meta data-rh="true" property="og:locale:alternate" content="nb"><meta data-rh="true" property="og:locale:alternate" content="pl"><meta data-rh="true" property="og:locale:alternate" content="pt"><meta data-rh="true" property="og:locale:alternate" content="ro"><meta data-rh="true" property="og:locale:alternate" content="ru"><meta data-rh="true" property="og:locale:alternate" content="es"><meta data-rh="true" property="og:locale:alternate" content="sv"><meta data-rh="true" property="og:locale:alternate" content="tl"><meta data-rh="true" property="og:locale:alternate" content="th"><meta data-rh="true" property="og:locale:alternate" content="tr"><meta data-rh="true" property="og:locale:alternate" content="uk"><meta data-rh="true" property="og:locale:alternate" content="ur"><meta data-rh="true" name="docusaurus_locale" content="zh"><meta data-rh="true" name="docsearch:language" content="zh"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="与 datasets.xml 文件 | ERDDAP™ Documentation"><meta data-rh="true" name="description" content="\\[ 本网页只涉及 ERDDAP™ 行政人员。 \\]"><meta data-rh="true" property="og:description" content="\\[ 本网页只涉及 ERDDAP™ 行政人员。 \\]"><link data-rh="true" rel="icon" href="/zh/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://erddap.github.io/zh/docs/server-admin/datasets"><link data-rh="true" rel="alternate" href="https://erddap.github.io/docs/server-admin/datasets" hreflang="en"><link data-rh="true" rel="alternate" href="https://erddap.github.io/bn/docs/server-admin/datasets" hreflang="bn"><link data-rh="true" rel="alternate" href="https://erddap.github.io/zh/docs/server-admin/datasets" hreflang="zh"><link data-rh="true" rel="alternate" href="https://erddap.github.io/zt/docs/server-admin/datasets" hreflang="zt"><link data-rh="true" rel="alternate" href="https://erddap.github.io/cs/docs/server-admin/datasets" hreflang="cs"><link data-rh="true" rel="alternate" href="https://erddap.github.io/da/docs/server-admin/datasets" hreflang="da"><link data-rh="true" rel="alternate" href="https://erddap.github.io/nl/docs/server-admin/datasets" hreflang="nl"><link data-rh="true" rel="alternate" href="https://erddap.github.io/fi/docs/server-admin/datasets" hreflang="fi"><link data-rh="true" rel="alternate" href="https://erddap.github.io/fr/docs/server-admin/datasets" hreflang="fr"><link data-rh="true" rel="alternate" href="https://erddap.github.io/de/docs/server-admin/datasets" hreflang="de"><link data-rh="true" rel="alternate" href="https://erddap.github.io/el/docs/server-admin/datasets" hreflang="el"><link data-rh="true" rel="alternate" href="https://erddap.github.io/hi/docs/server-admin/datasets" hreflang="hi"><link data-rh="true" rel="alternate" href="https://erddap.github.io/hu/docs/server-admin/datasets" hreflang="hu"><link data-rh="true" rel="alternate" href="https://erddap.github.io/id/docs/server-admin/datasets" hreflang="id"><link data-rh="true" rel="alternate" href="https://erddap.github.io/ga/docs/server-admin/datasets" hreflang="ga"><link data-rh="true" rel="alternate" href="https://erddap.github.io/it/docs/server-admin/datasets" hreflang="it"><link data-rh="true" rel="alternate" href="https://erddap.github.io/ja/docs/server-admin/datasets" hreflang="ja"><link data-rh="true" rel="alternate" href="https://erddap.github.io/ko/docs/server-admin/datasets" hreflang="ko"><link data-rh="true" rel="alternate" href="https://erddap.github.io/nb/docs/server-admin/datasets" hreflang="nb"><link data-rh="true" rel="alternate" href="https://erddap.github.io/pl/docs/server-admin/datasets" hreflang="pl"><link data-rh="true" rel="alternate" href="https://erddap.github.io/pt/docs/server-admin/datasets" hreflang="pt"><link data-rh="true" rel="alternate" href="https://erddap.github.io/ro/docs/server-admin/datasets" hreflang="ro"><link data-rh="true" rel="alternate" href="https://erddap.github.io/ru/docs/server-admin/datasets" hreflang="ru"><link data-rh="true" rel="alternate" href="https://erddap.github.io/es/docs/server-admin/datasets" hreflang="es"><link data-rh="true" rel="alternate" href="https://erddap.github.io/sv/docs/server-admin/datasets" hreflang="sv"><link data-rh="true" rel="alternate" href="https://erddap.github.io/tl/docs/server-admin/datasets" hreflang="tl"><link data-rh="true" rel="alternate" href="https://erddap.github.io/th/docs/server-admin/datasets" hreflang="th"><link data-rh="true" rel="alternate" href="https://erddap.github.io/tr/docs/server-admin/datasets" hreflang="tr"><link data-rh="true" rel="alternate" href="https://erddap.github.io/uk/docs/server-admin/datasets" hreflang="uk"><link data-rh="true" rel="alternate" href="https://erddap.github.io/ur/docs/server-admin/datasets" hreflang="ur"><link data-rh="true" rel="alternate" href="https://erddap.github.io/docs/server-admin/datasets" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"服务器管理","item":"https://erddap.github.io/zh/docs/category/server-administration"},{"@type":"ListItem","position":2,"name":"与 datasets.xml 文件","item":"https://erddap.github.io/zh/docs/server-admin/datasets"}]}</script><link rel="stylesheet" href="/zh/assets/css/styles.dab59d84.css">
-<script src="/zh/assets/js/runtime~main.f2eb2a63.js" defer="defer"></script>
-<script src="/zh/assets/js/main.1ef4f48b.js" defer="defer"></script>
+<script src="/zh/assets/js/runtime~main.c07918fe.js" defer="defer"></script>
+<script src="/zh/assets/js/main.528460c7.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -47,7 +47,7 @@
 <p>当一个数据提供者来 想要添加一些数据到您的 ERDDAP 收集所有元数据可能既困难又费时 (关于数据集的信息) 需要将数据集添加到 ERDDAP 。 。 。 。 许多数据来源 (例如,.csv文件, Excel 文件、数据库) 没有内部元数据,所以 ERDDAP™ 拥有一个数据提供者表格,从数据提供者收集元数据,并向数据提供者提供一些其他指导,包括广泛的指导 <a href="https://coastwatch.pfeg.noaa.gov/erddap/dataProviderForm1.html#databases" target="_blank" rel="noopener noreferrer" class="">数据库中的数据</a> 。 。 。 所提交的信息转换成 datasets.xml 格式,然后发电子邮件到 ERDDAP™ 管理员 (老师) 并写入 (附 录) 改为 <em>大家长会</em> /logs/data ProviderForm.log. (原始内容存档于2018-03-09). 因此,表格半自动化了将数据集输入 ERDDAP 不过 ERDDAP™ 管理员仍然需要完成 datasets.xml 块并处理获取数据文件 (编号) 从提供者或连接到数据库。</p>
 <p>从外部来源提交实际数据文件是一个巨大的安全风险,所以 ERDDAP™ 不处理这一点。 您必须想出一个对您和数据提供者有效的解决方案, 例如电子邮件 (用于小文件) 从云中拉出 (例如, DropBox 或 Google 驱动器) ,一个 sftp 站点 (带有密码) ,或运动鞋 净额 (USB 拇指驱动器或外部硬盘) 。 。 。 你也许应该只接受你认识的人的文件 您需要扫描病毒的文件,并采取其它安全防范措施。</p>
 <p>没有联系 ERDDAP™ 到数据提供者表格 (例如,关于 ERDDAP™ 主页) 。 。 。 相反,当有人告诉你,他们希望 他们的数据服务于你 ERDDAP 你可以发电子邮件给他们说:
-是的,我们可以把数据输入 ERDDAP 。 。 。 要开始,请填写表格https://<em>yourUrl</em>/erddap/dataProviderForm.html  (或 http:// 若为 https:// 未启用) 。 。 。 。
+是的,我们可以把数据输入 ERDDAP 。 。 。 要开始,请填写表格 https://<em>yourUrl</em>/erddap/dataProviderForm.html   (或 http:// 若为 https:// 未启用) 。 。 。 。
 完事后 我会联系你 确定最后的细节
 如果你只是想看看表格的话 (没有填满它) ,可见表格上 ERD 因为 ERDDAP 数字 : <a href="https://coastwatch.pfeg.noaa.gov/erddap/dataProviderForm.html" target="_blank" rel="noopener noreferrer" class="">导言</a> , (中文). <a href="https://coastwatch.pfeg.noaa.gov/erddap/dataProviderForm1.html" target="_blank" rel="noopener noreferrer" class="">第一编</a> , (中文). <a href="https://coastwatch.pfeg.noaa.gov/erddap/dataProviderForm2.html" target="_blank" rel="noopener noreferrer" class="">第2编</a> , (中文). <a href="https://coastwatch.pfeg.noaa.gov/erddap/dataProviderForm3.html" target="_blank" rel="noopener noreferrer" class="">第三编</a> ,以及 <a href="https://coastwatch.pfeg.noaa.gov/erddap/dataProviderForm4.html" target="_blank" rel="noopener noreferrer" class="">第四编</a> 。 。 。 。 这些链接在 ERD   ERDDAP™ 所以不要跟他们提交信息 除非你真的想把数据添加到 ERD   ERDDAP 。 。 。 。</p>
 <p>如果您想要删除数据提供者表格 ERDDAP™ 设置</p>
@@ -210,14 +210,14 @@
  </p>
 <h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="eddgridfromthreddscatalog">EDDGrid 从 ThreddsCatalog 调用<a href="#eddgridfromthreddscatalog" class="hash-link" aria-label="直接链接到EDDGrid 从 ThreddsCatalog 调用" title="直接链接到EDDGrid 从 ThreddsCatalog 调用" translate="no">​</a></h5>
 <p>此 EDDType 生成所有 datasets.xml 全部所需块数 <a href="#eddgridfromdap" class=""> EDDGrid 从 Dap 中</a> 通过THREDDS递归爬行可以找到的数据集 (次级) 目录. THREDDS目录URL有很多形式. 此选项需要带有/ catalog/ 的 THREDDS .xml URL, 例如 ,
-<a href="https://oceanwatch.pfeg.noaa.gov/thredds/catalog/catalog.xml%E6%88%96" target="_blank" rel="noopener noreferrer" class="">https://oceanwatch.pfeg.noaa.gov/thredds/catalog/catalog.xml或</a>
+<a href="https://oceanwatch.pfeg.noaa.gov/thredds/catalog/catalog.xml" target="_blank" rel="noopener noreferrer" class="">https://oceanwatch.pfeg.noaa.gov/thredds/catalog/catalog.xml</a> 或
 <a href="https://oceanwatch.pfeg.noaa.gov/thredds/catalog/Satellite/aggregsatMH/chla/catalog.xml" target="_blank" rel="noopener noreferrer" class="">https://oceanwatch.pfeg.noaa.gov/thredds/catalog/Satellite/aggregsatMH/chla/catalog.xml</a><br>
 <!-- -->(一个相关的.html目录在
-<a href="https://oceanwatch.pfeg.noaa.gov/thredds/Satellite/aggregsatMH/chla/catalog.html,%E5%88%99%E4%B8%8D%E8%83%BD%E6%8E%A5%E5%8F%97" target="_blank" rel="noopener noreferrer" class="">https://oceanwatch.pfeg.noaa.gov/thredds/Satellite/aggregsatMH/chla/catalog.html,则不能接受</a> EDDGrid From ThreddsCatalog) (英语).
+<a href="https://oceanwatch.pfeg.noaa.gov/thredds/Satellite/aggregsatMH/chla/catalog.html" target="_blank" rel="noopener noreferrer" class="">https://oceanwatch.pfeg.noaa.gov/thredds/Satellite/aggregsatMH/chla/catalog.html</a> ,则不能接受 EDDGrid From ThreddsCatalog) (英语).
 如果你有问题 EDDGrid 从垃圾 目录 :</p>
 <ul>
 <li class="">确定您使用的 URL 是有效的, 包括 / catalog/, 并以 / catalog. xml 结尾 。</li>
-<li class="">如果可能,请使用公共IP地址 (比如说,<a href="https://oceanwatch.pfeg.noaa.gov" target="_blank" rel="noopener noreferrer" class="">https://oceanwatch.pfeg.noaa.gov</a>) 在 URL 中,不是本地数字 IP 地址 (比如说,<a href="https://12.34.56.78" target="_blank" rel="noopener noreferrer" class="">https://12.34.56.78</a>) 。 。 。 如果 THREDDS 只能通过本地数字 IP 地址访问, 您可以使用 [&lt;转换为 PublicSourceUrl &gt;] (#转换为公共源代码) 这样 ERDDAP™ 用户可以看到公共地址, 尽管 ERDDAP™ 从本地数字地址获取数据。</li>
+<li class="">如果可能,请使用公共IP地址 (比如说, <a href="https://oceanwatch.pfeg.noaa.gov" target="_blank" rel="noopener noreferrer" class="">https://oceanwatch.pfeg.noaa.gov</a> ) 在 URL 中,不是本地数字 IP 地址 (比如说, <a href="https://12.34.56.78" target="_blank" rel="noopener noreferrer" class="">https://12.34.56.78</a> ) 。 。 。 如果 THREDDS 只能通过本地数字 IP 地址访问, 您可以使用 [&lt;转换为 PublicSourceUrl &gt;] (#转换为公共源代码) 这样 ERDDAP™ 用户可以看到公共地址, 尽管 ERDDAP™ 从本地数字地址获取数据。</li>
 <li class="">如果你有无法解决的问题 <a href="#troubleshooting-tips" class="">检查故障排除提示</a> 。 。 。 。</li>
 <li class="">低级代码现在使用 Unidata netcdf-java 目录爬行器代码 (鞭打声 分类类) 这样它就能处理所有 THREDDS 目录 (非常复杂) 感谢 Unidata 密码
  </li>
@@ -225,13 +225,13 @@
 <h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="eddgridlonpm180fromerddapcatalog">EDDGrid LonPM180 从ErddapCatalog 读取<a href="#eddgridlonpm180fromerddapcatalog" class="hash-link" aria-label="直接链接到EDDGrid LonPM180 从ErddapCatalog 读取" title="直接链接到EDDGrid LonPM180 从ErddapCatalog 读取" translate="no">​</a></h5>
 <p>这个 EDDType 生成 datasets.xml 准备 <a href="#eddgridlonpm180" class=""> EDDGrid 龙PM180</a> 来自所有 EDDGrid 数据集在一个 ERDDAP 其经度值大于180。</p>
 <ul>
-<li class="">如果可能,请使用公共IP地址 (比如说,<a href="https://oceanwatch.pfeg.noaa.gov" target="_blank" rel="noopener noreferrer" class="">https://oceanwatch.pfeg.noaa.gov</a>) 在 URL 中,不是本地数字 IP 地址 (比如说,<a href="https://12.34.56.78" target="_blank" rel="noopener noreferrer" class="">https://12.34.56.78</a>) 。 。 。 。 如果 ERDDAP™ 只能通过本地数字 IP 地址访问, 您可以使用 [&lt;转换为 PublicSourceUrl &gt;] (#转换为公共源代码) 这样 ERDDAP™ 用户可以看到公共地址, 尽管 ERDDAP™ 从本地数字地址获取数据。
+<li class="">如果可能,请使用公共IP地址 (比如说, <a href="https://oceanwatch.pfeg.noaa.gov" target="_blank" rel="noopener noreferrer" class="">https://oceanwatch.pfeg.noaa.gov</a> ) 在 URL 中,不是本地数字 IP 地址 (比如说, <a href="https://12.34.56.78" target="_blank" rel="noopener noreferrer" class="">https://12.34.56.78</a> ) 。 。 。 。 如果 ERDDAP™ 只能通过本地数字 IP 地址访问, 您可以使用 [&lt;转换为 PublicSourceUrl &gt;] (#转换为公共源代码) 这样 ERDDAP™ 用户可以看到公共地址, 尽管 ERDDAP™ 从本地数字地址获取数据。
  </li>
 </ul>
 <h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="eddgridlon0360fromerddapcatalog">EDDGrid Lon0360 来自 ErddapCatalog<a href="#eddgridlon0360fromerddapcatalog" class="hash-link" aria-label="直接链接到EDDGrid Lon0360 来自 ErddapCatalog" title="直接链接到EDDGrid Lon0360 来自 ErddapCatalog" translate="no">​</a></h5>
 <p>这个 EDDType 生成 datasets.xml 准备 <a href="#eddgridlon0360" class=""> EDDGrid 龙0360</a> 来自所有 EDDGrid 数据集在一个 ERDDAP 的经度值小于 0。</p>
 <ul>
-<li class="">如果可能,请使用公共IP地址 (比如说,<a href="https://oceanwatch.pfeg.noaa.gov" target="_blank" rel="noopener noreferrer" class="">https://oceanwatch.pfeg.noaa.gov</a>) 在 URL 中,不是本地数字 IP 地址 (比如说,<a href="https://12.34.56.78" target="_blank" rel="noopener noreferrer" class="">https://12.34.56.78</a>) 。 。 。 。 如果 ERDDAP™ 只能通过本地数字 IP 地址访问, 您可以使用 [&lt;转换为 PublicSourceUrl &gt;] (#转换为公共源代码) 这样 ERDDAP™ 用户可以看到公共地址, 尽管 ERDDAP™ 从本地数字地址获取数据。
+<li class="">如果可能,请使用公共IP地址 (比如说, <a href="https://oceanwatch.pfeg.noaa.gov" target="_blank" rel="noopener noreferrer" class="">https://oceanwatch.pfeg.noaa.gov</a> ) 在 URL 中,不是本地数字 IP 地址 (比如说, <a href="https://12.34.56.78" target="_blank" rel="noopener noreferrer" class="">https://12.34.56.78</a> ) 。 。 。 。 如果 ERDDAP™ 只能通过本地数字 IP 地址访问, 您可以使用 [&lt;转换为 PublicSourceUrl &gt;] (#转换为公共源代码) 这样 ERDDAP™ 用户可以看到公共地址, 尽管 ERDDAP™ 从本地数字地址获取数据。
  </li>
 </ul>
 <h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="eddsfromfiles">文档中的 EDDs<a href="#eddsfromfiles" class="hash-link" aria-label="直接链接到文档中的 EDDs" title="直接链接到文档中的 EDDs" translate="no">​</a></h5>
@@ -652,7 +652,7 @@ ERDDAP™ 使用/解释一个0长字符串作为缺失值。 ERDDAP™ 不支持
 <ul>
 <li class="">由于许多文件类型对长、乌龙和字符数据的支持不足,我们劝阻使用这些数据类型。 ERDDAP 。 。 。 可能时,使用双倍代替长和乌龙,使用字符串代替字符串.
  </li>
-<li class="">元数据 - 因为(OPeN)DAP&#x27;.das和.dds的响应不支持长或乌龙属性或数据类型 (并显示他们为双人) ,您可能想要使用 ERDDAP 表格中元数据的表述情况,见 http .../erddap/ (英语). <strong>信息</strong> 页:1 * datasetID * .html网页 (比如说, <a href="https://coastwatch.pfeg.noaa.gov/erddap/info/cwwcNDBCMet/index.html" target="_blank" rel="noopener noreferrer" class="">https://coastwatch.pfeg.noaa.gov/erddap/info/cwwcNDBCMet/index.html</a>  )   (也可以在其它文件类型中获取,例如.csv, .htmlTable , (中文). .itx , (中文). .json , (中文). .jsonlCSV1 , (中文). .jsonlCSV , (中文). .jsonlKVP , (中文). .mat , (中文). .nc , (中文). .nccsv , (中文). .tsv , (中文). .xhtml ) 或 .nccsv 元数据响应 (比如说, <a href="https://coastwatch.pfeg.noaa.gov/erddap/tabledap/cwwcNDBCMet.nccsvMetadata" target="_blank" rel="noopener noreferrer" class="">https://coastwatch.pfeg.noaa.gov/erddap/tabledap/cwwcNDBCMet.nccsvMetadata</a> 虽然 .nccsv 元数据只可用于表格数据集) ,两者都支持所有数据类型 (特别是,长,乌龙,和Char) 。 。 。 。
+<li class="">元数据 - 因为(OPeN)DAP&#x27;.das和.dds的响应不支持长或乌龙属性或数据类型 (并显示他们为双人) ,您可能想要使用 ERDDAP 表格中元数据的表述情况,见 http .../erddap/ (英语). <strong>信息</strong> 页:1 * datasetID * .html网页 (比如说, <a href="https://coastwatch.pfeg.noaa.gov/erddap/info/cwwcNDBCMet/index.html" target="_blank" rel="noopener noreferrer" class=""> https://coastwatch.pfeg.noaa.gov/erddap/info/cwwcNDBCMet/index.html </a>  )   (也可以在其它文件类型中获取,例如.csv, .htmlTable , (中文). .itx , (中文). .json , (中文). .jsonlCSV1 , (中文). .jsonlCSV , (中文). .jsonlKVP , (中文). .mat , (中文). .nc , (中文). .nccsv , (中文). .tsv , (中文). .xhtml ) 或 .nccsv 元数据响应 (比如说, <a href="https://coastwatch.pfeg.noaa.gov/erddap/tabledap/cwwcNDBCMet.nccsvMetadata" target="_blank" rel="noopener noreferrer" class=""> https://coastwatch.pfeg.noaa.gov/erddap/tabledap/cwwcNDBCMet.nccsvMetadata </a> 虽然 .nccsv 元数据只可用于表格数据集) ,两者都支持所有数据类型 (特别是,长,乌龙,和Char) 。 。 。 。
  </li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="media-files">媒体文件<a href="#media-files" class="hash-link" aria-label="直接链接到媒体文件" title="直接链接到媒体文件" translate="no">​</a></h3>
@@ -682,16 +682,16 @@ ERDDAP™ 使用/解释一个0长字符串作为缺失值。 ERDDAP™ 不支持
 <p>或者,如果用户点击显示在 ERDDAP™ 网页,他们的浏览器会将图像,音频或视频文件作为单独的网页显示. 这对看到一个非常大的图像或视频缩放到全屏幕,而不是在弹出中,是非常有用的.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="working-with-aws-s3-files">使用 AWS S3 文件工作<a href="#working-with-aws-s3-files" class="hash-link" aria-label="直接链接到使用 AWS S3 文件工作" title="直接链接到使用 AWS S3 文件工作" translate="no">​</a></h3>
 <p><a href="https://aws.amazon.com" target="_blank" rel="noopener noreferrer" class="">亚马逊网络服务 (自动取款机) </a> 卖方 <a href="https://en.wikipedia.org/wiki/Cloud_computing" target="_blank" rel="noopener noreferrer" class="">云计算</a> 服务。 <a href="https://aws.amazon.com/s3/" target="_blank" rel="noopener noreferrer" class="">第3节</a> 是一个由 AWS 提供的对象存储系统。 而不是传统文件系统的目录和文件的分级系统 (就像电脑里的硬盘) , S3 提供的只是 &quot;buckets&quot; 持有&quot;对象&quot; (我们打给他们 &quot;files&quot; ) 。 。 。 。</p>
-<p>对于 ASCII 文件 (例如,.csv) , (中文). ERDDAP™ 可直接与桶中的文件一起工作。 你只需要说明&lt;使用 AWS 桶特定格式的数据集文件Dir&gt;,例如,https://<em>bucketName</em>.s3.<em>aws-region</em>.amazonaws.com/<em>subdirectory</em>/。 。 。 。 你不应该用&lt;缓存从Url &gt; 。 详情见下文。</p>
+<p>对于 ASCII 文件 (例如,.csv) , (中文). ERDDAP™ 可直接与桶中的文件一起工作。 你只需要说明&lt;使用 AWS 桶特定格式的数据集文件Dir&gt;,例如, https://<em>bucketName</em>.s3.<em>aws-region</em>.amazonaws.com/<em>subdirectory</em>/ 。 。 。 。 你不应该用&lt;缓存从Url &gt; 。 详情见下文。</p>
 <p>但对于二进制文件 (例如, .nc , .grib, .bufr, 和 .hdf 文件) 时,您需要使用&lt;缓存FromUrl&gt; 系统描述如下. ERDDAP ,网易新闻 (哪个 ERDDAP™ 用于从这些文件读取数据) ,而其他科学数据软件则旨在与传统文件系统中提供的文件合作。 <a href="https://en.wikipedia.org/wiki/Block-level_storage" target="_blank" rel="noopener noreferrer" class="">块级</a> 访问文件 (它允许读取文件块) ,但S3只提供 <a href="https://en.wikipedia.org/wiki/Block-level_storage" target="_blank" rel="noopener noreferrer" class="">文件级别 (对象) </a> 访问文件 (它只允许读取整个文件) 。 。 。 AWS提供了S3的替代品, <a href="https://aws.amazon.com/ebs/" target="_blank" rel="noopener noreferrer" class="">弹性块存储器 (统计局) </a> ),它支持块级访问文件,但比S3更昂贵,因此很少用于大量数据文件的批量存储. (所以当人们说在云中存储数据 (第3节) 价格低廉 通常是苹果和橙子的比较)</p>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="s3-buckets">S3 弹匣<a href="#s3-buckets" class="hash-link" aria-label="直接链接到S3 弹匣" title="直接链接到S3 弹匣" translate="no">​</a></h4>
 <p><strong>水桶的内涵 钥匙 物体 标记器</strong><br>
 <!-- -->技术上,S3桶不像计算机上的文件系统那样被组织在一个分级的文件结构中. 相反,桶只包含&quot;物体&quot; (文件) ,每个都有&quot;钥匙&quot; (名称) 。 。 。 诺阿戈斯17桶里的钥匙就是</p>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">ABI-L1b-RadC/2019/235/22/OR\\_ABI-L1b-RadC-M6C01\\_G17\\_s20192352201196\\_e20192352203569\\_c20192352204013.nc</span><br></div></code></pre></div></div>
 <p>该对象的相应 URl 是</p>
-<p><a href="https://noaa-goes17.s3.us-east-1.amazonaws.com/ABI-L1b-RadC/2019/235/22/OR_ABI-L1b-RadC-M6C01_G17_s20192352201196_e20192352203569_c20192352204013.nc" target="_blank" rel="noopener noreferrer" class="">https://noaa-goes17.s3.us-east-1.amazonaws.com/ABI-L1b-RadC/2019/235/22/OR\_ABI-L1b-RadC-M6C01\_G17\_s20192352201196\_e20192352203569\_c20192352204013.nc</a></p>
+<p><a href="https://noaa-goes17.s3.us-east-1.amazonaws.com/ABI-L1b-RadC/2019/235/22/OR_ABI-L1b-RadC-M6C01_G17_s20192352201196_e20192352203569_c20192352204013.nc" target="_blank" rel="noopener noreferrer" class=""> https://noaa-goes17.s3.us-east-1.amazonaws.com/ABI-L1b-RadC/2019/235/22/OR\_ABI-L1b-RadC-M6C01\_G17\_s20192352201196\_e20192352203569\_c20192352204013.nc </a></p>
 <p>AWS 支持该 URL 构建方式的微小变化, 但是 ERDDAP™ 需要这个特定格式:
-  https://<em>bucketName</em>.s3.<em>region</em>.amazonaws.com/<em>key</em></p>
+   https://<em>bucketName</em>.s3.<em>region</em>.amazonaws.com/<em>key</em></p>
 <p>截止 ERDDAP v2.29,现在可以使用 <code>第3条</code> URI 格式代替桶 URL 。 此格式用于 <a href="https://docs.aws.amazon.com/cli/latest/reference/s3/" target="_blank" rel="noopener noreferrer" class="">AWS s 3 cli (英语).</a> 。 。 。 。
 第3条 <em>桶Name</em> 页:1 <em>键</em></p>
 <p>那个 <em>区域</em> 对于S3 URI,可以用三种方式之一指定:</p>
@@ -791,13 +791,13 @@ https://<em>bucketName</em>.s3.<em>aws-region</em>.amazonaws.com/<em>prefix/</em
 <li class="">Aws-region,例如我们东一号,来自其中一张表格中的&quot;Region&quot;一栏. <a href="https://docs.aws.amazon.com/general/latest/gr/rande.html" target="_blank" rel="noopener noreferrer" class="">AWS 服务端点</a> 水桶实际位于何处.</li>
 <li class="">前缀可选. 如果存在,它必须结束于 &#x27;/&#x27; 。 。 。 。</li>
 </ul>
-<p>举例来说,<a href="https://noaa-goes17.s3.us-east-1.amazonaws.com/ABI-L1b-RadC/" target="_blank" rel="noopener noreferrer" class="">https://noaa-goes17.s3.us-east-1.amazonaws.com/ABI-L1b-RadC/</a><br>
+<p>举例来说, <a href="https://noaa-goes17.s3.us-east-1.amazonaws.com/ABI-L1b-RadC/" target="_blank" rel="noopener noreferrer" class="">https://noaa-goes17.s3.us-east-1.amazonaws.com/ABI-L1b-RadC/</a><br>
 <!-- -->此 URL 格式是 AWS S3 建议之一 : <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/UsingBucket.html" target="_blank" rel="noopener noreferrer" class="">正在访问 Bucket</a> 和 <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/ListingKeysHierarchy.html" target="_blank" rel="noopener noreferrer" class="">此前缀描述</a> 。 。 。 。 ERDDAP™ 要求您将桶 URL 和可选的前缀合并为一个 URL ,以便指定&lt;从Url处缓存 &gt; (或&lt;文件所在位置。</p>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="test-public-aws-s3-buckets">测试公用 AWS S3 桶<a href="#test-public-aws-s3-buckets" class="hash-link" aria-label="直接链接到测试公用 AWS S3 桶" title="直接链接到测试公用 AWS S3 桶" translate="no">​</a></h4>
 <p>对于公共桶,您可以也应该在浏览器中测试 AWS S3 目录的桶 URL,例如,
-<a href="https://noaa-goes17.s3.us-east-1.amazonaws.com" target="_blank" rel="noopener noreferrer" class="">https://noaa-goes17.s3.us-east-1.amazonaws.com</a> 如果桶 URL 正确且适合 ERDDAP ,它将返回 XML 文档,该文档已经 (部分) 列出该桶的内容。 不幸的是,整个URL (即桶 URL 加上前缀) 那个 ERDDAP™ 想要给定的数据集不能在浏览器中工作 。 AWS 不提供系统可以轻松浏览浏览浏览器中的桶的等级. (如果这不正确,请发电子邮件给克里斯。 约翰在Noaa.gov。 否则,亚马逊,请增加支持!)</p>
+<a href="https://noaa-goes17.s3.us-east-1.amazonaws.com" target="_blank" rel="noopener noreferrer" class=""> https://noaa-goes17.s3.us-east-1.amazonaws.com </a> 如果桶 URL 正确且适合 ERDDAP ,它将返回 XML 文档,该文档已经 (部分) 列出该桶的内容。 不幸的是,整个URL (即桶 URL 加上前缀) 那个 ERDDAP™ 想要给定的数据集不能在浏览器中工作 。 AWS 不提供系统可以轻松浏览浏览浏览器中的桶的等级. (如果这不正确,请发电子邮件给克里斯。 约翰在Noaa.gov。 否则,亚马逊,请增加支持!)</p>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="viewing-the-contents-of-a-bucket">查看密钥的内容<a href="#viewing-the-contents-of-a-bucket" class="hash-link" aria-label="直接链接到查看密钥的内容" title="直接链接到查看密钥的内容" translate="no">​</a></h4>
-<p>S3桶经常包含几类文件,在几个伪副目录中,这可能成为几类文件. ERDDAP™ 数据集。 来做 ERDDAP™ 数据集,您需要知道起始目录&lt;从Url处缓存 &gt; (或&lt;fileDir&gt;)和识别该子集文件的文件名称格式。 如果尝试在浏览器中查看一个桶的全部内容,S3将只显示前1000个文件,这是不够的. 目前,你查看水桶所有内容的最好方式是制作一个 <a href="#eddtablefromfilenames" class="">来自文件名的 EDD 表格</a> 数据集 (在你的电脑上 ERDDAP™ 和/或公众 ERDDAP ) ,这也为您提供了浏览目录结构和下载文件的简单方法。 那个&lt;fileDir&gt; 对于此操作,将是您在上面绘制的 URL, 例如 。<a href="https://noaa-goes17.s3.us-east-1.amazonaws.com%E3%80%82" target="_blank" rel="noopener noreferrer" class="">https://noaa-goes17.s3.us-east-1.amazonaws.com。</a> 。 。 。 \[ 为什么AWS S3不为任何人提供一个没有AWS账户的快速而简单的方法? \] 请注意 当我在非亚马逊网络的PC上做这个时 亚马逊似乎减缓了对微风的反应 (约100人 (? 。 。 。) 每个块的文件) 前几块之后 (每块1,000个文件) 正在下载。 因为桶里可能有很多文件 (Noaa-goes17有2 600万) ,获取一个桶的所有内容可能会从文件名中提取 EDDTable 数小时 (例如,12岁!) 结束。 \[ 亚马逊,是吗? \]</p>
+<p>S3桶经常包含几类文件,在几个伪副目录中,这可能成为几类文件. ERDDAP™ 数据集。 来做 ERDDAP™ 数据集,您需要知道起始目录&lt;从Url处缓存 &gt; (或&lt;fileDir&gt;)和识别该子集文件的文件名称格式。 如果尝试在浏览器中查看一个桶的全部内容,S3将只显示前1000个文件,这是不够的. 目前,你查看水桶所有内容的最好方式是制作一个 <a href="#eddtablefromfilenames" class="">来自文件名的 EDD 表格</a> 数据集 (在你的电脑上 ERDDAP™ 和/或公众 ERDDAP ) ,这也为您提供了浏览目录结构和下载文件的简单方法。 那个&lt;fileDir&gt; 对于此操作,将是您在上面绘制的 URL, 例如 。 <a href="https://noaa-goes17.s3.us-east-1.amazonaws.com" target="_blank" rel="noopener noreferrer" class="">https://noaa-goes17.s3.us-east-1.amazonaws.com</a> 。 。 。 。 \[ 为什么AWS S3不为任何人提供一个没有AWS账户的快速而简单的方法? \] 请注意 当我在非亚马逊网络的PC上做这个时 亚马逊似乎减缓了对微风的反应 (约100人 (? 。 。 。) 每个块的文件) 前几块之后 (每块1,000个文件) 正在下载。 因为桶里可能有很多文件 (Noaa-goes17有2 600万) ,获取一个桶的所有内容可能会从文件名中提取 EDDTable 数小时 (例如,12岁!) 结束。 \[ 亚马逊,是吗? \]</p>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="making-an-eddtablefromfilenames-dataset-with-an-aws-s3-bucket">制作 EDD 表格 从带有 AWS S3 弹匣的文件名数据集<a href="#making-an-eddtablefromfilenames-dataset-with-an-aws-s3-bucket" class="hash-link" aria-label="直接链接到制作 EDD 表格 从带有 AWS S3 弹匣的文件名数据集" title="直接链接到制作 EDD 表格 从带有 AWS S3 弹匣的文件名数据集" translate="no">​</a></h4>
 <p>如果您有桶名, 但请不要在 S3 桶或前缀中列出文件列表, 以识别桶中相关文件的位置, 请使用下面的指令来制作 EDDTable FromFileNames 数据集, 这样您就可以浏览 S3 桶的目录等级 。 ERDDAP 因为 &quot;files&quot; 系统。</p>
 <ol>
@@ -811,25 +811,41 @@ java.lang (法语). 非法参数例外: 配置文件不能为无效错误 ERDDAP
 <p>Linux 和 Mac OS 的提示: 证书文件必须位于运行 Tomcat 的用户的主目录中 (和 ERDDAP )   (对于此段落,我们假设用户=tomcat) 在名为~/.aws/证书的文件中。 不要假设<del>是/home/tomcat——实际上用cd</del>来找出操作系统认为~是给用户=tomcat的. 如果目录不存在, 则创建目录 。 另外,在您将证书文件设置好后,请确保文件的用户和组是tomcat,然后使用chmod 400证书,确保文件只读用户=tomcat.</p>
 <ol start="3">
 <li class="">创建桶 URL <a href="#accessing-files-in-an-aws-s3-bucket" class="">格式为 ERDDAP™ 要求</a> 例如,
-<a href="https://noaa-goes17.s3.us-east-1.amazonaws.com" target="_blank" rel="noopener noreferrer" class="">https://noaa-goes17.s3.us-east-1.amazonaws.com</a> ,以及 (公共水桶) 在浏览器中测试它,以确保它返回 XML 文档,该文档部分列出该桶的内容。
+<a href="https://noaa-goes17.s3.us-east-1.amazonaws.com" target="_blank" rel="noopener noreferrer" class=""> https://noaa-goes17.s3.us-east-1.amazonaws.com </a> ,以及 (公共水桶) 在浏览器中测试它,以确保它返回 XML 文档,该文档部分列出该桶的内容。
  </li>
 <li class="">使用 <a href="#generatedatasetsxml" class="">生成 DatasetsXml</a> 创建一个 <a href="#eddtablefromfilenames" class="">来自文件名的 EDD 表格</a> 数据集 :<!-- -->
 <ul>
-<li class="">对于起始目录,请使用此语法:
+<li class="">
+<p>对于起始目录,请使用此语法:
 \<em>\</em>{\fn黑体\fs22\bord1\shad0\3aHBE\4aH00\fscx67\fscy66\2cHFFFFFF\3cH808080}你觉得呢? <em>从飞行,</em> 你的小宝贝
 比如说,
-\*\*从飞行,<a href="https://noaa-goes17.s3.us-east-1.amazonaws.com/" target="_blank" rel="noopener noreferrer" class="">https://noaa-goes17.s3.us-east-1.amazonaws.com/</a></li>
-<li class="">文件名Regex吗? ._____________________________________________</li>
-<li class="">递归? 真实</li>
-<li class="">重新装入 每一个NMinute? 10080 (英语).</li>
-<li class="">infoUrl ? 。 。 。<a href="https://registry.opendata.aws/noaa-goes/" target="_blank" rel="noopener noreferrer" class="">https://registry.opendata.aws/noaa-goes/</a></li>
-<li class="">机构? NOAA</li>
-<li class="">总结? 无 ( ERDDAP™ 将自动创建一个像样的摘要。)</li>
-<li class="">标题 ? 无 ( ERDDAP™ 将自动创建像样的标题。) 和往常一样,您应该编辑产生的XML,以验证正确性,并在使用它的数据集块之前作出改进 datasets.xml 。 。 。 。</li>
+\*\*从飞行, <a href="https://noaa-goes17.s3.us-east-1.amazonaws.com/" target="_blank" rel="noopener noreferrer" class="">https://noaa-goes17.s3.us-east-1.amazonaws.com/</a></p>
+</li>
+<li class="">
+<p>文件名Regex吗? ._____________________________________________</p>
+</li>
+<li class="">
+<p>递归? 真实</p>
+</li>
+<li class="">
+<p>重新装入 每一个NMinute? 10080 (英语).</p>
+</li>
+<li class="">
+<p>infoUrl ? 。 。 。 <a href="https://registry.opendata.aws/noaa-goes/" target="_blank" rel="noopener noreferrer" class="">https://registry.opendata.aws/noaa-goes/</a></p>
+</li>
+<li class="">
+<p>机构? NOAA</p>
+</li>
+<li class="">
+<p>总结? 无 ( ERDDAP™ 将自动创建一个像样的摘要。)</p>
+</li>
+<li class="">
+<p>标题 ? 无 ( ERDDAP™ 将自动创建像样的标题。) 和往常一样,您应该编辑产生的XML,以验证正确性,并在使用它的数据集块之前作出改进 datasets.xml 。 。 。 。</p>
+</li>
 </ul>
 </li>
 <li class="">如果您遵循上面的指令并加载数据集 ERDDAP ,您创建了 EDD Table fromFiles 数据集。 例如,为了方便任何人浏览和下载 AWS 开放数据桶中的文件,我们创建了 EDDTable FromFileNames 数据集(见列表 at
-<a href="https://upwell.pfeg.noaa.gov/erddap/search/index.html?searchFor=awsS3Files_" target="_blank" rel="noopener noreferrer" class="">https://upwell.pfeg.noaa.gov/erddap/search/index.html?searchFor=awsS3Files\_</a> 对于几乎所有 <a href="https://registry.opendata.aws/" target="_blank" rel="noopener noreferrer" class="">AWS S3 打开数据桶</a> 。 。 。 。
+<a href="https://upwell.pfeg.noaa.gov/erddap/search/index.html?searchFor=awsS3Files_" target="_blank" rel="noopener noreferrer" class=""> https://upwell.pfeg.noaa.gov/erddap/search/index.html?searchFor=awsS3Files\_ </a> 对于几乎所有 <a href="https://registry.opendata.aws/" target="_blank" rel="noopener noreferrer" class="">AWS S3 打开数据桶</a> 。 。 。 。
 \[ 我们没有加入的几个桶 也有很多文件在根目录里 (无法在合理时间内下载) ,或者不允许公众访问 (难道他们都不应该公开吗?) 或请求者支付桶 (例如,哨兵) 。 。 。 。 \]<br>
 <!-- -->如果点击 &quot;files&quot; 链接中,您可以浏览S3桶中的目录树和文件。 因为路\*\*来自On The Fly EDD Table FromFiles作品的这些目录列表总是完美地更新,因为 ERDDAP™ 让他们飞起来。 如果您点击目录树到一个实际文件名并点击文件名, ERDDAP™ 将会将您的请求重定向到 AWS S3,这样您就可以直接从 AWS 下载文件 。 你可以检查那个文件。</li>
 </ol>
@@ -1033,7 +1049,7 @@ nco/ncatted - a单位,时间,o,c,秒数自1970-01-01T00:00Z&#x27;QQ .nc<br>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="eddgridfromdap">EDDGrid 从 Dap 中<a href="#eddgridfromdap" class="hash-link" aria-label="直接链接到EDDGrid 从 Dap 中" title="直接链接到EDDGrid 从 Dap 中" translate="no">​</a></h3>
 <p><a href="#eddgridfromdap" class=""> ** EDDGrid 从 Dap 中** </a> 处理网格变量 <a href="https://www.opendap.org/" target="_blank" rel="noopener noreferrer" class=""> DAP </a> 服务器。</p>
 <ul>
-<li class="">我们强烈建议使用 <a href="#generatedatasetsxml" class="">生成数据 Xml 程序</a> 简略的草案 datasets.xml 此数据集的块 。 您可以收集所需的信息来修补它或者创建自己的 XML 用于 EDDGrid 通过查看您浏览器中源数据集的 DDS 和 DAS 文件从 Dap 数据集中获取 (将 .das 和.dds 添加到 sourceUrl 例如, <a href="https://thredds1.pfeg.noaa.gov/thredds/dodsC/satellite/BA/ssta/5day.dds" target="_blank" rel="noopener noreferrer" class="">https://thredds1.pfeg.noaa.gov/thredds/dodsC/satellite/BA/ssta/5day.dds</a> ) 。 。 。 。
+<li class="">我们强烈建议使用 <a href="#generatedatasetsxml" class="">生成数据 Xml 程序</a> 简略的草案 datasets.xml 此数据集的块 。 您可以收集所需的信息来修补它或者创建自己的 XML 用于 EDDGrid 通过查看您浏览器中源数据集的 DDS 和 DAS 文件从 Dap 数据集中获取 (将 .das 和.dds 添加到 sourceUrl 例如, <a href="https://thredds1.pfeg.noaa.gov/thredds/dodsC/satellite/BA/ssta/5day.dds" target="_blank" rel="noopener noreferrer" class=""> https://thredds1.pfeg.noaa.gov/thredds/dodsC/satellite/BA/ssta/5day.dds </a> ) 。 。 。 。
  </li>
 <li class="">EDDGrid 从Dap中可以从任何多维变量中获取数据 DAP 数据服务器。 (先前, EDDGrid FromDap仅限于被指定为&quot;grid&quot;的变量,但这已不再是一个要求.)<br>
 <!-- --> </li>
@@ -1140,7 +1156,7 @@ datasetID =&quot; <em>数据集ID</em> &quot; , &quot;
 <p>如果缺口太大了, EDDGrid 来自EDDTable的操作会比较慢,因为多个请求的间接费用将超过通过获取一些多余数据节省的时间. 如果缺口太大的话 EDDGrid 从EDDTable中调取的数据会比较慢,因为会从EDD表格中获取过多的数据,只能丢弃。 (正如Goldilocks发现的,中间是&quot;恰到好处&quot;.) 不同类型EDDTable数据集的间接费用差异很大,所以了解您数据集实际最佳设置的唯一方法是通过实验. 但你不会犯错 坚持违约。</p>
 <p>一个简单的例子是: EDDGrid 从桌上只用一个 axisVariable   (时间, 大小为 100 000) 一个 dataVariable   (温度) ,而默认值为1000。</p>
 <ul>
-<li class="">如果用户要求温度 \[ 0<!-- -->💯<!-- -->5000 \] ,脚步是100,所以空隙大小是99,比空隙危险小. 这么说 EDDGrid 从表格中只向EDD表格提出一个请求,用于请求所需的所有数据 (等于温度 \[ 0:5 000 (中文(简体) ). \] ) 丢掉所有它不需要的数据</li>
+<li class="">如果用户要求温度 \[ 0💯5000 \] ,脚步是100,所以空隙大小是99,比空隙危险小. 这么说 EDDGrid 从表格中只向EDD表格提出一个请求,用于请求所需的所有数据 (等于温度 \[ 0:5 000 (中文(简体) ). \] ) 丢掉所有它不需要的数据</li>
 <li class="">如果用户要求温度 \[ 0:2500:5000 (英语). \] ,这个速度是2500,所以空隙大小是2499,比空隙危险值大。 这么说 EDDGrid 从表格中向EDD表格分别提出请求,这些请求相当于温度 \[ 0 个 \] 温度 \[ 2500号 \] 温度 \[ 5000块 \] 。 。 。 。</li>
 </ul>
 <p>当有多个轴时,差距大小的计算更为复杂.</p>
@@ -1375,7 +1391,7 @@ nouterAxes=1 4 nouter请求=22
 <p>注数小时=基准时间12,相对于1970-01-01T00:00Z的原始基准时间增加了12小时.</p>
 <p>一个完整的例子 axisVariable 它使集成数据集具有新的“运行”轴 (包含内置值) 从每个文件中的“ runID” 全球属性获取运行值 (包含“ r17QQGlobal ” 等值, 其中 17 是运行数) 这是</p>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">      &lt;axisVariable&gt; </span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">        &lt;sourceName&gt;\\*\\*\\*global:runID,int,(r|s)(\\d+)\\_global,2&lt;/sourceName&gt;</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">        &lt;destinationName&gt;run&lt;/destinationName&gt;</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">        &lt;addAttributes&gt;</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">          &lt;att name=&quot;ioos\\_category&quot;&gt;Other&lt;/att&gt;</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">          &lt;att name=&quot;units&quot;&gt;count&lt;/att&gt;</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">        &lt;/addAttributes&gt;</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">      &lt;/axisVariable&gt;</span><br></div></code></pre></div></div>
-<p>注意使用抓取组 2 来捕捉“ r” 或“ s” 之后和“ QQGlobal” 之前出现的位数 。 此示例还显示如何添加附加属性 (例如, ioos\_category 单位) 到轴变量。
+<p>注意使用抓取组 2 来抓取“ r” 或“ s” 之后和前面的位数 &quot;\_global&quot; 。 。 。 此示例还显示如何添加附加属性 (例如, ioos\_category 单位) 到轴变量。
  </p>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="externally-compressed-files">外部压缩文件<a href="#externally-compressed-files" class="hash-link" aria-label="直接链接到外部压缩文件" title="直接链接到外部压缩文件" translate="no">​</a></h4>
 <ul>
@@ -1499,7 +1515,7 @@ gzip -对 <em>导演Name</em><br>
 <p><strong>别这样!</strong> 它极其低效和缓慢。
 相反,使用[&lt;缓存从Url&gt;系统] ({\fn方正粗倩简体\fs12\an8\1cHFFFF00\b0}我的宝贝) 。 。 。 。</p>
 <p>访问 ERDDAP™ 通过字节范围请求将数据集作为文件 --
-翻转这个,如果你可以 (理论上) 考虑在 ERDDAP™ 作为巨人 .nc 通过附加文件 &quot; .nc &quot; 到基地OPEN DAP 给定数据集的 URL (例如,<a href="https://myserver.org/erddap/griddap/datasetID.nc%E5%B9%B6%E5%9C%A8%E6%AD%A4%E4%B9%8B%E5%90%8E%E6%B7%BB%E5%8A%A0%E4%B8%80%E4%B8%AA" target="_blank" rel="noopener noreferrer" class="">https://myserver.org/erddap/griddap/datasetID.nc并在此之后添加一个</a> ? query 以指定子集) 问一下你是否可以使用Netcdf-java,也许是合理的, Ferret ,或者其他一些 NetCDF 可以通过客户端软件读取数据 HTTP 区域请求 ERDDAP 。 。 。 答案是否定的,因为实际上没有巨大的 &quot; .nc &quot; 文件。 如果你想这样做,就做其中一种选择:</p>
+翻转这个,如果你可以 (理论上) 考虑在 ERDDAP™ 作为巨人 .nc 通过附加文件 &quot; .nc &quot; 到基地OPEN DAP 给定数据集的 URL (例如, <a href="https://myserver.org/erddap/griddap/datasetID.nc" target="_blank" rel="noopener noreferrer" class="">https://myserver.org/erddap/griddap/datasetID.nc</a> 并在此之后添加一个 ? query 以指定子集) 问一下你是否可以使用Netcdf-java,也许是合理的, Ferret ,或者其他一些 NetCDF 可以通过客户端软件读取数据 HTTP 区域请求 ERDDAP 。 。 。 答案是否定的,因为实际上没有巨大的 &quot; .nc &quot; 文件。 如果你想这样做,就做其中一种选择:</p>
 <ul>
 <li class="">使用(OPeN)DAP用户端软件,可以连接到由 ERDDAP 。 。 。 。 就是这样 DAP   (并由此而来 ERDDAP ) 被设计。 它非常有效。</li>
 <li class="">或者,下载源文件 (编号) 从 &quot;files&quot; 系统 (或通过一个 .nc ? 。 。 。 查询) 到你的电脑上 使用netcdf -java, Ferret ,或者其他一些 NetCDF 要读取的客户端软件 (现在) 本地文件 (编号) 。 。 。 。
@@ -2299,10 +2315,10 @@ CQL的性质是查询是 <a href="https://en.wikipedia.org/wiki/Declarative_prog
 <!-- -->  &lt;/dataset&gt;</p>
 </blockquote>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="eddtablefromdapsequence">来自 DapSequence 的 EDD 表<a href="#eddtablefromdapsequence" class="hash-link" aria-label="直接链接到来自 DapSequence 的 EDD 表" title="直接链接到来自 DapSequence 的 EDD 表" translate="no">​</a></h3>
-<p><a href="#eddtablefromdapsequence" class=""> <strong>来自 DapSequence 的 EDD 表</strong> </a> 处理 1 级和 2 级序列中的变量 <a href="https://www.opendap.org/" target="_blank" rel="noopener noreferrer" class=""> DAP </a> 服务器等 DAP 临 时 (当时是<a href="https://www.pmel.noaa.gov/epic/software/dapper/,%E7%8E%B0%E5%B7%B2%E7%BB%88%E6%AD%A2" target="_blank" rel="noopener noreferrer" class="">https://www.pmel.noaa.gov/epic/software/dapper/,现已终止</a>) 。 。 。 。</p>
+<p><a href="#eddtablefromdapsequence" class=""> <strong>来自 DapSequence 的 EDD 表</strong> </a> 处理 1 级和 2 级序列中的变量 <a href="https://www.opendap.org/" target="_blank" rel="noopener noreferrer" class=""> DAP </a> 服务器等 DAP 临 时 (当时是 <a href="https://www.pmel.noaa.gov/epic/software/dapper/" target="_blank" rel="noopener noreferrer" class="">https://www.pmel.noaa.gov/epic/software/dapper/</a> ,现已终止) 。 。 。 。</p>
 <ul>
 <li class="">
-<p>我们强烈建议使用 <a href="#generatedatasetsxml" class="">生成数据 Xml 程序</a> 简略的草案 datasets.xml 此数据集的块 。 然后您可以编辑它来调谐它。 您可以在浏览器中查看源数据集的 DDS 和 DAS 文件( 将.das 和.dds 添加到 sourceUrl (一个实例是:<a href="https://dapper.pmel.noaa.gov/dapper/epic/tao%5C%5C_time%5C%5C_series.cdp.dds" target="_blank" rel="noopener noreferrer" class="">https://dapper.pmel.noaa.gov/dapper/epic/tao\\_time\\_series.cdp.dds</a>) (中文(简体) ).</p>
+<p>我们强烈建议使用 <a href="#generatedatasetsxml" class="">生成数据 Xml 程序</a> 简略的草案 datasets.xml 此数据集的块 。 然后您可以编辑它来调谐它。 您可以在浏览器中查看源数据集的 DDS 和 DAS 文件( 将.das 和.dds 添加到 sourceUrl (一个实例是: <a href="https://dapper.pmel.noaa.gov/dapper/epic/tao%5C%5C_time%5C%5C_series.cdp.dds" target="_blank" rel="noopener noreferrer" class="">https://dapper.pmel.noaa.gov/dapper/epic/tao\\_time\\_series.cdp.dds</a> ) (中文(简体) ).</p>
 </li>
 <li class="">
 <p>一个变量在 DAP 如果 .dds 响应表示持有变量的数据结构是“序列” (大小写不敏感) 。 。 。 。</p>
@@ -2436,15 +2452,15 @@ ERDDAP™ 有一些可能不同于您如何建立数据库的要求。
 <p>[JDBC 驱动程序&lt;驱动程序Name &gt;] (#Jdbc驱动程序) - —— - 说 您必须获取合适的 JDBC 3 或 JDBC 4 驱动程序 .jar 文件以用于您的数据库和
 放进去 <em>移动猫</em> 安装后/webapps/erddap/WEB-INF/lib ERDDAP 。 。 。 。 在你身边 datasets.xml 对于此数据集,您必须指定&lt;驱动程序Name &gt; 此驱动程序, 即 (很遗憾) 与文件名不同。 在网络上搜索您的数据库和驱动程序 JDBC 驱动程序Name Java 必须使用它。</p>
 <ul>
-<li class="">马里亚DB,试试 <a href="https://mariadb.com/kb/en/about-the-mariadb-java-client/" target="_blank" rel="noopener noreferrer" class="">https://mariadb.com/kb/en/about-the-mariadb-java-client/</a><br>
+<li class="">马里亚DB,试试 <a href="https://mariadb.com/kb/en/about-the-mariadb-java-client/" target="_blank" rel="noopener noreferrer" class=""> https://mariadb.com/kb/en/about-the-mariadb-java-client/ </a><br>
 <!-- -->那个&lt;要使用的驱动程序Name &gt; datasets.xml   (见下文) 可能是org.mariadb.jdbc。 驾驶员。</li>
-<li class="">对于 MySQL 和 Amazon RDS , 请尝试 <a href="https://dev.mysql.com/downloads/connector/j/" target="_blank" rel="noopener noreferrer" class="">https://dev.mysql.com/downloads/connector/j/</a><br>
+<li class="">对于 MySQL 和 Amazon RDS , 请尝试 <a href="https://dev.mysql.com/downloads/connector/j/" target="_blank" rel="noopener noreferrer" class=""> https://dev.mysql.com/downloads/connector/j/ </a><br>
 <!-- -->那个&lt;要使用的驱动程序Name &gt; datasets.xml   (见下文) 也许是com.mysql.jdbc。 驾驶员。</li>
-<li class="">对于 Oracle ,尝试 <a href="https://www.oracle.com/database/technologies/appdev/jdbc-downloads.html" target="_blank" rel="noopener noreferrer" class="">https://www.oracle.com/database/technologies/appdev/jdbc-downloads.html</a> 。 。 。 。
+<li class="">对于 Oracle ,尝试 <a href="https://www.oracle.com/database/technologies/appdev/jdbc-downloads.html" target="_blank" rel="noopener noreferrer" class=""> https://www.oracle.com/database/technologies/appdev/jdbc-downloads.html </a> 。 。 。 。
 那个&lt;要使用的驱动程序Name &gt; datasets.xml   (见下文) 可能是神谕 jdbc.driver。 Oracle 驾驶员。</li>
-<li class="">对于Postgresql,我们得到了JDBC 4驱动从 <a href="https://mvnrepository.com/artifact/org.postgresql/postgresql" target="_blank" rel="noopener noreferrer" class="">https://mvnrepository.com/artifact/org.postgresql/postgresql</a><br>
+<li class="">对于Postgresql,我们得到了JDBC 4驱动从 <a href="https://mvnrepository.com/artifact/org.postgresql/postgresql" target="_blank" rel="noopener noreferrer" class=""> https://mvnrepository.com/artifact/org.postgresql/postgresql </a><br>
 <!-- -->那个&lt;要使用的驱动程序Name &gt; datasets.xml   (见下文) 也许是org.postgresql。 驾驶员。</li>
-<li class="">对于 SQL 服务器,您可以从中获取 JTDS JDBC 驱动程序 <a href="https://jtds.sourceforge.net" target="_blank" rel="noopener noreferrer" class="">https://jtds.sourceforge.net</a> 。 。 。 。
+<li class="">对于 SQL 服务器,您可以从中获取 JTDS JDBC 驱动程序 <a href="https://jtds.sourceforge.net" target="_blank" rel="noopener noreferrer" class=""> https://jtds.sourceforge.net </a> 。 。 。 。
 那个&lt;要使用的驱动程序Name &gt; datasets.xml   (见下文) (原始内容存档于2018-03-29). probably net. sourceforge.jtds.jdbc. 驾驶员。</li>
 </ul>
 </li>
@@ -2580,7 +2596,7 @@ Oracle 没有或需要类似的命令。</li>
 <p>旁边&lt; sourceUrl &gt;, (中文(简体) ).&lt;驱动程序Name &gt;,以及&lt;连接 财产&gt;。
 进 <em>移动猫</em> /conf/context.xml,定义具有相同信息的资源,例如,</p>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">        &lt;Resource  </span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">        name=&quot;jdbc/postgres/erddap&quot; auth=&quot;Container&quot; type=&quot;javax.sql.DataSource&quot;  </span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">        driverClassName=&quot;org.postgresql.Driver&quot;  </span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">        url=&quot;*jdbc:postgresql://somehost:5432/myDatabaseName*&quot;  </span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">        username=&quot;*myUsername*&quot; password=&quot;*myPassword*&quot;  </span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">        initialSize=&quot;0&quot; maxActive=&quot;8&quot; minIdle=&quot;0&quot; maxIdle=&quot;0&quot; maxWait=&quot;-1&quot;/&gt;  </span><br></div></code></pre></div></div>
-<p>关于使用数据源的一般信息 <a href="https://docs.oracle.com/javase/tutorial/jdbc/basics/sqldatasources.html" target="_blank" rel="noopener noreferrer" class="">https://docs.oracle.com/javase/tutorial/jdbc/basics/sqldatasources.html</a> 。 。 。 。
+<p>关于使用数据源的一般信息 <a href="https://docs.oracle.com/javase/tutorial/jdbc/basics/sqldatasources.html" target="_blank" rel="noopener noreferrer" class=""> https://docs.oracle.com/javase/tutorial/jdbc/basics/sqldatasources.html </a> 。 。 。 。
 见 <a href="https://tomcat.apache.org/tomcat-7.0-doc/jndi-resources-howto.html#JDBC_Data_Sources" target="_blank" rel="noopener noreferrer" class="">Tomcat 数据来源信息</a> 和 <a href="https://tomcat.apache.org/tomcat-7.0-doc/jndi-datasource-examples-howto.html" target="_blank" rel="noopener noreferrer" class="">Tomcat 数据来源示例</a> 或与其他应用程序服务器一起搜索网络中使用数据源的例子。</p>
 <ul>
 <li class="">如果其他都失败了
@@ -2670,7 +2686,7 @@ Oracle 没有或需要类似的命令。</li>
 </ul>
 <p>GenerateDatasetsXml为每个数据集生成的 XML 块包括:</p>
 <ul>
-<li class="">页:1 datasetID 这是 EDDGrid 因为 datasetID 加上&quot;AsAtTable&quot;。 (笑声)</li>
+<li class="">页:1 datasetID 这是 EDDGrid 因为 datasetID 加号 &quot;\_AsATable&quot; 。 。 。 。</li>
 <li class="">一个新的全球属性摘要,即: EDDGrid “摘要”加新的第一段,说明该数据集是什么。</li>
 <li class="">一个新的标题全局属性,即 EDDGrid &#x27;标题加&#x27;, (作为表格) &quot; ..</li>
 <li class="">一个新的最大轴0全局属性,值为10.</li>
@@ -2714,21 +2730,21 @@ Oracle 没有或需要类似的命令。</li>
 </ul>
 <h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="filedir">文件 目录<a href="#filedir" class="hash-link" aria-label="直接链接到文件 目录" title="直接链接到文件 目录" translate="no">​</a></h5>
 <ul>
-<li class="">&lt;文件目录 &gt; -- 此处指定了服务器文件系统中的源目录与此数据集的文件. 位于服务器文件系统中的文件&lt;文件 Dir&gt; 将出现在本数据集的url 列中, 包含在命名的虚拟目录中https://<em>serverUrl</em>/erddap/files/<em>datasetID/</em>。 。 。 。
+<li class="">&lt;文件目录 &gt; -- 此处指定了服务器文件系统中的源目录与此数据集的文件. 位于服务器文件系统中的文件&lt;文件 Dir&gt; 将出现在本数据集的url 列中, 包含在命名的虚拟目录中 https://<em>serverUrl</em>/erddap/files/<em>datasetID/</em> 。 。 。 。
 例如,如果 datasetID 是 jplMU 语句 RSS 东,
 页:1&lt;fileDir &gt; 是/home/data/mur/ , (中文).
 而该目录有一个名为jplMU的文件 RSS T20150103000000.png, (中文(简体) ).
 然后向用户显示该文件的 URL 将是
-https://<em>serverUrl</em>/erddap/jplMURSST/jplMURSST20150103000000.png。 。 。 。</li>
+https://<em>serverUrl</em>/erddap/jplMURSST/jplMURSST20150103000000.png 。 。 。 。</li>
 </ul>
 <p>除了使用本地目录外,&lt;文件 Dir&gt;,您也可以指定远程目录类网页的URL。 这项工作涉及:</p>
 <ul>
 <li class="">THREDDS中的未分类数据集,例如,
-<a href="https://data.nodc.noaa.gov/thredds/catalog/aquarius/nodc%5C%5C_binned%5C%5C_V3.0/monthly/" target="_blank" rel="noopener noreferrer" class="">https://data.nodc.noaa.gov/thredds/catalog/aquarius/nodc\\_binned\\_V3.0/monthly/</a>  \[ 2020-10-21 (中文(简体) ). 此服务器已不再可靠可用 。 \]</li>
+<a href="https://data.nodc.noaa.gov/thredds/catalog/aquarius/nodc%5C%5C_binned%5C%5C_V3.0/monthly/" target="_blank" rel="noopener noreferrer" class="">https://data.nodc.noaa.gov/thredds/catalog/aquarius/nodc\\_binned\\_V3.0/monthly/</a>   \[ 2020-10-21 (中文(简体) ). 此服务器已不再可靠可用 。 \]</li>
 <li class="">未分类数据集 Hyrax 例如,
-<a href="https://podaac-opendap.jpl.nasa.gov/opendap/allData/ccmp/L3.5a/monthly/flk/" target="_blank" rel="noopener noreferrer" class="">https://podaac-opendap.jpl.nasa.gov/opendap/allData/ccmp/L3.5a/monthly/flk/</a></li>
+<a href="https://podaac-opendap.jpl.nasa.gov/opendap/allData/ccmp/L3.5a/monthly/flk/" target="_blank" rel="noopener noreferrer" class=""> https://podaac-opendap.jpl.nasa.gov/opendap/allData/ccmp/L3.5a/monthly/flk/ </a></li>
 <li class="">大多数类似Apache的目录列表,例如,
-<a href="https://www1.ncdc.noaa.gov/pub/data/cmb/ersst/v5/netcdf/" target="_blank" rel="noopener noreferrer" class="">https://www1.ncdc.noaa.gov/pub/data/cmb/ersst/v5/netcdf/</a></li>
+<a href="https://www1.ncdc.noaa.gov/pub/data/cmb/ersst/v5/netcdf/" target="_blank" rel="noopener noreferrer" class=""> https://www1.ncdc.noaa.gov/pub/data/cmb/ersst/v5/netcdf/ </a></li>
 </ul>
 <h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="fromonthefly">飞翔时<a href="#fromonthefly" class="hash-link" aria-label="直接链接到飞翔时" title="直接链接到飞翔时" translate="no">​</a></h5>
 <p><a href="#fromonthefly" class="">\<em>\</em>&quot;从飞行中&quot;</a> - —— - 说 为了一些巨大的S3桶 (像Noaa -goes17, 它有2600万文件) ,也许需要 ERDDAP™ 最多12小时下载所有关于桶内内容的信息 (还有其他问题) 。 。 。 要绕过这个圈子,有特别的方法&lt;文件 Dir&gt; 在 EDDTable FromFileNames 中,可以使用 AWS S3 桶中的目录和文件名制作数据集。 数据集不会有用户可以通过请求到数据集搜索的全部S3桶目录和文件名列表. 但是,如果用户将目录等级与数据集的等级进行交叉,数据集将获得目录和文件的名称。 &quot;files&quot; 选项。 因此,这允许用户通过数据集浏览 S3 桶的文件等级和文件 &quot;files&quot; 系统。 要做到这一点, 而不是将 S3 桶的 URL 指定为“ 启动目录 ” (生成数据 xml 数据) 或&lt;文件目录 &gt; (输入 datasets.xml ) ,使用:</p>
@@ -2922,13 +2938,13 @@ EDDGrid 来自NcFiles的EDD Table from MultidimNcFiles的EDD Table,来自NcFiles
 <p>那个&lt;缓存 FromUrl &gt; 标记允许您从远程文件列表中指定包含远程数据集文件列表的 URL 。</p>
 <ul>
 <li class="">THREDDS中的未分类数据集,例如,
-<a href="https://data.nodc.noaa.gov/thredds/catalog/aquarius/nodc%5C%5C_binned%5C%5C_V3.0/monthly/" target="_blank" rel="noopener noreferrer" class="">https://data.nodc.noaa.gov/thredds/catalog/aquarius/nodc\\_binned\\_V3.0/monthly/</a>  \[ 2020-10-21 (中文(简体) ). 此服务器已不再可靠可用 。 \]</li>
+<a href="https://data.nodc.noaa.gov/thredds/catalog/aquarius/nodc%5C%5C_binned%5C%5C_V3.0/monthly/" target="_blank" rel="noopener noreferrer" class="">https://data.nodc.noaa.gov/thredds/catalog/aquarius/nodc\\_binned\\_V3.0/monthly/</a>   \[ 2020-10-21 (中文(简体) ). 此服务器已不再可靠可用 。 \]</li>
 <li class="">未分类数据集 Hyrax 例如,
-<a href="https://podaac-opendap.jpl.nasa.gov/opendap/allData/ccmp/L3.5a/monthly/flk/" target="_blank" rel="noopener noreferrer" class="">https://podaac-opendap.jpl.nasa.gov/opendap/allData/ccmp/L3.5a/monthly/flk/</a></li>
+<a href="https://podaac-opendap.jpl.nasa.gov/opendap/allData/ccmp/L3.5a/monthly/flk/" target="_blank" rel="noopener noreferrer" class=""> https://podaac-opendap.jpl.nasa.gov/opendap/allData/ccmp/L3.5a/monthly/flk/ </a></li>
 <li class="">大多数类似Apache的目录列表,例如,
-<a href="https://www.ncei.noaa.gov/data/global-precipitation-climatology-project-gpcp-daily/" target="_blank" rel="noopener noreferrer" class="">https://www.ncei.noaa.gov/data/global-precipitation-climatology-project-gpcp-daily/</a></li>
+<a href="https://www.ncei.noaa.gov/data/global-precipitation-climatology-project-gpcp-daily/" target="_blank" rel="noopener noreferrer" class=""> https://www.ncei.noaa.gov/data/global-precipitation-climatology-project-gpcp-daily/ </a></li>
 <li class="">S3桶,例如,
-<a href="https://noaa-goes17.s3.us-east-1.amazonaws.com/" target="_blank" rel="noopener noreferrer" class="">https://noaa-goes17.s3.us-east-1.amazonaws.com/</a><br>
+<a href="https://noaa-goes17.s3.us-east-1.amazonaws.com/" target="_blank" rel="noopener noreferrer" class=""> https://noaa-goes17.s3.us-east-1.amazonaws.com/ </a><br>
 <!-- -->然而,这可能需要一个AWS账户和更多的设置.
 见 <a href="#working-with-aws-s3-files" class="">与 S3 弹匣一起工作 ERDDAP™ </a> 。 。 。 。
 而且,你通常不需要使用缓存 如果文件为 ASCII 文件, 则 FromUrl 有 S3 桶中的文件 (例如,.csv) ,因为 ERDDAP™ 可以通过流直接读取桶中的数据。</li>
@@ -3005,7 +3021,7 @@ ERDDAP™ 将根据需要将文件从远程数据集下载到本地 <strong>缓�
 然后有一系列嵌入式捕捉组 第一个选项就是什么
 而第二个选项是一个特定的值。</p>
 <p>以上示例只匹配2018年第二个10天的目录,例如,.
-<a href="https://data.nodc.noaa.gov/ghrsst/GDS2/L4/GLOB/JPL/MUR/v4.1/2018/010/" target="_blank" rel="noopener noreferrer" class="">https://data.nodc.noaa.gov/ghrsst/GDS2/L4/GLOB/JPL/MUR/v4.1/2018/010/</a>  \[ 2020-10-21 (中文(简体) ). 此服务器已不再可靠可用 。 \]<br>
+<a href="https://data.nodc.noaa.gov/ghrsst/GDS2/L4/GLOB/JPL/MUR/v4.1/2018/010/" target="_blank" rel="noopener noreferrer" class="">https://data.nodc.noaa.gov/ghrsst/GDS2/L4/GLOB/JPL/MUR/v4.1/2018/010/</a>   \[ 2020-10-21 (中文(简体) ). 此服务器已不再可靠可用 。 \]<br>
 <!-- -->和011,012,019号
 (看这个 <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/regex/Pattern.html" target="_blank" rel="noopener noreferrer" class="">正则文档</a> 和 <a href="https://www.vogella.com/tutorials/JavaRegularExpressions/article.html" target="_blank" rel="noopener noreferrer" class="">regex 教程</a> 。 。 。 。)<br>
 <!-- -->如果您需要帮助创建&lt;缓存PartialPathRegex &gt;,请发送电子邮件&lt;缓存从Url&gt;到 Chris. 约翰在Noaa.gov。</p>
@@ -3746,7 +3762,7 @@ https://<em>some.erddap.url</em>/erddap/tabledap/myDataset**.delete**?stationID=
 <h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="https-put-and-delete">HTTPS 设置和删除<a href="#https-put-and-delete" class="hash-link" aria-label="直接链接到HTTPS 设置和删除" title="直接链接到HTTPS 设置和删除" translate="no">​</a></h5>
 <ul>
 <li class=""><a href="#https-put-and-delete" class="">&quot;HTTPS PUT和DELETE怎么办?&quot;</a><br>
-<a href="https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol" target="_blank" rel="noopener noreferrer" class="">超文本传输协议 (HTTP 软件) </a> 是万维网的基础,也是网页URL开始的原因 &quot;http://&quot;或 &quot;https://&quot;。 。 。 HTTP是带有额外安全层的HTTP. 每天浏览器、脚本和计算机程序都会产生数十亿HTTP (页:1)   <strong>快点</strong> 请求从远程来源获得信息。 HTTP 软件 (页:1) 还包括其他 <a href="https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol#Request_methods" target="_blank" rel="noopener noreferrer" class="">动词</a> ,特别是PUT (将数据推向服务器) 并删除 (到服务器的 DELETE 数据) 。 。 。 是, PUT 和 DELETE 是通过 HTTP 将数据插入数据集并从数据集中删除数据的正确方式 (页:1) 。 。 。 GET 由每个可以与 HTTP 合作的软件支持 (页:1) 。 。 。 和他一起工作很轻松 人人都知道怎么和GET合作 很多人知道怎么用POST (基本上与GET相同) ,所以我们做了EDD Table FromHttpGet 工作与GET和POST。 很少有人 (甚至很少计算机程序员) 曾经与PUT和DELETE合作过. PUT和DELETE一般只由计算机语言支持,因此使用它们需要一个技能丰富的程序. 所以PUT和DELETE通常是一种更为繁琐的方法,因为工具的发展方式.
+<a href="https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol" target="_blank" rel="noopener noreferrer" class="">超文本传输协议 (HTTP 软件) </a> 是万维网的基础,也是网页URL开始的原因 &quot; http://&quot; 或 &quot; https://&quot; 。 。 。 HTTP是带有额外安全层的HTTP. 每天浏览器、脚本和计算机程序都会产生数十亿HTTP (页:1)   <strong>快点</strong> 请求从远程来源获得信息。 HTTP 软件 (页:1) 还包括其他 <a href="https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol#Request_methods" target="_blank" rel="noopener noreferrer" class="">动词</a> ,特别是PUT (将数据推向服务器) 并删除 (到服务器的 DELETE 数据) 。 。 。 是, PUT 和 DELETE 是通过 HTTP 将数据插入数据集并从数据集中删除数据的正确方式 (页:1) 。 。 。 GET 由每个可以与 HTTP 合作的软件支持 (页:1) 。 。 。 和他一起工作很轻松 人人都知道怎么和GET合作 很多人知道怎么用POST (基本上与GET相同) ,所以我们做了EDD Table FromHttpGet 工作与GET和POST。 很少有人 (甚至很少计算机程序员) 曾经与PUT和DELETE合作过. PUT和DELETE一般只由计算机语言支持,因此使用它们需要一个技能丰富的程序. 所以PUT和DELETE通常是一种更为繁琐的方法,因为工具的发展方式.
  </li>
 </ul>
 <h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="httpget-notes">HttpGet 笔记<a href="#httpget-notes" class="hash-link" aria-label="直接链接到HttpGet 笔记" title="直接链接到HttpGet 笔记" translate="no">​</a></h5>
@@ -3759,7 +3775,7 @@ https://<em>some.erddap.url</em>/erddap/tabledap/myDataset**.delete**?stationID=
 <ul>
 <li class=""><a href="#thanks" class="">感谢CHORDS的基本想法。</a><br>
 <!-- -->EDD Table FromHttpGet 的基本构想 (即使用 HTTP GET 请求将数据添加到数据集) 是从UCAR的 (NCAR的吗?)   <a href="https://github.com/earthcubeprojects-chords" target="_blank" rel="noopener noreferrer" class="">云宿实时数据服务 (困难) </a> 项目。 请求中参数的格式 (重复 <em>名称=值</em> , 由 &amp;&#x27;s 分隔) 是网页上HTML表格使用的相同标准格式。 这是一个简单而聪明的主意, 更是这样,因为它是如此完美地与 ERDDAP 现有的表格数据处理系统。 这个想法在事后看来很明显,但我 (鲍勃) 没想到 来自 Http 的 EDD 表格 利用这个基本想法,结合我们如何实施这个想法,建立一个系统 ERDDAP™ 用于上传数据。 除了使用GET将数据推入系统的基本想法外,EDDTable FromHttpGet执行是完全不同的,完全独立于CHORDS,并具有不同的特性. (例如,日志文件、数据块、不同的安全系统、CRUD支持、可复制数据) 。 。 。 我们接触CHORDS只是网球 我们没有看他们的代码,也没有读到他们的计划,因为我们立即知道我们想用另一种方式实施这个系统。 但我们感谢他们的基本想法。 全面提及CHORDS是:
-Daniels, M. D., Kerkez, B., Chandrasekar, V., Graves, S., Stamps, D. S., Martin, C., Dye, M., Gooch, R., 巴托斯, M., Jones, J., Keiser, K. (2014 (中文(简体) ).) 。 。 。 为地球科学提供云存储实时数据服务 (困难) 软件。 UCAR/NCAR-地球观测实验室。 <a href="https://doi.org/10.5065/d6v1236q" target="_blank" rel="noopener noreferrer" class="">https://doi.org/10.5065/d6v1236q</a><br>
+Daniels, M. D., Kerkez, B., Chandrasekar, V., Graves, S., Stamps, D. S., Martin, C., Dye, M., Gooch, R., 巴托斯, M., Jones, J., Keiser, K. (2014 (中文(简体) ).) 。 。 。 为地球科学提供云存储实时数据服务 (困难) 软件。 UCAR/NCAR-地球观测实验室。 <a href="https://doi.org/10.5065/d6v1236q" target="_blank" rel="noopener noreferrer" class=""> https://doi.org/10.5065/d6v1236q </a><br>
 <!-- --> </li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="eddtablefromhyraxfiles">从 EDD 表格 Hyrax 文件<a href="#eddtablefromhyraxfiles" class="hash-link" aria-label="直接链接到从 EDD 表格 Hyrax 文件" title="直接链接到从 EDD 表格 Hyrax 文件" translate="no">​</a></h3>
@@ -3776,7 +3792,7 @@ Daniels, M. D., Kerkez, B., Chandrasekar, V., Graves, S., Stamps, D. S., Martin,
 <li class="">这个班级的屏幕 Hyrax 网页,每个目录中都有文件列表。 由于这个原因,它非常具体地适用于目前的格式: Hyrax 网页。 我们会努力调整 ERDDAP™ 如果/当未来版本 Hyrax 更改文件的列表方式。</li>
 <li class="">那个&lt;文件 Dir &gt; 设置被忽略。 由于本课下载并制作每个远程数据文件的本地副本, ERDDAP™ 强制文件 将是 <em>大家长会</em> /副本/ * datasetID * (原始内容存档于2018-09-26). /.</li>
 <li class="">对于&lt; sourceUrl &gt;,使用该数据库中数据集的基础目录的URL Hyrax 例如,服务器,
-&lt; sourceUrl &gt; 翻译:<a href="http://edac-dap.northerngulfinstitute.org/dods-bin/nph-dods/WCOS/nmsp/wcos/&amp;lt;%E9%A1%B5:1" target="_blank" rel="noopener noreferrer" class="">http://edac-dap.northerngulfinstitute.org/dods-bin/nph-dods/WCOS/nmsp/wcos/&amp;lt;页:1</a> sourceUrl &gt; 翻译:
+&lt; sourceUrl &gt; 翻译: <a href="http://edac-dap.northerngulfinstitute.org/dods-bin/nph-dods/WCOS/nmsp/wcos/" target="_blank" rel="noopener noreferrer" class="">http://edac-dap.northerngulfinstitute.org/dods-bin/nph-dods/WCOS/nmsp/wcos/</a> &lt;页:1 sourceUrl &gt; 翻译:
 (但放上一条线)   (抱歉,服务器已经不可用了) 。 。 。 。
 那个 sourceUrl 网页通常有 &quot; OPeNDAP 服务器索引 \[ 目录Name \] &quot; 在顶上.</li>
 <li class="">由于该类总是下载并制作每个远程数据文件的本地副本,所以你不应该将此数据集包在 <a href="#eddtablecopy" class="">EDD 表格复制</a> 。 。 。 。</li>
@@ -3788,7 +3804,7 @@ Daniels, M. D., Kerkez, B., Chandrasekar, V., Graves, S., Stamps, D. S., Martin,
 <p><a href="#eddtablefrominvalidcrafiles" class=""> <strong>来自 InvalidCRA 文件的 EDD 表</strong> </a> 数据汇总 NetCDF   (v3 或 v4 类型)   .nc 使用 CF DSG 相邻标记阵列的特定、无效的变体的文件 (庇护上诉委员会) 文档。 虽然 ERDDAP™ 支持此文件类型, 这是一个无效的文件类型, 任何人都不应开始使用 。 强烈鼓励当前使用此文件类型的组使用 ERDDAP™ 生成有效的 CF DSG CRA 文件,并停止使用这些文件。</p>
 <p>细节 : 这些文件有多个行XX大小变量,每个变量都有样本XXDimension属性. 这些文件是非CF标准文件, 因为多个样本 (倾斜) 维度将被解码并与这个附加规则和承诺相关,而该规则和承诺不属于CF DSG规格:&quot;你可以将一个给定的例如温度值联系起来. (微波空间) 带有给定深度值 (z\_obs 维度,最值的维度) ,因为: 温度行大小 (对于一个特定的铸造者,) 将等于 0 或等于相应的深度行大小 (为了那个铸币局)   (这是规则) 。 。 。 因此,如果温度行的大小不是0,那么这个铸件的n温度值与那个铸件的n深度值直接相关 (这就是承诺) &quot;&quot;&quot;我们&quot;</p>
 <p>这些文件的另一个问题:首席调查官行XXX大小变量没有样本XXDimension属性,没有遵循上述规则.</p>
-<p>此数据集类型的样本文件可见于<a href="https://data.nodc.noaa.gov/thredds/catalog/ncei/wod/" target="_blank" rel="noopener noreferrer" class="">https://data.nodc.noaa.gov/thredds/catalog/ncei/wod/</a>  \[ 2020-10-21 (中文(简体) ). 此服务器已无法可靠使用 \] 。 。 。 。</p>
+<p>此数据集类型的样本文件可见于 <a href="https://data.nodc.noaa.gov/thredds/catalog/ncei/wod/" target="_blank" rel="noopener noreferrer" class="">https://data.nodc.noaa.gov/thredds/catalog/ncei/wod/</a>   \[ 2020-10-21 (中文(简体) ). 此服务器已无法可靠使用 \] 。 。 。 。</p>
 <p>看这个班级的超级班级 <a href="#eddtablefromfiles" class="">来自文件的 EDD 表格</a> ,用于了解这个班级是如何工作的以及如何使用.</p>
 <p>我们强烈建议使用 <a href="#generatedatasetsxml" class="">生成数据 Xml 程序</a> 简略的草案 datasets.xml 此数据集的块 。 然后您可以编辑它来调谐它。</p>
 <p>第一件事就是创造Datasets Xml 是在您回答问题后为这类数据集打印样本文件的 ncdump 类似结构。 因此,如果您通过 GenerateDatasets 输入第一个循环的几个愚蠢的答案 Xml,至少你会看到 ERDDAP™ 可读取文件,并查看文件中的尺寸和变量。 然后可以通过GenerateDatasetsXml为第二个循环给出更好的答案.
@@ -3917,10 +3933,10 @@ Daniels, M. D., Kerkez, B., Chandrasekar, V., Graves, S., Stamps, D. S., Martin,
 <p><a href="#eddtablefromnos" class=""> <strong>来自NOS的EDD表</strong> </a>   (过期) 处理来自 a 的数据 NOAA   <a href="https://opendap.co-ops.nos.noaa.gov/axis/" target="_blank" rel="noopener noreferrer" class="">职位</a> 源,用于 <a href="https://www.w3schools.com/xml/xml_soap.asp" target="_blank" rel="noopener noreferrer" class=""> SOAP+XML </a> 请求和答复。 它非常具体 NOAA NOS的XML. (英语). 参见数据集2.xml中的EDDTable FromNOS数据集样本.
  </p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="eddtablefromobis">EDD 表从OBIS<a href="#eddtablefromobis" class="hash-link" aria-label="直接链接到EDD 表从OBIS" title="直接链接到EDD 表从OBIS" translate="no">​</a></h3>
-<p><a href="#eddtablefromobis" class=""> <strong>EDD 表从OBIS</strong> </a> 处理来自海洋生物地理信息系统的数据 (办公室) 服务器 (当时是<a href="http://www.iobis.org" target="_blank" rel="noopener noreferrer" class="">http://www.iobis.org</a> ) 。 。 。 可能没有更多的活动服务器使用这种现已过时的OBIS服务器系统.</p>
+<p><a href="#eddtablefromobis" class=""> <strong>EDD 表从OBIS</strong> </a> 处理来自海洋生物地理信息系统的数据 (办公室) 服务器 (当时是 <a href="http://www.iobis.org" target="_blank" rel="noopener noreferrer" class="">http://www.iobis.org</a>  ) 。 。 。 可能没有更多的活动服务器使用这种现已过时的OBIS服务器系统.</p>
 <ul>
 <li class="">OBIS服务器期望有一个XML请求,并返回一个XML响应.</li>
-<li class="">因为所有的OBIS服务器都以同样的方式服务于相同的变量 (当时是<a href="http://iobis.org/tech/provider/questions" target="_blank" rel="noopener noreferrer" class="">http://iobis.org/tech/provider/questions</a>) 中,您不需要指定多少设置 OBIS 数据集。 ERDDAP 。 。 。 。</li>
+<li class="">因为所有的OBIS服务器都以同样的方式服务于相同的变量 (当时是 <a href="http://iobis.org/tech/provider/questions" target="_blank" rel="noopener noreferrer" class="">http://iobis.org/tech/provider/questions</a> ) 中,您不需要指定多少设置 OBIS 数据集。 ERDDAP 。 。 。 。</li>
 <li class="">你一定要包括一个&quot; creator\_email &quot; 全球 addAttributes ,因为该信息在许可证内使用。 通过读取源代码URL的XML响应,可以找到合适的电子邮件地址.</li>
 <li class="">您可能或无法获得全局属性 [&lt; subsetVariables &gt;] (中文(简体) ). (# 亚位变量) 与 OBIS 服务器合作。 如果你尝试,只要尝试一个变量 (例如,科学名称或基因) 。 。 。 。</li>
 </ul>
@@ -3968,29 +3984,64 @@ Daniels, M. D., Kerkez, B., Chandrasekar, V., Graves, S., Stamps, D. S., Martin,
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="eddtablefromsos">从 EDD 表格 SOS<a href="#eddtablefromsos" class="hash-link" aria-label="直接链接到从 EDD 表格 SOS" title="直接链接到从 EDD 表格 SOS" translate="no">​</a></h3>
 <p><a href="#eddtablefromsos" class=""> **从 EDD 表格 SOS ** </a> 处理传感器观测服务提供的数据 (瑞典/ <a href="https://www.ogc.org/standards/sos" target="_blank" rel="noopener noreferrer" class=""> SOS </a> ) 服务器。</p>
 <ul>
-<li class="">该数据集类型汇总了一组站台的数据,这些站台都由一个站台提供服务。 SOS 服务器。</li>
-<li class="">这些站台都为同一组变量服务 (虽然每个站点的源头不必服务所有变量) 。 。 。 。</li>
-<li class="">SOS 服务器需要 XML 请求并返回 XML 响应 。</li>
-<li class="">我们强烈建议使用 <a href="#generatedatasetsxml" class="">生成数据 Xml 程序</a> 简略的草案 datasets.xml 此数据集的块 。 然后您可以编辑它来调谐它。 生成 XML 数据集并不容易 SOS 手工数据集。 为了找到所需的信息,你必须访问 sourceUrl +吗? 服务= SOS 请求( S) GetCapabilities &quot; 在浏览器中;查看XML;手动制作GetObservation请求;查看XML对请求的回应.</li>
-<li class="">偶尔会增加新的类型 SOS 服务器和对旧服务器的更改,对 ERDDAP™ 从服务器的响应中自动检测服务器类型。 使用&lt;sosServerType &gt; (英语). (价值为IOOS\_NDBC,IOOS\_NOS, OOSTethys ,或 WHOI) 现在强烈建议。 如果您对此类数据集有问题, 请尝试重运行 GenerateDatasets Xml 为 SOS 服务器。 生成 数据集 Xml会让你试试不同的&lt;sosServerType &gt; 选项,直到您为给定服务器找到正确的选项。</li>
-<li class="">SOS 概览:</li>
-<li class="">瑞典 (传感器网络启用) 和 SOS   (传感器观察处) 已经 <a href="https://www.ogc.org/standards" target="_blank" rel="noopener noreferrer" class="">OpenGIS 标准</a> 。 。 。 该网站有标准文件。</li>
-<li class="">那个 OGC 网页服务共同规格 ( OGC 06-121r3 (韩语).) 覆盖构建 GET 和 POST 查询 (见第7.2.3节和第9节。) 。 。 。 。</li>
-<li class="">如果您向一个 SOS 服务器 ( sourceUrl + &quot;? 服务= SOS 请求( S) GetCapabilities &quot; , &quot;) ,您可以得到一个 xml 的结果,并列出站台和观测到的 他们有数据的属性。</li>
-<li class="">财产法正式提到财产法。 例如,urn:ogc:phenomenon:经度<!-- -->:wgs84<!-- -->或<a href="https://mmisw.org/ont/cf/parameter/sea%5C%5C_water%5C%5C_temperature" target="_blank" rel="noopener noreferrer" class="">https://mmisw.org/ont/cf/parameter/sea\\_water\\_temperature</a></li>
-<li class="">被观测到的产物不是变量.</li>
-<li class="">不止一个变量可能观测到相同 财产 (例如,Temp内外 时间可能都观察到了 财产<a href="https://mmisw.org/ont/cf/parameter/air%5C%5C_temperature" target="_blank" rel="noopener noreferrer" class="">https://mmisw.org/ont/cf/parameter/air\\_temperature</a>) 。 。 。 。</li>
-<li class="">如果您向一个 SOS 服务器,您可以得到一个 xml 的结果,在响应中描述字段名称、字段单位和数据。 字段名称包括经度、纬度、深度 (也许) 时间</li>
-<li class="">每个 dataVariable 用于 EDD 表格 SOS 必须包含一个“ observatedProperty ” 属性,该属性可以识别从服务器获取该变量必须请求的可观察到的Property 。 经常是几个 dataVariable s将列出同样的复合观测数据。</li>
-<li class="">每个数据类型 dataVariable 服务器可能不指定。 如果是,您必须查看服务器的XML数据回复,并指定适当的[&lt;数据类型&gt;s] (# 数据类型) 输入 ERDDAP™ 数据集 dataVariable 定义。</li>
-<li class="">(在编写本报告时) 有点 SOS 服务器响应多个观测对象的观测请求 仅通过返回第一个观测到的产物的结果来获取财产。 (没有错误消息 !) 参见构建器参数请求 央视PropertiesSeparately. 腾讯网.</li>
-<li class="">从 EDD 表格 SOS 自动添加<!-- -->
+<li class="">
+<p>该数据集类型汇总了一组站台的数据,这些站台都由一个站台提供服务。 SOS 服务器。</p>
+</li>
+<li class="">
+<p>这些站台都为同一组变量服务 (虽然每个站点的源头不必服务所有变量) 。 。 。 。</p>
+</li>
+<li class="">
+<p>SOS 服务器需要 XML 请求并返回 XML 响应 。</p>
+</li>
+<li class="">
+<p>我们强烈建议使用 <a href="#generatedatasetsxml" class="">生成数据 Xml 程序</a> 简略的草案 datasets.xml 此数据集的块 。 然后您可以编辑它来调谐它。 生成 XML 数据集并不容易 SOS 手工数据集。 为了找到所需的信息,你必须访问 sourceUrl +吗? 服务= SOS 请求( S) GetCapabilities &quot; 在浏览器中;查看XML;手动制作GetObservation请求;查看XML对请求的回应.</p>
+</li>
+<li class="">
+<p>偶尔会增加新的类型 SOS 服务器和对旧服务器的更改,对 ERDDAP™ 从服务器的响应中自动检测服务器类型。 使用&lt;sosServerType &gt; (英语). (价值为IOOS\_NDBC,IOOS\_NOS, OOSTethys ,或 WHOI) 现在强烈建议。 如果您对此类数据集有问题, 请尝试重运行 GenerateDatasets Xml 为 SOS 服务器。 生成 数据集 Xml会让你试试不同的&lt;sosServerType &gt; 选项,直到您为给定服务器找到正确的选项。</p>
+</li>
+<li class="">
+<p>SOS 概览:</p>
+</li>
+<li class="">
+<p>瑞典 (传感器网络启用) 和 SOS   (传感器观察处) 已经 <a href="https://www.ogc.org/standards" target="_blank" rel="noopener noreferrer" class="">OpenGIS 标准</a> 。 。 。 该网站有标准文件。</p>
+</li>
+<li class="">
+<p>那个 OGC 网页服务共同规格 ( OGC 06-121r3 (韩语).) 覆盖构建 GET 和 POST 查询 (见第7.2.3节和第9节。) 。 。 。 。</p>
+</li>
+<li class="">
+<p>如果您向一个 SOS 服务器 ( sourceUrl + &quot;? 服务= SOS 请求( S) GetCapabilities &quot; , &quot;) ,您可以得到一个 xml 的结果,并列出站台和观测到的 他们有数据的属性。</p>
+</li>
+<li class="">
+<p>财产法正式提到财产法。 例如,urn:ogc:phenomenon:经度<!-- -->:wgs84<!-- -->或 <a href="https://mmisw.org/ont/cf/parameter/sea%5C%5C_water%5C%5C_temperature" target="_blank" rel="noopener noreferrer" class="">https://mmisw.org/ont/cf/parameter/sea\\_water\\_temperature</a></p>
+</li>
+<li class="">
+<p>被观测到的产物不是变量.</p>
+</li>
+<li class="">
+<p>不止一个变量可能观测到相同 财产 (例如,Temp内外 时间可能都观察到了 财产 <a href="https://mmisw.org/ont/cf/parameter/air%5C%5C_temperature" target="_blank" rel="noopener noreferrer" class="">https://mmisw.org/ont/cf/parameter/air\\_temperature</a> ) 。 。 。 。</p>
+</li>
+<li class="">
+<p>如果您向一个 SOS 服务器,您可以得到一个 xml 的结果,在响应中描述字段名称、字段单位和数据。 字段名称包括经度、纬度、深度 (也许) 时间</p>
+</li>
+<li class="">
+<p>每个 dataVariable 用于 EDD 表格 SOS 必须包含一个“ observatedProperty ” 属性,该属性可以识别从服务器获取该变量必须请求的可观察到的Property 。 经常是几个 dataVariable s将列出同样的复合观测数据。</p>
+</li>
+<li class="">
+<p>每个数据类型 dataVariable 服务器可能不指定。 如果是,您必须查看服务器的XML数据回复,并指定适当的[&lt;数据类型&gt;s] (# 数据类型) 输入 ERDDAP™ 数据集 dataVariable 定义。</p>
+</li>
+<li class="">
+<p>(在编写本报告时) 有点 SOS 服务器响应多个观测对象的观测请求 仅通过返回第一个观测到的产物的结果来获取财产。 (没有错误消息 !) 参见构建器参数请求 央视PropertiesSeparately. 腾讯网.</p>
+</li>
+<li class="">
+<p>从 EDD 表格 SOS 自动添加</p>
 <blockquote>
 <p><att name="[subsetVariables](#subsetvariables)">station\_id, longitude, latitude</att><br>
 <!-- -->到数据集创建时的全局属性。</p>
 </blockquote>
 </li>
-<li class="">SOS 服务器通常表示 <a href="#units" class="">单位</a> 与 <a href="https://unitsofmeasure.org/ucum.html" target="_blank" rel="noopener noreferrer" class="">大学</a> 系统。 多数 ERDDAP™ 服务器快递单位 <a href="https://www.unidata.ucar.edu/software/udunits/" target="_blank" rel="noopener noreferrer" class=""> UDUNITS </a> 系统。 如果需要在两个系统之间转换,可以使用 <a href="https://coastwatch.pfeg.noaa.gov/erddap/convert/units.html" target="_blank" rel="noopener noreferrer" class=""> ERDDAP 将 UCUM 单位转换为/从 UDUNITS </a> 。 。 。 。</li>
+<li class="">
+<p>SOS 服务器通常表示 <a href="#units" class="">单位</a> 与 <a href="https://unitsofmeasure.org/ucum.html" target="_blank" rel="noopener noreferrer" class="">大学</a> 系统。 多数 ERDDAP™ 服务器快递单位 <a href="https://www.unidata.ucar.edu/software/udunits/" target="_blank" rel="noopener noreferrer" class=""> UDUNITS </a> 系统。 如果需要在两个系统之间转换,可以使用 <a href="https://coastwatch.pfeg.noaa.gov/erddap/convert/units.html" target="_blank" rel="noopener noreferrer" class=""> ERDDAP 将 UCUM 单位转换为/从 UDUNITS </a> 。 。 。 。</p>
+</li>
 </ul>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="eddtablefromsos-skeleton-xml">从 EDD 表格 SOS 模板 XML<a href="#eddtablefromsos-skeleton-xml" class="hash-link" aria-label="直接链接到从 EDD 表格 SOS 模板 XML" title="直接链接到从 EDD 表格 SOS 模板 XML" translate="no">​</a></h4>
 <blockquote>
@@ -4066,11 +4117,11 @@ Daniels, M. D., Kerkez, B., Chandrasekar, V., Graves, S., Stamps, D. S., Martin,
 <li class="">此类可读取THREDDS提供的目录.xml文件,其中包含列表&lt;目录参考文献 &gt; (引用额外的目录.xml 子文件) 和&lt;数据集&gt;s (数据文件) 。 。 。 。</li>
 <li class="">那个&lt;文件 Dir &gt; 设置被忽略。 由于本课下载并制作每个远程数据文件的本地副本, ERDDAP™ 强制文件 将是 <em>大家长会</em> /副本/ * datasetID * (原始内容存档于2018-09-26). /.</li>
 <li class="">对于&lt; sourceUrl &gt;,对THREDDS服务器中的数据集使用目录.xml文件的URL,例如: 对于这个可用于网页浏览器的URL,
-<a href="https://data.nodc.noaa.gov/thredds/catalog/nmsp/wcos/catalog.html" target="_blank" rel="noopener noreferrer" class="">https://data.nodc.noaa.gov/thredds/catalog/nmsp/wcos/catalog.html</a>  \[ 2020-10-21 (中文(简体) ). 此服务器已不再可靠可用 。 \] , (中文).
-使用情况&lt; sourceUrl &gt; 翻译:<a href="https://data.nodc.noaa.gov/thredds/catalog/nmsp/wcos/catalog.xml&amp;lt;%E9%A1%B5:1" target="_blank" rel="noopener noreferrer" class="">https://data.nodc.noaa.gov/thredds/catalog/nmsp/wcos/catalog.xml&amp;lt;页:1</a> sourceUrl &gt; 翻译:
+<a href="https://data.nodc.noaa.gov/thredds/catalog/nmsp/wcos/catalog.html" target="_blank" rel="noopener noreferrer" class="">https://data.nodc.noaa.gov/thredds/catalog/nmsp/wcos/catalog.html</a>   \[ 2020-10-21 (中文(简体) ). 此服务器已不再可靠可用 。 \] , (中文).
+使用情况&lt; sourceUrl &gt; 翻译: <a href="https://data.nodc.noaa.gov/thredds/catalog/nmsp/wcos/catalog.xml" target="_blank" rel="noopener noreferrer" class="">https://data.nodc.noaa.gov/thredds/catalog/nmsp/wcos/catalog.xml</a> &lt;页:1 sourceUrl &gt; 翻译:
 (但放上一条线) 。 。 。 。</li>
 <li class="">由于该类总是下载并制作每个远程数据文件的本地副本,所以你不应该将此数据集包在 <a href="#eddtablecopy" class="">EDD 表格复制</a> 。 。 。 。</li>
-<li class="">此数据集类型支持一个OPTIONAL,很少使用,特殊标记,&lt;特殊模式 &gt; <em>模式</em> &lt;/ specialMode&gt;,可用于指定特殊,硬码规则应用于确定哪些文件应从服务器下载. 目前,唯一有效的 <em>模式</em> 是SAMOS,使用数据集来自<a href="https://tds.coaps.fsu.edu/thredds/catalog/samos%E5%8F%AA%E4%B8%8B%E8%BD%BD%E6%9C%80%E5%90%8E%E4%B8%80%E4%B8%AA%E7%89%88%E6%9C%AC%E7%BC%96%E5%8F%B7%E7%9A%84%E6%96%87%E4%BB%B6%E3%80%82" target="_blank" rel="noopener noreferrer" class="">https://tds.coaps.fsu.edu/thredds/catalog/samos只下载最后一个版本编号的文件。</a></li>
+<li class="">此数据集类型支持一个OPTIONAL,很少使用,特殊标记,&lt;特殊模式 &gt; <em>模式</em> &lt;/ specialMode&gt;,可用于指定特殊,硬码规则应用于确定哪些文件应从服务器下载. 目前,唯一有效的 <em>模式</em> 是SAMOS,使用数据集来自 <a href="https://tds.coaps.fsu.edu/thredds/catalog/samos" target="_blank" rel="noopener noreferrer" class="">https://tds.coaps.fsu.edu/thredds/catalog/samos</a> 只下载最后一个版本编号的文件。</li>
 <li class="">看这个班级的超级班级 <a href="#eddtablefromfiles" class="">来自文件的 EDD 表格</a> ,用于了解这个班级是如何工作的以及如何使用.</li>
 <li class="">见1D、2D、3D和4D实例 <a href="#eddtablefromncfiles" class="">来自 NcFiles 的 EDD 表格</a> 。 。 。 。
  </li>
@@ -4279,8 +4330,8 @@ Daniels, M. D., Kerkez, B., Chandrasekar, V., Graves, S., Stamps, D. S., Martin,
 <li class="">[ ** &lt;转换为 PublicSourceUrl &gt; ** [ . ] (#转换为公共源代码) 是一个可选标记&lt;erddapDatasets &gt; (英语). 标记 datasets.xml 包含“ from” 和“ to” 属性,指定如何转换匹配的本地 sourceUrl   (通常为 IP 号码) 进入公众 sourceUrl   (a 域名) 。“从”必须具有形式。 \[ 东西 \] / 请检查url=值 (帮助). \[ 东西 \] /] (中文(简体) ). 这些标记可以有0个或更多. 更多信息见[&lt; sourceUrl &gt;] (中文(简体) ). (# 来源) 。 。 。 。 举例来说,</li>
 </ul>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">    &lt;convertToPublicSourceUrl from=&quot;https://192.168.31.18/&quot; to=&quot;https://oceanwatch.pfeg.noaa.gov/&quot; /&gt;  </span><br></div></code></pre></div></div>
-<p>将生成匹配的本地 sourceUrl   (例如,<a href="https://192.168.31.18/thredds/dodsC/satellite/BA/ssta/5day" target="_blank" rel="noopener noreferrer" class="">https://192.168.31.18/thredds/dodsC/satellite/BA/ssta/5day</a>)<br>
-<!-- -->进入公众 sourceUrl   (<a href="https://oceanwatch.pfeg.noaa.gov/thredds/dodsC/satellite/BA/ssta/5day" target="_blank" rel="noopener noreferrer" class="">https://oceanwatch.pfeg.noaa.gov/thredds/dodsC/satellite/BA/ssta/5day</a>) 。 。 。 。
+<p>将生成匹配的本地 sourceUrl   (例如, <a href="https://192.168.31.18/thredds/dodsC/satellite/BA/ssta/5day" target="_blank" rel="noopener noreferrer" class="">https://192.168.31.18/thredds/dodsC/satellite/BA/ssta/5day</a> )<br>
+<!-- -->进入公众 sourceUrl   ( <a href="https://oceanwatch.pfeg.noaa.gov/thredds/dodsC/satellite/BA/ssta/5day" target="_blank" rel="noopener noreferrer" class="">https://oceanwatch.pfeg.noaa.gov/thredds/dodsC/satellite/BA/ssta/5day</a> ) 。 。 。 。
 此标签值的任何更改将在下次生效 ERDDAP™ 读取 datasets.xml ,包括针对数据集 <a class="" href="/zh/docs/server-admin/additional-information#flag">旗帜</a> 。 。 。 。</p>
 <p>但出于安全原因和订阅系统的原因 <strong>别用这个</strong><br>
 <!-- -->相反,总是在&lt; sourceUrl &gt; 标记和使用 <a href="https://linux.die.net/man/5/hosts" target="_blank" rel="noopener noreferrer" class="">/etc/主机表</a> 在您的服务器上将本地域名转换为 IP 号,而不使用 DNS 服务器。 您可以通过使用 :
@@ -4412,7 +4463,7 @@ ing <em>一些.域名. Name</em><br>
 <ul>
 <li class="">你不需要重启 ERDDAP™ 更改为&lt;请求 Blacklist &gt; 生效。 下次会发现这些变化 ERDDAP™ 检查是否需要重新装入任何数据集 。 或者,你可以通过访问一个 <a class="" href="/zh/docs/server-admin/additional-information#set-dataset-flag">设置数据集 旗帜 URL</a> 用于任何数据集。</li>
 <li class="">你们 ERDDAP™ 每日报告包含一个最活跃的允许和被封禁的请求者列表/全部.</li>
-<li class="">如果您想了解哪个域/机构与一个数字IP地址有关,您可以使用一个免费的,逆向的DNS网络服务,比如: <a href="https://network-tools.com/" target="_blank" rel="noopener noreferrer" class="">https://network-tools.com/</a> 。 。 。 。</li>
+<li class="">如果您想了解哪个域/机构与一个数字IP地址有关,您可以使用一个免费的,逆向的DNS网络服务,比如: <a href="https://network-tools.com/" target="_blank" rel="noopener noreferrer" class=""> https://network-tools.com/ </a> 。 。 。 。</li>
 <li class="">可能有时在更高层次封锁某些用户是有意义的,例如恶意用户. 例如,你可以阻止他们访问服务器上的一切,而不只是 ERDDAP 。 。 。 在Linux上,使用的方法之一是 <a href="https://www.linode.com/docs/guides/control-network-traffic-with-iptables/" target="_blank" rel="noopener noreferrer" class="">平板电脑</a> 。 。 。 例如,您可以添加一条规则,以命令屏蔽所有来自198.51.10.0的规则
 iptables - I INPUT - 第198.51.100.0节 -J 德鲁普</li>
 </ul>
@@ -4882,14 +4933,14 @@ md5 - djsmith: (中文(简体) ). ERDDAP : MyPassword 语句</p>
 <li class="">目前,对于EDDTable子类,数据集的任何重新加载都被认为是一个变化.</li>
 <li class="">目前,只允许两种行动:<!-- -->
 <ul>
-<li class="">&quot; , &quot;http://&quot;或 &quot;https://&quot;- —— - 说 如果动作以 &quot; 开始http://&quot;或 &quot;https://&quot;, (中文). ERDDAP™ 将发送 HTTP GET 请求到指定的 URL。 答复将被忽略。 例如,URL可能会让一些其他的网络服务做一些事情.<!-- -->
+<li class="">&quot; , &quot; http://&quot; 或 &quot; https://&quot; - —— - 说 如果动作以 &quot; 开始 http://&quot; 或 &quot; https://&quot; , (中文). ERDDAP™ 将发送 HTTP GET 请求到指定的 URL。 答复将被忽略。 例如,URL可能会让一些其他的网络服务做一些事情.<!-- -->
 <ul>
 <li class="">如果 URL 有查询部分 (在&quot;&quot;之后吗?) ,它必须已经 <a href="https://en.wikipedia.org/wiki/Percent-encoding" target="_blank" rel="noopener noreferrer" class="">编码百分比</a> 。 。 。 您需要在限制中编码特殊字符 (除初始“ &amp;” 和主 &#x27;=&#x27; 制约因素) 输入表单%HH,其中HH是字符的两位数十六进制值。 通常情况下,您只需要将一些点缀字符 :% 转换为% 25, &amp;% 26, &quot; 转换为% 22,&lt;输入% 3C, = 输入% 3D, &gt; 输入% 3E, + 输入% 2B, | 进入% 7C, \[ 输入% 5B, \] 变为% 5D, 空间变为% 20, 并将 # 127 以上所有字符转换为 UTF-8 格式, 然后% 将 UTF-8 格式的每个字节编码为% HH格式 (请求程序员帮助) 。 。 。 。
 例如,( S) stationID &quot;41004&quot; (中文(简体) ).
 成为 &amp; stationID % 3E% 2241004% 22
 访问时通常需要百分率编码 ERDDAP 通过浏览器以外的软件。 浏览器通常为您处理 % 编码 。
 在某些情况下,您需要将除A-Za-z0-9XX之外的所有字符编码%!~!  &#x27; () QQ, 但仍不编码初始“ &amp; ” 或主代码 &#x27;=&#x27; 限制。
-编程语言有这样做的工具(例如,见 Java 因为 <a href="https://docs.oracle.com/javase/8/docs/api/java/net/URLEncoder.html" target="_blank" rel="noopener noreferrer" class=""> java.net.URLEncoder </a> 和 Java 脚本encodeURIComponent()[ . ] (<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent" target="_blank" rel="noopener noreferrer" class="">https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent</a>) 还有
+编程语言有这样做的工具(例如,见 Java 因为 <a href="https://docs.oracle.com/javase/8/docs/api/java/net/URLEncoder.html" target="_blank" rel="noopener noreferrer" class=""> java.net.URLEncoder </a> 和 Java 脚本encodeURIComponent()[ . ] ( <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent" target="_blank" rel="noopener noreferrer" class="">https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent</a> ) 还有
 <a href="https://www.url-encode-decode.com/" target="_blank" rel="noopener noreferrer" class="">为您编码/解码的百分比网站</a> 。 。 。 。</li>
 <li class="">从 datasets.xml 是一个 XML 文件, 您也使用 &amp;- encode All &#x27; &amp;,&#x27;&lt;在 URL 作为“ &amp;” 的“ ” 和“&gt; ” 中,&lt;&#x27;, 和&#x27; &amp; gt;&#x27; 编码% 之后 。</li>
 <li class="">示例 用于输入浏览器的 URL :
@@ -5109,8 +5160,8 @@ md5 - djsmith: (中文(简体) ). ERDDAP : MyPassword 语句</p>
 </li>
 </ul>
 <p>在某些情况下, sourceUrl 您使用的可能是证书上域名的别名。 举例来说,
-<a href="https://podaac-opendap.jpl.nasa.gov/opendap/allData/ccmp/L3.5a/monthly/flk/%E5%B0%86%E4%B8%A2%E5%87%BA%E6%AD%A4%E9%94%99%E8%AF%AF" target="_blank" rel="noopener noreferrer" class="">https://podaac-opendap.jpl.nasa.gov/opendap/allData/ccmp/L3.5a/monthly/flk/将丢出此错误</a>, 但是
-<a href="https://opendap.jpl.nasa.gov/opendap/allData/ccmp/L3.5a/monthly/flk/,%E4%BD%BF%E7%94%A8%E8%AF%81%E4%B9%A6%E4%B8%8A%E7%9A%84%E5%9F%9F%E5%90%8D,%E4%B8%8D%E4%BC%9A" target="_blank" rel="noopener noreferrer" class="">https://opendap.jpl.nasa.gov/opendap/allData/ccmp/L3.5a/monthly/flk/,使用证书上的域名,不会</a>. 因此,在这种情况下的解决办法是找到和使用证书上的域名。 在证书上找不到的,联系数据提供者.</p>
+<a href="https://podaac-opendap.jpl.nasa.gov/opendap/allData/ccmp/L3.5a/monthly/flk/" target="_blank" rel="noopener noreferrer" class="">https://podaac-opendap.jpl.nasa.gov/opendap/allData/ccmp/L3.5a/monthly/flk/</a> 将丢出此错误, 但是
+<a href="https://opendap.jpl.nasa.gov/opendap/allData/ccmp/L3.5a/monthly/flk/" target="_blank" rel="noopener noreferrer" class="">https://opendap.jpl.nasa.gov/opendap/allData/ccmp/L3.5a/monthly/flk/</a> ,使用证书上的域名,不会. 因此,在这种情况下的解决办法是找到和使用证书上的域名。 在证书上找不到的,联系数据提供者.</p>
 <p>在其他情况下,证书上的域名可能为一组名. 如果发生这种情况或问题无法解决,请发电子邮件给Chris。 约翰在Noaa.gov报告问题。
  </p>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="addattributes">&lt;addAttributes&gt;<a href="#addattributes" class="hash-link" aria-label="直接链接到&lt;addAttributes&gt;" title="直接链接到&lt;addAttributes&gt;" translate="no">​</a></h4>
@@ -5450,7 +5501,7 @@ md5 - djsmith: (中文(简体) ). ERDDAP : MyPassword 语句</p>
 访问时通常需要百分率编码 ERDDAP 通过浏览器以外的软件。 浏览器通常为您处理 % 编码 。
 在某些情况下,您需要将除A-Za-z0-9XX之外的所有字符编码%!~!  &#x27; () QQ, 但仍不编码初始“ &amp; ” 或主代码 &#x27;=&#x27; 。 。 。 。
 编程语言有这样做的工具(例如,见 Java 因为 <a href="https://docs.oracle.com/javase/8/docs/api/java/net/URLEncoder.html" target="_blank" rel="noopener noreferrer" class=""> java.net.URLEncoder </a><br>
-<!-- -->和 Java 脚本encodeURIComponent()[ . ] (<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent" target="_blank" rel="noopener noreferrer" class="">https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent</a>) 还有
+<!-- -->和 Java 脚本encodeURIComponent()[ . ] ( <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent" target="_blank" rel="noopener noreferrer" class="">https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent</a> ) 还有
 <a href="https://www.url-encode-decode.com/" target="_blank" rel="noopener noreferrer" class="">为您编码/解码的百分比网站</a> 。 。 。 。</li>
 <li class="">从 datasets.xml 是一个 XML 文件, 您也使用 &amp;- encode All &#x27; &amp;,&#x27;&lt;在 URL 作为“ &amp;” 的“ ” 和“&gt; ” 中,&lt;&#x27;, 和&#x27; &amp; gt;&#x27; 编码% 之后 。</li>
 <li class="">infoUrl 是独一无二的 ERDDAP 。 。 。 这不是任何元数据标准。</li>
@@ -5490,8 +5541,31 @@ md5 - djsmith: (中文(简体) ). ERDDAP : MyPassword 语句</p>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">&lt;att name=&quot;license&quot;&gt;\\[standard\\]&lt;/att&gt;</span><br></div></code></pre></div></div>
 <ul>
 <li class="">若 &quot; . \[ 标准 \] &quot; 发生在属性值中,它将被标准所取代 ERDDAP™ 许可证来自&lt;标准License &gt; 标记在 ERDDAP 因为
-\[ 移动猫 \] /webapps/erddap/WEB-INF/classes/gov/noaa/pfel/erddap/util/messages.xml文件.
- </li>
+\[ 移动猫 \] /webapps/erddap/WEB-INF/classes/gov/noaa/pfel/erddap/util/messages.xml文件.</li>
+</ul>
+<h6 class="anchor anchorTargetStickyNavbar_Vzrq" id="classification">分类<a href="#classification" class="hash-link" aria-label="直接链接到分类" title="直接链接到分类" translate="no">​</a></h6>
+<ul>
+<li class=""><a href="#classification" class=""> <strong>分类</strong> </a> 数据分类级别。</li>
+</ul>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">&lt;att name=&quot;classification&quot;&gt;unclassified&lt;/att&gt;</span><br></div></code></pre></div></div>
+<ul>
+<li class="">可接受值为_未分类_,<em>机密</em>,<em>受限制</em>,<em>机密</em>,或_顶端_机密_.</li>
+</ul>
+<h6 class="anchor anchorTargetStickyNavbar_Vzrq" id="topic_category">专题_类别<a href="#topic_category" class="hash-link" aria-label="直接链接到专题_类别" title="直接链接到专题_类别" translate="no">​</a></h6>
+<ul>
+<li class=""><a href="#topic_category" class=""> <strong>专题_类别</strong> </a> 高层次地理数据专题分类,协助分类和搜索现有地理数据集.</li>
+</ul>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">&lt;att name=&quot;topic_category&quot;&gt;geoscientific_information&lt;/att&gt;</span><br></div></code></pre></div></div>
+<ul>
+<li class="">可接受值为:<em>生物</em>,<em>边界</em>,<em>气候学_气象学_原子圈</em>,<em>经济</em>,<em>经济</em>,<em>环境</em>,<em>农作</em>,<em>地质科学_信息</em>,<em>健康</em>,<em>图像_基础_地图_地球_覆盖</em>,<em>内陆_水利</em>,<em>情报_军事</em>,<em>地点</em>,<em>海洋</em>,<em>规划_地籍</em>,<em>社会</em>,<em>结构</em>,<em>过渡</em>,用户_通讯_.</li>
+</ul>
+<h6 class="anchor anchorTargetStickyNavbar_Vzrq" id="maintenance_frequency">维护_频率<a href="#maintenance_frequency" class="hash-link" aria-label="直接链接到维护_频率" title="直接链接到维护_频率" translate="no">​</a></h6>
+<ul>
+<li class=""><a href="#maintenance_frequency" class=""> <strong>维护_频率</strong> </a> 首次生成后对数据进行修改和删除的频率。</li>
+</ul>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">&lt;att name=&quot;maintenance_frequency&quot;&gt;daily&lt;/att&gt;</span><br></div></code></pre></div></div>
+<ul>
+<li class="">可接受值的可接受值为_每年_,<em>按_需要</em>,<em>每半年</em>,<em>连续</em>,<em>每日</em>,<em>每周</em>,<em>正常</em>,<em>月</em>,<em>不_计划</em>,<em>季度</em>,<em>未知</em>,每周_.</li>
 </ul>
 <h6 class="anchor anchorTargetStickyNavbar_Vzrq" id="metadata_conventions">Metadata\_Conventions<a href="#metadata_conventions" class="hash-link" aria-label="直接链接到Metadata\_Conventions" title="直接链接到Metadata\_Conventions" translate="no">​</a></h6>
 <ul>
@@ -5632,7 +5706,7 @@ md5 - djsmith: (中文(简体) ). ERDDAP : MyPassword 语句</p>
 如果索引是&lt;1,数据集被认为是最新的.
 如果索引是&lt;=1,数据集视为过时.
 如果索引是&lt;=2,数据集被认为非常过时.</p>
-<p>那个 testOutOfDate 值也用于 ERDDAP™ 生成https://<em>yourDomain</em>/erddap/outOfDateDatasets.html网页 ( <a href="https://coastwatch.pfeg.noaa.gov/erddap/outOfDateDatasets.html" target="_blank" rel="noopener noreferrer" class="">实例</a> ) 显示有&lt; testOutOfDate &gt; tags,其数据集的排名按其过时程度排序. 如果您更改文件类型 (从.html到.csv, .jsonlCSV , (中文). .nc , (中文). .tsv ,, , , , , , , , , .) ,您可以以不同的文件格式获取这些信息。</p>
+<p>那个 testOutOfDate 值也用于 ERDDAP™ 生成 https://<em>yourDomain</em>/erddap/outOfDateDatasets.html 网页 ( <a href="https://coastwatch.pfeg.noaa.gov/erddap/outOfDateDatasets.html" target="_blank" rel="noopener noreferrer" class="">实例</a> ) 显示有&lt; testOutOfDate &gt; tags,其数据集的排名按其过时程度排序. 如果您更改文件类型 (从.html到.csv, .jsonlCSV , (中文). .nc , (中文). .tsv ,, , , , , , , , , .) ,您可以以不同的文件格式获取这些信息。</p>
 <p>在可能的情况下, <a href="#generatedatasetsxml" class="">生成 DatasetsXml</a> 添加a testOutOfDate 属性 addAttributes 数据组。 这个值是基于GenerateDatasetsXml可用信息的建议. 如果价值不合适,就改变它.</p>
 <p>这里的&quot;过时&quot;与[&lt;重新装入 –每分钟一次&gt;] (每分钟都装满) ,涉及如何更新 ERDDAP 对数据集的了解是。 那个&lt; testOutOfDate &gt; 系统假定 ERDDAP &#x27;对数据集的了解是最新的. 问 题&lt; testOutOfDate &gt; 处理方式是:数据来源似乎有问题,导致最近的数据无法被 ERDDAP ? 。 。 。</p>
 <h6 class="anchor anchorTargetStickyNavbar_Vzrq" id="title">标题<a href="#title" class="hash-link" aria-label="直接链接到标题" title="直接链接到标题" translate="no">​</a></h6>
@@ -6229,8 +6303,8 @@ yyyy-MM-dd &#x27;T&#x27;HH:mm<!-- -->:s<!-- -->&#x27;Z&#x27;)通过单位属性.
 <li class=""><a href="#time_zone" class=""> ** time\_zone ** </a></li>
 <li class="">time\_zone 是用于 ERDDAP™   (没有元数据标准) (单位:千美元) <a href="#time-units" class="">时间和时间戳变量</a> ,可以在网格数据集或表格数据集中。</li>
 <li class="">默认是 &quot; Zulu &quot; , &quot; (这是格林尼治标准时区的现代版本) 。 。 。 。</li>
-<li class="">背景资料:&quot;时间冲抵&quot; (例如太平洋标准时间-08:00,GMT-8) 相对于 Zulu   (格林尼治标准时) 。 。 。 反之,&quot;时区&quot;是受日光节影响更复杂的事物 (例如,“美国/太平洋”) 它们在不同的时间在不同的地方有不同的规则。 时区总是有名字,因为不能用简单的抵消值来归纳 (请参看表格中的“TZ数据库名称”栏。 <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones" target="_blank" rel="noopener noreferrer" class="">https://en.wikipedia.org/wiki/List\_of\_tz\_database\_time\_zones</a> ) 。 。 。 。 ERDDAP 因为 time\_zone 属性帮助您处理来自某个时区的本地时间数据 (例如,1987-03-25T17:32:05 太平洋 时间) 。 。 。 如果您有字符串或数字时间数据 (固定) 时间偏移,您只需将数据调整到 Zulu   (这是什么 ERDDAP™ 请求) 在单位属性中指定不同的基时间 (例如,&quot;1970-01-01T08:00Z以来的小时数&quot;,注意T08以指定时间偏移) ,并始终检查结果以确保得到你想要的结果。</li>
-<li class="">对于带有 Strings 源数据的时间戳变量,此属性允许您指定一个导致的时区 ERDDAP™ 转换本地时区源时间 (有些在标准时间,有些在日光节时) 输入 Zulu 时间 (标准时间) 。 。 。 有效时区名称列表可能与TZ列列表完全相同 。 <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones" target="_blank" rel="noopener noreferrer" class="">https://en.wikipedia.org/wiki/List\_of\_tz\_database\_time\_zones</a> 。 。 。 美国常见的时区有:美国/夏威夷,美国/阿拉斯加,美国/太平洋,美国/山地,美国/阿里索纳,美国/中部,美国/东部.</li>
+<li class="">背景资料:&quot;时间冲抵&quot; (例如太平洋标准时间-08:00,GMT-8) 相对于 Zulu   (格林尼治标准时) 。 。 。 反之,&quot;时区&quot;是受日光节影响更复杂的事物 (例如,“美国/太平洋”) 它们在不同的时间在不同的地方有不同的规则。 时区总是有名字,因为不能用简单的抵消值来归纳 (请参看表格中的“TZ数据库名称”栏。 <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones" target="_blank" rel="noopener noreferrer" class=""> https://en.wikipedia.org/wiki/List\_of\_tz\_database\_time\_zones </a> ) 。 。 。 。 ERDDAP 因为 time\_zone 属性帮助您处理来自某个时区的本地时间数据 (例如,1987-03-25T17:32:05 太平洋 时间) 。 。 。 如果您有字符串或数字时间数据 (固定) 时间偏移,您只需将数据调整到 Zulu   (这是什么 ERDDAP™ 请求) 在单位属性中指定不同的基时间 (例如,&quot;1970-01-01T08:00Z以来的小时数&quot;,注意T08以指定时间偏移) ,并始终检查结果以确保得到你想要的结果。</li>
+<li class="">对于带有 Strings 源数据的时间戳变量,此属性允许您指定一个导致的时区 ERDDAP™ 转换本地时区源时间 (有些在标准时间,有些在日光节时) 输入 Zulu 时间 (标准时间) 。 。 。 有效时区名称列表可能与TZ列列表完全相同 。 <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones" target="_blank" rel="noopener noreferrer" class=""> https://en.wikipedia.org/wiki/List\_of\_tz\_database\_time\_zones </a> 。 。 。 美国常见的时区有:美国/夏威夷,美国/阿拉斯加,美国/太平洋,美国/山地,美国/阿里索纳,美国/中部,美国/东部.</li>
 <li class="">对于带有数字源数据的时间戳变量,可以指定 &quot; time\_zone &quot; 属性,但价值必须是 &quot; Zulu &quot; 或&quot;UTC&quot;(UTC). 如果您需要其他时区的支持,请发电子邮件给克里斯. 约翰在Noaa.gov。
  </li>
 </ul>
