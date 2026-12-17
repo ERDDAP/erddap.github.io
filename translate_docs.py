@@ -822,27 +822,24 @@ def get_json_path(file_path):
 
 def find_files(src_filepath, extension, filter_filepaths):
     filepath_list = []
-    #This for loop uses the os.walk() function to walk through the files and directories
-    #and records the filepaths of the files to a list
+    # Normalize filter paths to absolute paths so Windows/Linux slashes and relative/full paths match
+    normalized_filters = (
+        {os.path.normpath(os.path.abspath(p)) for p in filter_filepaths}
+        if filter_filepaths
+        else set()
+    )
     for root, dirs, files in os.walk(src_filepath):
-        #iterate through the files currently obtained by os.walk() and
-        #create the filepath string for that file and add it to the filepath_list list
         for file in files:
-            #Checks to see if the root is '.' and changes it to the correct current
-            #working directory by calling os.getcwd(). Otherwise root_path will just be the root variable value.
-            if root == '.':
-                root_path = os.getcwd() + "/"
-            else:
-                root_path = root
-            filepath = root_path + "/" + file
-            #If filter_filepaths is not empty, remove any filepaths not contained in the filter list
-            if filter_filepaths and filepath not in filter_filepaths:
+            filepath = os.path.normpath(os.path.join(root, file))
+            abs_filepath = os.path.normpath(os.path.abspath(filepath))
+            if normalized_filters and abs_filepath not in normalized_filters:
                 continue
-            #Appends filepath to filepath_list if filepath does not currently exist in filepath_list
-            # Also don't include auto generated documentation (dokka)
-            if filepath not in filepath_list and filepath.endswith(extension) and not "dokka" in filepath:
+            if (
+                filepath not in filepath_list
+                and filepath.endswith(extension)
+                and "dokka" not in filepath
+            ):
                 filepath_list.append(filepath)
-    #Return filepath_list        
     return filepath_list
 
 def find_and_install_langauge_package(target):
@@ -1511,9 +1508,17 @@ for doc in docs_list:
     translate_markdown_all(doc, "/docusaurus-plugin-content-docs/current/" + get_docs_file_path(doc))
 
 # translate json text
-json_dir = "i18n\en"
+json_dir = os.path.join("i18n", "en")
 json_list = find_files(json_dir, ".json", translate_paths)
 for file in json_list:
     # page output: i18n/{lang_code}/docusaurus-plugin-content-pages/{pageName}.md
     print(get_file_name(file))
     translate_json_all(file, get_json_path(file))
+
+# translate changelog blog posts
+changelog_dir = "changelog/"
+if os.path.exists(changelog_dir):
+    changelog_list = find_files(changelog_dir, ".md", translate_paths)
+    for post in changelog_list:
+        print(get_file_name(post))
+        translate_markdown_all(post, "/docusaurus-plugin-content-blog-changelog/" + get_file_name(post))

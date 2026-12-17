@@ -67,25 +67,41 @@ const config: Config = {
   plugins: [
     [
       require.resolve("@easyops-cn/docusaurus-search-local"),
-    /** @type {import("@easyops-cn/docusaurus-search-local").PluginOptions} */
-    ({
-      docsRouteBasePath: '/docs',
-      docsDir: 'docs',
-      searchBarPosition: 'right',
-      indexPages: true,
-      indexBlog: false,
-      // ... Your options.
-      // `hashed` is recommended as long-term-cache of index file is possible.
-      hashed: true,
-      // For Docs using Chinese, The `language` is recommended to set to:
-      // ```
-      language: ["en"],
-      searchResultLimits: 10,
-      highlightSearchTermsOnTargetPage: true,
-      // ```
-    }),
+      /** @type {import("@easyops-cn/docusaurus-search-local").PluginOptions} */
+      ({
+        docsRouteBasePath: '/docs',
+        docsDir: 'docs',
+        searchBarPosition: 'right',
+        indexPages: true,
+        indexBlog: true, // Set to true if you want /changes to be searchable!
+        // ... Your options.
+        // `hashed` is recommended as long-term-cache of index file is possible.
+        hashed: true,
+        // For Docs using Chinese, The `language` is recommended to set to:
+        // ```
+        language: ["en"],
+        searchResultLimits: 10,
+        highlightSearchTermsOnTargetPage: true,
+        // ```
+      }),
+    ],
+    [
+      '@docusaurus/plugin-content-blog',
+      {
+        id: 'changelog',
+        routeBasePath: 'changes', // Serves at /changes
+        path: './changelog',
+        blogTitle: 'Release Notes & Changes',
+        blogDescription: 'ERDDAP release notes and version history',
+        blogSidebarTitle: 'Recent Releases',
+        blogSidebarCount: 100,
+        postsPerPage: 10,
+        showReadingTime: false,
+        // Optional: disables author requirement warnings if posts don't specify an author
+        onUntruncatedBlogPosts: 'ignore',
+      },
+    ],
   ],
-],
 
   presets: [
     [
@@ -128,6 +144,7 @@ const config: Config = {
           position: 'left',
           label: 'Docs',
         },
+        {to: '/changes', label: 'Changes', position: 'left'},
         {to: '/governance', label: 'Governance', position: 'left'},
         {to: '/cloud', label: 'Cloud', position: 'left'},
         {
@@ -217,7 +234,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `ERDDAP™, Version 2.31.1. Copyright © ${new Date().getFullYear()} ERDDAP™. Built with Docusaurus.`,
+      copyright: `ERDDAP™, Version 2.31.4. Copyright © ${new Date().getFullYear()} ERDDAP™. Built with Docusaurus.`,
     },
     prism: {
       theme: prismThemes.github,
