@@ -282,14 +282,6 @@ If there is trouble, see the Tomcat log file at `tomcat/logs/catalina.out`.
 
     __Version 1.0.1, 20683 bytes, MD5=98a8099e7e674da59fe35e9c96efa7b5, dated 2025-06-02__
 
-    Some previous versions are also available:
-
-    * [2.17](https://github.com/ERDDAP/erddap/releases/download/v2.17/erddapContent.zip) (19,792 bytes, MD5=8F892616BAEEF2DF0F4BB036DCB4AD7C, dated 2022-02-16)
-    * [2.18](https://github.com/ERDDAP/erddap/releases/download/v2.18/erddapContent.zip) (19,792 bytes, MD5=8F892616BAEEF2DF0F4BB036DCB4AD7C, dated 2022-02-16)
-    * [2.21](https://github.com/ERDDAP/erddap/releases/download/v2.21/erddapContent.zip) (19,810 bytes, MD5=1E26F62E7A06191EE6868C40B9A29362, dated 2022-10-09)
-    * [2.22](https://github.com/ERDDAP/erddap/releases/download/v2.22/erddapContent.zip) (19,810 bytes, MD5=1E26F62E7A06191EE6868C40B9A29362, dated 2022-12-08)
-    * [2.23](https://github.com/ERDDAP/erddap/releases/download/v2.23/erddapContent.zip) (19,810 bytes, MD5=1E26F62E7A06191EE6868C40B9A29362, dated 2023-02-27)
-
 #### Other Directory {#other-directory}
 
 For Red Hat Enterprise Linux (RHEL) or for other situations where you aren't allowed to modify the Tomcat directory or where you want/need
@@ -363,21 +355,7 @@ it is a good idea to verify that the result is well-formed XML by pasting the XM
 
    The .war file is big because it contains high resolution coastline, boundary, and elevation data needed to create maps.
 
-   Some previous versions are also available.
-
-   * [2.17](https://github.com/ERDDAP/erddap/releases/download/v2.17/erddap.war) (551,068,245 bytes, MD5=5FEA912B5D42E50EAB9591F773EA848D, dated 2022-02-16)
-   * [2.18](https://github.com/ERDDAP/erddap/releases/download/v2.18/erddap.war) (551,069,844 bytes, MD5=461325E97E7577EC671DD50246CCFB8B, dated 2022-02-23)
-   * [2.21](https://github.com/ERDDAP/erddap/releases/download/v2.21/erddap.war) (568,644,411 bytes, MD5=F2CFF805893146E932E498FDDBD519B6, dated 2022-10-09)
-   * [2.22](https://github.com/ERDDAP/erddap/releases/download/v2.22/erddap.war) (567,742,765 bytes, MD5=2B33354F633294213AE2AFDDCF4DA6D0, dated 2022-12-08)
-   * [2.23](https://github.com/ERDDAP/erddap/releases/download/v2.23/erddap.war) (572,124,953 bytes, MD5=D843A043C506725EBD6F8EFDCCA8FD5F, dated 2023-03-03)
-   * [2.24](https://github.com/ERDDAP/erddap/releases/download/v2.24/erddap.war) (568,748,187 bytes, MD5=970fbee172e28b0b8a07756eecbc898e, dated 2024-06-07)
-   * [2.25](https://github.com/ERDDAP/erddap/releases/download/v2.25.1/erddap.war) (592,292,039 bytes, MD5=652AFC9D1421F00B5F789DA2C4732D4C, dated 2024-11-07)
-   * [2.26](https://github.com/ERDDAP/erddap/releases/download/v2.26.0/erddap.war) (607,404,032 bytes, MD5=99a725108b37708e5420986c1616a119, dated 2025-03-31)
-   * [2.27.0](https://github.com/ERDDAP/erddap/releases/download/v2.27.0/erddap.war) (620,554,403 bytes, MD5=3b2086c659eee4145ca2dff447bf4ef7, dated 2025-06-11)
-   * [2.28.1](https://github.com/ERDDAP/erddap/releases/download/v2.28.1/erddap.war) (622,676,238 bytes, MD5=48b4226045f950c8a8d69ef9521b9bc9, dated 2025-09-05)
-   * [2.29.0](https://github.com/ERDDAP/erddap/releases/download/v2.29.0/erddap.war) (706,788,135 bytes, MD5=A5ED0DCC8D46CA27640FFEB8CE4A8560, dated 2025-12-15)
-   * [2.30.0](https://github.com/ERDDAP/erddap/releases/download/v2.30.0/ERDDAP-2.30.0.war) (706,939,121 bytes, MD5=CDC4B3D82A20B33A6623B85312F6DC21, dated 2026-04-06)
-   * [2.31.1](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war) (719,561,982 bytes, MD5=2F6D2B2992B3233CB918B80629A09853, dated 2026-09-03)
+   Previous versions are available on the [GitHub Releases page](https://github.com/ERDDAP/erddap/releases).
 
 ### Configure proxy (deployment specific) {#proxy}
 
