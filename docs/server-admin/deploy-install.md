@@ -280,7 +280,7 @@ If there is trouble, see the Tomcat log file at `tomcat/logs/catalina.out`.
     On Linux, Mac, and Windows, download [erddapContent.zip](https://github.com/ERDDAP/erddapContent/releases/download/content1.0.1/erddapContent.zip)
     and unzip it into the `tomcat` directory, creating `tomcat/content/erddap`.
 
-    __Version 1.0.1, 20683 bytes, MD5=98a8099e7e674da59fe35e9c96efa7b5, dated 2025-06-02__
+    __Version 2.31.5, 720,290,032 bytes, SHA256=a4b70f8084ac099d2b0fa4bacb9ccef28b21dd35af8495b6075981adffbd2af4, dated 2026-12-18__
 
     Some previous versions are also available:
 
@@ -357,7 +357,7 @@ it is a good idea to verify that the result is well-formed XML by pasting the XM
      
 ### Install the erddap.war file {#install-the-erddapwar-file}
 
-4. On Linux, Mac, and Windows, __download [erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.4/ERDDAP-2.31.4.war)__ into `tomcat/webapps`:
+4. On Linux, Mac, and Windows, __download [erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.5/ERDDAP-2.31.5.war)__ into `tomcat/webapps`:
 
    __Version 2.31.4, 718,218,131 bytes, MD5=9DFBF6B6FA58F6A29254E11C5BFB146E, dated 2026-12-06__
 
@@ -526,3 +526,4 @@ you can join the ERDDAP™ announcements list [here](https://groups.google.com/g
   * Describe what kind of data this ERDDAP™ has.
   * To change the icon that appears on browser tabs, put your organization's favicon.ico in `tomcat/content/erddap/images/`.
     See https://en.wikipedia.org/wiki/Favicon.
+- [1.0.1](https://github.com/ERDDAP/erddap/releases/download/v2.31.4/ERDDAP-2.31.4.war) (20683 bytes, MD5=98a8099e7e674da59fe35e9c96efa7b5, dated 2025-06-02)
