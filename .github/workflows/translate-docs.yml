@@ -1,0 +1,142 @@
+name: Translate Changed Documentation
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'docs/**/*.md'
+      - 'src/pages/**/*.md'
+      - 'changelog/**/*.md'
+      - 'i18n/en/**/*.json'
+  workflow_dispatch:
+    inputs:
+      files:
+        description: 'Optional file paths (one per line). Leave blank to translate all.'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: translate-documentation-main
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  translate:
+    name: Translate Modified Docs
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Argos Translate
+        run: |
+          set -euo pipefail
+          pip install argostranslate
+
+      - name: Determine and validate changed files
+        id: changed
+        env:
+          INPUT_FILES: ${{ inputs.files }}
+          EVENT_BEFORE: ${{ github.event.before }}
+          EVENT_AFTER: ${{ github.event.after }}
+        run: |
+          set -euo pipefail
+          : > changed-files.txt
+
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            if [[ -n "${INPUT_FILES//[[:space:]]/}" ]]; then
+              while IFS= read -r path; do
+                # Trim leading/trailing whitespace and skip blank lines
+                path="$(echo "$path" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+                [[ -z "$path" ]] && continue
+
+                if [[ "$path" == *".."* ]]; then
+                  echo "::error::Invalid path (traversal not allowed): $path"
+                  exit 1
+                fi
+                if [[ ! "$path" =~ ^(docs/|src/pages/|changelog/|i18n/en/).*\.(md|json)$ ]]; then
+                  echo "::error::Path outside allowed directories/extensions: $path"
+                  exit 1
+                fi
+                if [[ ! -f "$path" ]]; then
+                  echo "::error::File does not exist: $path"
+                  exit 1
+                fi
+                printf '%s\n' "$path" >> changed-files.txt
+              done <<< "$INPUT_FILES"
+            fi
+          else
+            git diff \
+              --name-only \
+              --diff-filter=AMR \
+              "$EVENT_BEFORE" \
+              "$EVENT_AFTER" \
+              -- \
+              'docs/**/*.md' \
+              'src/pages/**/*.md' \
+              'changelog/**/*.md' \
+              'i18n/en/**/*.json' \
+              > changed-files.txt
+          fi
+
+          if [[ -s changed-files.txt ]]; then
+            echo "has_files=true" >> "$GITHUB_OUTPUT"
+            echo "Files to translate:"
+            cat changed-files.txt
+          else
+            echo "has_files=false" >> "$GITHUB_OUTPUT"
+            echo "No specific files listed."
+          fi
+
+      - name: Translate modified files
+        if: steps.changed.outputs.has_files == 'true' || github.event_name == 'workflow_dispatch'
+        run: |
+          set -euo pipefail
+          if [[ -s changed-files.txt ]]; then
+            mapfile -t FILES < changed-files.txt
+            python translate_docs.py "${FILES[@]}"
+          else
+            # Empty manual input -> translate all docs
+            python translate_docs.py
+          fi
+          rm -f changed-files.txt
+
+      - name: Commit and push updated translations
+        run: |
+          set -euo pipefail
+          rm -f changed-files.txt
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add i18n/
+          if ! git diff --cached --quiet; then
+            git diff --cached --stat
+            git commit -m "docs(i18n): update translations for modified files"
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
+          else
+            echo "No translation changes to commit."
+          fi
