@@ -1,0 +1,246 @@
+name: Prepare Release Docs PR
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g., 2.32.0). Leave blank to use the latest GitHub release.'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prepare-release-docs-${{ github.event.inputs.version || 'latest' }}
+  cancel-in-progress: false
+
+jobs:
+  prepare-pr:
+    name: Create Release Docs PR
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Checkout docs repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Fetch release metadata from ERDDAP/erddap
+        id: release
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+        run: |
+          if [ -n "$INPUT_VERSION" ]; then
+            CLEAN_VERSION="${INPUT_VERSION#v}"
+            if [[ ! "$CLEAN_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$ ]]; then
+              echo "::error::Invalid release version: $INPUT_VERSION"
+              exit 1
+            fi
+            TAG="v${CLEAN_VERSION}"
+            API_URL="https://api.github.com/repos/ERDDAP/erddap/releases/tags/${TAG}"
+          else
+            API_URL="https://api.github.com/repos/ERDDAP/erddap/releases/latest"
+          fi
+
+          curl -sfL "$API_URL" -o release.json
+
+          if ! jq -e '
+            (.draft == false) and
+            (.prerelease == false) and
+            (.tag_name | type == "string" and length > 0) and
+            (.published_at | type == "string" and length > 0) and
+            ([.assets[]? | select(
+              (.name | endswith(".war")) and
+              (.browser_download_url | type == "string" and length > 0) and
+              (.size | type == "number" and . > 0) and
+              (.digest | type == "string" and test("^sha256:[a-fA-F0-9]{64}$"))
+            )] | length == 1)
+          ' release.json >/dev/null; then
+            echo "::error::Release metadata is incomplete, draft/prerelease, or does not have exactly one valid .war asset with a SHA-256 digest."
+            exit 1
+          fi
+
+          TAG_NAME=$(jq -r '.tag_name' release.json)
+          VERSION="${TAG_NAME#v}"
+          RELEASE_DATE=$(jq -r '.published_at | split("T")[0]' release.json)
+
+          CHANGELOG_FILE="changelog/${RELEASE_DATE}-v${VERSION}.md"
+          if [ -f "$CHANGELOG_FILE" ] || compgen -G "changelog/*-v${VERSION}.md" > /dev/null; then
+            echo "Changelog for v${VERSION} already exists. Skipping."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          WAR_JSON=$(jq -c '
+            [.assets[] | select(
+              (.name | endswith(".war")) and
+              (.browser_download_url | type == "string" and length > 0) and
+              (.size | type == "number" and . > 0) and
+              (.digest | type == "string" and test("^sha256:[a-fA-F0-9]{64}$"))
+            )][0]
+          ' release.json)
+
+          WAR_NAME=$(echo "$WAR_JSON" | jq -r '.name')
+          WAR_URL=$(echo "$WAR_JSON" | jq -r '.browser_download_url')
+          RAW_BYTES=$(echo "$WAR_JSON" | jq -r '.size')
+          WAR_SHA256=$(echo "$WAR_JSON" | jq -r '.digest | sub("^sha256:"; "")')
+
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "date=$RELEASE_DATE" >> "$GITHUB_OUTPUT"
+          echo "war_name=$WAR_NAME" >> "$GITHUB_OUTPUT"
+          echo "war_url=$WAR_URL" >> "$GITHUB_OUTPUT"
+          echo "raw_bytes=$RAW_BYTES" >> "$GITHUB_OUTPUT"
+          echo "war_sha256=$WAR_SHA256" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Node.js
+        if: steps.release.outputs.skip != 'true'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install npm dependencies
+        if: steps.release.outputs.skip != 'true'
+        run: npm ci
+
+      - name: Update changelog, deploy docs, and copyright notice
+        if: steps.release.outputs.skip != 'true'
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+          RELEASE_DATE: ${{ steps.release.outputs.date }}
+          WAR_URL: ${{ steps.release.outputs.war_url }}
+          RAW_BYTES: ${{ steps.release.outputs.raw_bytes }}
+          WAR_SHA256: ${{ steps.release.outputs.war_sha256 }}
+        run: |
+          python3 - <<'EOF'
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          def replace_once(text: str, pattern: str, replacement_fn, label: str) -> str:
+              new_text, count = re.subn(pattern, replacement_fn, text, count=1)
+              if count != 1:
+                  raise RuntimeError(f"Could not find expected pattern for {label}")
+              return new_text
+
+          release_data = json.loads(Path("release.json").read_text(encoding="utf-8"))
+          notes = release_data.get("body") or "See GitHub release for details."
+
+          version = os.environ["VERSION"]
+          release_date = os.environ["RELEASE_DATE"]
+          war_url = os.environ["WAR_URL"]
+          war_bytes = f"{int(os.environ['RAW_BYTES']):,}"
+          war_sha256 = os.environ["WAR_SHA256"]
+
+          # 1. Create new changelog blog post
+          Path("changelog").mkdir(parents=True, exist_ok=True)
+          Path(f"changelog/{release_date}-v{version}.md").write_text(
+              f"---\n"
+              f"slug: v{version}\n"
+              f'title: "v{version}"\n'
+              f"date: {release_date}\n"
+              f"---\n\n"
+              f"{notes}\n",
+              encoding="utf-8",
+          )
+
+          # 2. Update docs/server-admin/deploy-update.md
+          update_path = Path("docs/server-admin/deploy-update.md")
+          if update_path.exists():
+              text = update_path.read_text(encoding="utf-8")
+              text = replace_once(
+                  text,
+                  r"(\[erddap\.war\]\()https://github\.com/ERDDAP/erddap/releases/download/[^)]+(\))",
+                  lambda m: f"{m.group(1)}{war_url}{m.group(2)}",
+                  "deploy-update.md download URL",
+              )
+              text = replace_once(
+                  text,
+                  r"\(version [^,]+, [^,]+ bytes, (?:MD5|SHA256)=[^,]+, dated [^)]+\)",
+                  lambda m: f"(version {version}, {war_bytes} bytes, SHA256={war_sha256}, dated {release_date})",
+                  "deploy-update.md version metadata",
+              )
+              update_path.write_text(text, encoding="utf-8")
+
+          # 3. Update docs/server-admin/deploy-install.md (and archive previous current version)
+          install_path = Path("docs/server-admin/deploy-install.md")
+          if install_path.exists():
+              text = install_path.read_text(encoding="utf-8")
+              prev_url_m = re.search(
+                  r"\[erddap\.war\]\((https://github\.com/ERDDAP/erddap/releases/download/[^)]+)\)",
+                  text,
+              )
+              prev_meta_m = re.search(
+                  r"__Version ([^,]+), ([^,]+) bytes, ((?:MD5|SHA256)=[^,]+), dated ([^_]+)__",
+                  text,
+              )
+
+              text = replace_once(
+                  text,
+                  r"(\[erddap\.war\]\()https://github\.com/ERDDAP/erddap/releases/download/[^)]+(\))",
+                  lambda m: f"{m.group(1)}{war_url}{m.group(2)}",
+                  "deploy-install.md download URL",
+              )
+              text = replace_once(
+                  text,
+                  r"__Version [^,]+, [^,]+ bytes, (?:MD5|SHA256)=[^,]+, dated [^_]+__",
+                  lambda m: f"__Version {version}, {war_bytes} bytes, SHA256={war_sha256}, dated {release_date}__",
+                  "deploy-install.md version metadata",
+              )
+
+              if prev_url_m and prev_meta_m:
+                  old_ver, old_bytes, old_hash, old_date = (g.strip() for g in prev_meta_m.groups())
+                  already_archived = re.search(rf"^- \[{re.escape(old_ver)}\]\(", text, re.MULTILINE)
+                  if old_ver != version and not already_archived:
+                      bullet = f"\n- [{old_ver}]({prev_url_m.group(1)}) ({old_bytes} bytes, {old_hash}, dated {old_date})"
+                      text = text.rstrip() + bullet + "\n"
+
+              install_path.write_text(text, encoding="utf-8")
+
+          # 4. Update copyright version in docusaurus.config.ts
+          config_path = Path("docusaurus.config.ts")
+          if config_path.exists():
+              text = config_path.read_text(encoding="utf-8")
+              text = replace_once(
+                  text,
+                  r"(ERDDAP™, Version )\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?(\.)",
+                  lambda m: f"{m.group(1)}{version}{m.group(2)}",
+                  "docusaurus.config.ts copyright version",
+              )
+              config_path.write_text(text, encoding="utf-8")
+          EOF
+
+          rm -f release.json
+          # Regenerate English translation JSON files (generated artifacts per README)
+          find i18n/en -name '*.json' -delete
+          npm run write-translations
+
+      - name: Open Pull Request
+        if: steps.release.outputs.skip != 'true'
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with:
+          token: ${{ github.token }}
+          branch: release-docs/v${{ steps.release.outputs.version }}
+          delete-branch: true
+          labels: |
+            documentation
+            release
+          commit-message: "docs: prepare v${{ steps.release.outputs.version }} release docs"
+          title: "Docs for ERDDAP v${{ steps.release.outputs.version }}"
+          body: |
+            Automated release documentation PR for **v${{ steps.release.outputs.version }}**.
+
+            ### Checklist before merging
+            - [ ] Review/edit release notes in `changelog/`
+            - [ ] Verify version, byte size, and SHA256 in `docs/server-admin/deploy-install.md` and `docs/server-admin/deploy-update.md`
+            - [ ] Confirm copyright/version string in `docusaurus.config.ts` and `i18n/en/*.json`
+
+            Once merged to `main`, `translate-docs.yml` will automatically translate only the modified files.
