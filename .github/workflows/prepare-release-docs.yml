@@ -164,7 +164,7 @@ jobs:
               )
               text = replace_once(
                   text,
-                  r"\(version [^,]+, [^,]+ bytes, (?:MD5|SHA256)=[^,]+, dated [^)]+\)",
+                  r"\([Vv]ersion [^,]+, [0-9,]+ bytes, (?:MD5|SHA256)=[^,]+, dated [^)]+\)",
                   lambda m: f"(version {version}, {war_bytes} bytes, SHA256={war_sha256}, dated {release_date})",
                   "deploy-update.md version metadata",
               )
@@ -179,7 +179,7 @@ jobs:
                   text,
               )
               prev_meta_m = re.search(
-                  r"__Version ([^,]+), ([^,]+) bytes, ((?:MD5|SHA256)=[^,]+), dated ([^_]+)__",
+                  r"__[Vv]ersion ([^,]+), ([0-9,]+) bytes, ((?:MD5|SHA256)=[^,]+), dated ([^_]+)__",
                   text,
               )
 
@@ -191,7 +191,7 @@ jobs:
               )
               text = replace_once(
                   text,
-                  r"__Version [^,]+, [^,]+ bytes, (?:MD5|SHA256)=[^,]+, dated [^_]+__",
+                  r"__[Vv]ersion [^,]+, [0-9,]+ bytes, (?:MD5|SHA256)=[^,]+, dated [^_]+__",
                   lambda m: f"__Version {version}, {war_bytes} bytes, SHA256={war_sha256}, dated {release_date}__",
                   "deploy-install.md version metadata",
               )
