@@ -170,41 +170,30 @@ jobs:
               )
               update_path.write_text(text, encoding="utf-8")
 
-          # 3. Update docs/server-admin/deploy-install.md (and archive previous current version)
+          # 3. Update docs/server-admin/deploy-install.md (scoped strictly to the erddap.war section)
           install_path = Path("docs/server-admin/deploy-install.md")
           if install_path.exists():
               text = install_path.read_text(encoding="utf-8")
-              prev_url_m = re.search(
-                  r"\[erddap\.war\]\((https://github\.com/ERDDAP/erddap/releases/download/[^)]+)\)",
-                  text,
-              )
-              prev_meta_m = re.search(
-                  r"__[Vv]ersion ([^,]+), ([0-9,]+) bytes, ((?:MD5|SHA256)=[^,]+), dated ([^_]+)__",
-                  text,
-              )
+              marker = "### Install the erddap.war file"
+              if marker not in text:
+                  raise RuntimeError(f"Could not find section '{marker}' in deploy-install.md")
 
-              text = replace_once(
-                  text,
+              before, after = text.split(marker, 1)
+
+              after = replace_once(
+                  after,
                   r"(\[erddap\.war\]\()https://github\.com/ERDDAP/erddap/releases/download/[^)]+(\))",
                   lambda m: f"{m.group(1)}{war_url}{m.group(2)}",
                   "deploy-install.md download URL",
               )
-              text = replace_once(
-                  text,
+              after = replace_once(
+                  after,
                   r"__[Vv]ersion [^,]+, [0-9,]+ bytes, (?:MD5|SHA256)=[^,]+, dated [^_]+__",
                   lambda m: f"__Version {version}, {war_bytes} bytes, SHA256={war_sha256}, dated {release_date}__",
                   "deploy-install.md version metadata",
               )
 
-              if prev_url_m and prev_meta_m:
-                  old_ver, old_bytes, old_hash, old_date = (g.strip() for g in prev_meta_m.groups())
-                  already_archived = re.search(rf"^- \[{re.escape(old_ver)}\]\(", text, re.MULTILINE)
-                  if old_ver != version and not already_archived:
-                      bullet = f"\n- [{old_ver}]({prev_url_m.group(1)}) ({old_bytes} bytes, {old_hash}, dated {old_date})"
-                      text = text.rstrip() + bullet + "\n"
-
-              install_path.write_text(text, encoding="utf-8")
-
+              install_path.write_text(before + marker + after, encoding="utf-8")
           # 4. Update copyright version in docusaurus.config.ts
           config_path = Path("docusaurus.config.ts")
           if config_path.exists():
