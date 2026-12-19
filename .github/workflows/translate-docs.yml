@@ -36,6 +36,7 @@ jobs:
     timeout-minutes: 180
     permissions:
       contents: write
+      pull-requests: write
 
     steps:
       - name: Checkout repository
