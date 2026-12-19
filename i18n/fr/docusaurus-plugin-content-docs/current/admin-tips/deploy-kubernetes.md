@@ -38,10 +38,10 @@ spec:
 Le manifeste de déploiement gère ERDDAP™ C'est lui-même. Nous vous recommandons d'utiliser l'image officielle erddap/erddap Docker avec un support à long terme.
 
 :::Informations
-En mai 2026, [v2.30.0](https://github.com/erddap/erddap/pkgs/container/erddap/779906687?tag=v2.30.0) était la dernière version. Il est sage de redéployer à l'occasion pour suivre les vulnérabilités en matière de sécurité.
+En novembre 2026, [v2.31.3](https://github.com/erddap/erddap/pkgs/container/erddap) était la dernière version. Il est sage de redéployer à l'occasion pour suivre les vulnérabilités en matière de sécurité.
 :::
 
-Dans cette configuration, nous injectons des variables d'environnement clés pour gérer les paramètres de fuseau horaire, nous nous assurons que Tomcat a les permissions correctes de lecture/écriture pour le volume de stockage, ERDDAP™ comment effectuer correctement l'acheminement des URLs quand vous êtes assis derrière un Kubernetes Ingress. Nous montons également le PVC pour `/erddapDonnées`   (par défaut `BigParent Directory` ) pour injecter datasets.xml et setup.xml dans `/usr/local/tomcat/content/erddap` .
+Dans cette configuration, nous injectons des variables d'environnement clés pour gérer les paramètres de fuseau horaire, nous nous assurons que Tomcat a les permissions correctes de lecture/écriture pour le volume de stockage, ERDDAP™ comment effectuer correctement l'acheminement des URLs quand vous êtes assis derrière un Kubernetes Ingress. Nous montons également le PVC pour `/erddapDonnées`   (par défaut `BigParent Directory` ) . Depuis v2.31 le point d'entrée de l'image tourne `Chown -R` le `/usr/local/tomcat/content/erddap` et sort en cas d'échec, donc la lecture seule ConfigMaps ( `configuration.xml` , ` datasets.xml ` ) ne peut pas y être monté directement. Au lieu de cela, `copy-config` le conteneur init monte les ConfigMaps sous `/erddap-config` et copie les deux fichiers dans le `contenu/rddap` volume avant ERDDAP Le conteneur commence.
 
 Créer un fichier nommé `déploiement.yaml` :
 
@@ -60,9 +60,26 @@ spec:
       labels:
         app: erddap
     spec:
+      initContainers:
+      - name: copy-config
+        image: ghcr.io/erddap/erddap:v2.31.3
+        command:
+          - /bin/sh
+          - -c
+          - cp /erddap-config/setup/setup.xml /erddap-config/datasets/datasets.xml /usr/local/tomcat/content/erddap/
+        volumeMounts:
+        - name: erddap-storage
+          mountPath: /usr/local/tomcat/content/erddap
+          subPath: config
+        - name: setup-xml
+          mountPath: /erddap-config/setup
+          readOnly: true
+        - name: datasets-xml
+          mountPath: /erddap-config/datasets
+          readOnly: true
       containers:
       - name: erddap
-        image: ghcr.io/erddap/erddap:v2.30.0
+        image: ghcr.io/erddap/erddap:v2.31.3
         imagePullPolicy: "Always"
         ports:
         - name: http
@@ -120,6 +137,12 @@ spec:
       - name: erddap-storage
         persistentVolumeClaim:
           claimName: erddap-pvc
+      - name: setup-xml
+        configMap: 
+          name: setup-xml
+      - name: datasets-xml
+        configMap:
+          name: datasets-xml
 ```
 -  **TZ** : Définit le fuseau horaire du serveur Tomcat et ERDDAP™ Des journaux.
 

@@ -1,520 +1,532 @@
-# Značky funkcí
+# Vlajky funkcí
 
-Tato stránka dokumentuje konfigurační vlajky dostupné v systému. Tyto vlajky ovládají různé funkce, experimentální schopnosti a dědičné chování.
+Tato stránka dokumentuje konfigurační vlajky dostupné v systému. Tyto vlajky ovládají různé funkce, experimentální schopnosti a chování.
 
 ##  **Legenda o životním cyklu vlajky** 
 
-*  **Stabilní:** Určeno jako dlouhodobé vlajky umožňující administrátorům měnit funkčnost. Bezpečné pro výrobu.
-*  **Zkouška:** Funkce, které jsou připraveny k testování. Tyto budou buď odmaturovat na "stabilní", nebo nakonec budou nastaveny na jejich cílovou hodnotu a bude vlajka odstraněna.
-*  **Ve stavebnictví:** V současné době zakódován na false v kódu, bez ohledu na konfiguraci. Funkce ještě není připravena k použití.
+*  **Stabilní:** Plánované jako dlouhodobé vlajky, které umožňují administrátorům měnit funkčnost. V bezpečí pro výrobu.
+*  **Testování:** Funkce, které jsou připraveny k testování. Tyto budou buď absolventem "Stáj," nebo budou nakonec nastaveny na cílovou hodnotu a budou odstraněny vlajky.
+*  **Ve výstavbě:** V současné době hardkódován k false v kódu, bez ohledu na konfiguraci. Funkce ještě není připravena k použití.
 
-##  **Př Optimalizace testování** 
+##  **? Optimalizace při testování** 
 
-To jsou vlajky, které budou pravděpodobně v budoucnosti odstraněny.
+To jsou vlajky, které budou pravděpodobně v budoucnu odstraněny.
 
-###  **touchThreadOnlyWhenObjects** 
+###  **touchThreadOnlyWhenItems** 
 
-Popis
-Optimalizační vlajka. Pokud je to pravda, dotyková nit běží pouze tehdy, když jsou položky k zpracování.
+Popis zboží
+Optimalizační vlajka. Pokud je to pravda, dotykové vlákno běží pouze tehdy, když jsou věci k zpracování.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
- |   **Životní cyklus**   | Zkouška | 
- |   **Aktuální výchozí**   | pravda | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
+ |   **Životní cyklus**   | Testování | 
+ |   **Současná výchozí**   | pravda | 
  |   **Dlouhodobý cíl**   | pravda | 
- |   **Historie**   | Přidáno v 2.29.0 | 
+ |   **Historie**   | Přidáno 2.29.0 | 
 
-###  **taskCacheClear** 
+###  **úkolCacheClear** 
 
-Popis
-Umožňuje úkol pozadí, který vymaže prošlé položky z cache.
+Popis zboží
+Povolí úkol pozadí, který odstraní prošlé položky z cache.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
  |   **Životní cyklus**   | Stabilní | 
- |   **Aktuální výchozí**   | pravda | 
+ |   **Současná výchozí**   | pravda | 
  |   **Dlouhodobý cíl**   | pravda | 
- |   **Historie**   | Přidáno v 2.27.0 | 
+ |   **Historie**   | Přidáno 2.27.0 | 
 
 ###  **ncHeaderMakeFile** 
 
-Popis
-Pokud je to pravda, server vygeneruje celý soubor nc před vytvořením výsledku ncheader. Nový (preferované) chování, když false je přímo generovat ncheader výsledek.
+Popis zboží
+Pokud je to pravda, server před vytvořením výsledku ncheader vytvoří celý soubor nc. Nový (preferovaný) chování, když je falešné je přímo generovat výsledek ncheader.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
- |   **Životní cyklus**   | Zkouška | 
- |   **Aktuální výchozí**   | false | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
+ |   **Životní cyklus**   | Testování | 
+ |   **Současná výchozí**   | false | 
  |   **Dlouhodobý cíl**   | false | 
- |   **Historie**   | Přidáno v 2.29.0 | 
+ |   **Historie**   | Přidáno 2.29.0 | 
 
-###  **USEEddReflection** 
+###  **použítEddReflekce** 
 
-Popis
-Umožňuje použití Java Odraz na instanci EDD ( ERDDAP Dataset) třídy.
+Popis zboží
+Povoluje použití Java Odraz k instantizaci EDD ( ERDDAP Soubor dat) třídy.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
- |   **Životní cyklus**   | Zkouška | 
- |   **Aktuální výchozí**   | pravda | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
+ |   **Životní cyklus**   | Testování | 
+ |   **Současná výchozí**   | pravda | 
  |   **Dlouhodobý cíl**   | pravda | 
- |   **Historie**   | Výchozí změna na true v 2.28.0, přidána v 2.25 | 
+ |   **Historie**   | Výchozí změna na true v 2.28.0, přidáno v 2.25 | 
 
-###  **Background CreateSubsetTables** 
+###  **pozadíVytvořitSubsetTables** 
 
-Popis
-Umožňuje vytvořit podmnožinu tabulek v pozadí pro zlepšení času načítání souborů dat.
+Popis zboží
+Umožňuje vytvoření podmnožinových tabulek v podkladových vláknech pro zlepšení doby načítání souborů.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
- |   **Životní cyklus**   | Zkouška | 
- |   **Aktuální výchozí**   | pravda | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
+ |   **Životní cyklus**   | Testování | 
+ |   **Současná výchozí**   | pravda | 
  |   **Dlouhodobý cíl**   | pravda | 
- |   **Historie**   | Přidáno v 2.29.0 | 
+ |   **Historie**   | Přidáno 2.29.0 | 
 
-###  **useNcMetadataForFileTable** 
+###  **použítNcMetadataForFileTable** 
 
-Popis
-Použití NetCDF metadata pro zobrazení tabulky souborů. Zejména pokud soubor nc obsahuje skutečný _ range pro každou proměnnou, načítání datového souboru může přeskočit čtení celého souboru.
+Popis zboží
+Použití NetCDF Metadata pro zalidnění zobrazení tabulky souborů. Zejména pokud nc soubor obsahuje aktuální_range pro každou proměnnou, načítání souborů může přeskočit čtení celého souboru.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
  |   **Životní cyklus**   | Stabilní | 
- |   **Aktuální výchozí**   | pravda | 
+ |   **Současná výchozí**   | pravda | 
  |   **Dlouhodobý cíl**   | pravda | 
- |   **Historie**   | Přidáno v 2.29.0 | 
+ |   **Historie**   | Přidáno 2.29.0 | 
 
-##  **& Základní chování** 
+##  **Systém a hlavní chování** 
 
-###  **e-mail Isactive** 
+###  **e-mail IsActive** 
 
-Popis
-Kontroluje, zda se systém snaží odeslat skutečné e-maily (např. pro aktualizace předplatného nebo chybové zprávy) přes nakonfigurovaný SMTP server.
+Popis zboží
+Kontroluje, zda se systém pokouší odeslat skutečné e-maily (např. pro aktualizace předplatného nebo hlášení chyb) přes nakonfigurovaný SMTP server.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
  |   **Životní cyklus**   | Stabilní | 
- |   **Aktuální výchozí**   | false | 
- |   **Dlouhodobý cíl**   | pravda (Závislý na admin config)   | 
+ |   **Současná výchozí**   | false | 
+ |   **Dlouhodobý cíl**   | pravda (Závisí na admin config)   | 
  |   **Historie**   | Odkaz | 
 
-:: Informace Logika
-Tato vlajka se při startu počítá dynamicky. Chyby na false, pokud všechny požadované SMTP pověření (hostitel, port, uživatel, heslo, z- adresa) jsou přísně poskytovány v setup.xml.
-::
+:::Informace Logika
+Tato vlajka je při startu dynamicky vypočtena. It defaults to false pokud všechny požadované SMTP pověření (hostitel, port, uživatel, heslo, z adresy) jsou přísně poskytovány v setup.xml.
+:::
 
 ###  **showLoadErrorsOnStatusPage** 
 
-Popis
-Určuje, zda jsou na stavové stránce veřejně zobrazeny podrobné chyby při ukládání dat.
+Popis zboží
+Určuje, zda jsou na stránce stavu veřejně zobrazeny detailní chyby zatížení souborů.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
  |   **Životní cyklus**   | Stabilní | 
- |   **Aktuální výchozí**   | pravda | 
- |   **Dlouhodobý cíl**   | nastavit dle potřeby | 
+ |   **Současná výchozí**   | pravda | 
+ |   **Dlouhodobý cíl**   | nastavit podle potřeby | 
  |   **Historie**   | Přidáno v 2.25 | 
 
-###  **defaultAccessibleViaFiles** 
+###  **výchozíDostupnéViaFiles** 
 
-Popis
-Nastaví výchozí chování pro to, zda lze mít přístup k podkladovým souborům souboru.
+Popis zboží
+Nastaví výchozí chování pro to, zda lze v souborové službě přistupovat k základním souborům datového souboru.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
  |   **Životní cyklus**   | Stabilní | 
- |   **Aktuální výchozí**   | false | 
+ |   **Současná výchozí**   | false | 
  |   **Dlouhodobý cíl**   | false | 
- |   **Historie**   | Přidáno v 2.10 | 
+ |   **Historie**   | Přidáno 2.10 | 
 
-##  **Name** 
+##  **Datasety** 
 
-###  **quickRestart** 
+###  **rychleRestartovat** 
 
-Popis
-Pokud je zapnuto, systém se pokusí začít rychleji tím, že během inicializace přeskočí některé hluboké kontroly validace souborů dat.
+Popis zboží
+Pokud je to povoleno, systém se snaží spustit rychleji přeskočením některých hlubokých kontrol validace dat během inicializace.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
  |   **Životní cyklus**   | Stabilní | 
- |   **Aktuální výchozí**   | pravda | 
+ |   **Současná výchozí**   | pravda | 
  |   **Dlouhodobý cíl**   | pravda | 
  |   **Historie**   | Přidáno v 1.38 | 
 
-###  **enable EnvParsing** 
+###  **enableEnvParsing** 
 
-Popis
-Umožňuje zpracování datasets.xml soubor s [StringSubstitutor](https://commons.apache.org/proper/commons-text/apidocs/org/apache/commons/text/StringSubstitutor.html) . To má mnoho použití včetně nastavení soukromých hodnot (jako hesla) používání proměnných prostředí.
+Popis zboží
+Povoluje zpracování datasets.xml soubor s [Stringsubstitutor](https://commons.apache.org/proper/commons-text/apidocs/org/apache/commons/text/StringSubstitutor.html) . To má mnoho využití včetně nastavení soukromých hodnot (jako hesla) pomocí proměnných prostředí.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
  |   **Životní cyklus**   | Stabilní | 
- |   **Aktuální výchozí**   | pravda | 
- |   **Dlouhodobý cíl**   | nastavit dle potřeby | 
- |   **Historie**   | Přidáno v 2.29.0 | 
+ |   **Současná výchozí**   | pravda | 
+ |   **Dlouhodobý cíl**   | nastavit podle potřeby | 
+ |   **Historie**   | Přidáno 2.29.0 | 
 
-###  **useSaxParser** 
+###  **použijte SaxParser** 
 
-Popis
-Přepne interní XML parsing motor pro použití SAX (Jednoduchý API pro XML) Parser místo Boomparser. To umožňuje některé nové pokročilé funkce jako XInclude, a [atributy vlastního zobrazení](https://erddap.github.io/docs/server-admin/display-info?_highlight=usesaxparser#usage-instructions) .
+Popis zboží
+Přepne interní XML parsingový motor pro použití SAX (Jednoduché API pro XML) Parser místo parseru DOM. To umožňuje některé nové pokročilé funkce, jako je XInclude, a [vlastní atributy zobrazení](https://erddap.github.io/docs/server-admin/display-info?_highlight=usesaxparser#usage-instructions) .
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
- |   **Životní cyklus**   | Zkouška | 
- |   **Aktuální výchozí**   | false | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
+ |   **Životní cyklus**   | Testování | 
+ |   **Současná výchozí**   | false | 
  |   **Dlouhodobý cíl**   | pravda | 
  |   **Historie**   | Přidáno v 2.25 | 
 
-###  **listPrivateDatasets** 
+###  **seznamPrivateDatasets** 
 
-Popis
-Určuje, zda soukromé soubory údajů (osoby vyžadující ověření) jsou uvedeny v hlavním seznamu datových souborů.
+Popis zboží
+Určuje, zda soukromé soubory údajů (kteří vyžadují ověření) se objeví v hlavním seznamu souborů údajů.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
  |   **Životní cyklus**   | Stabilní | 
- |   **Aktuální výchozí**   | false | 
+ |   **Současná výchozí**   | false | 
  |   **Dlouhodobý cíl**   | false | 
  |   **Historie**   | Přidáno v 1.20 | 
 
-###  **PoliticalBoundariesActive** 
+###  **Političtí BoundariesActive** 
 
-Popis
-Kontroluje, zda lze politické hranice vytyčit na mapách.
+Popis zboží
+Kontroluje, zda lze politické hranice vykreslit na mapách.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
  |   **Životní cyklus**   | Stabilní | 
- |   **Aktuální výchozí**   | pravda | 
+ |   **Současná výchozí**   | pravda | 
  |   **Dlouhodobý cíl**   | pravda | 
  |   **Historie**   | Přidáno v 1.80 | 
 
-###  **siceSynchronousLoading** 
+###  **donutit SynchronousLoading** 
 
-Popis
-Nahrát soubory dat synchronně namísto odloženého načítání pozadí.
+Popis zboží
+Načíst soubory synchronní místo odloženého zatížení pozadí.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
  |   **Životní cyklus**   | Stabilní | 
- |   **Aktuální výchozí**   | false | 
+ |   **Současná výchozí**   | false | 
  |   **Dlouhodobý cíl**   | false | 
  |   **Historie**   | Přidáno v 2.30 | 
 
-##  **Metadata a normy** 
+##  **Metadata a standardy** 
 
 ###  **fgdcActive** 
 
-Popis
-Vytváří a slouží FGDC (Federální geografické Výbor pro údaje) metadata.
+Popis zboží
+Generuje a slouží FGDC (Spolkový geograf Výbor pro údaje) metadata.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
  |   **Životní cyklus**   | Stabilní | 
- |   **Aktuální výchozí**   | pravda | 
+ |   **Současná výchozí**   | pravda | 
  |   **Dlouhodobý cíl**   | pravda | 
  |   **Historie**   | Přidáno v 1.38 | 
 
 ###  **iso19115 Aktivní** 
 
-Popis
-Vytváří a slouží metadatům ISO19115.
+Popis zboží
+Generuje a slouží ISO 19115 metadata.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
  |   **Životní cyklus**   | Stabilní | 
- |   **Aktuální výchozí**   | pravda | 
+ |   **Současná výchozí**   | pravda | 
  |   **Dlouhodobý cíl**   | pravda | 
  |   **Historie**   | Přidáno v 1.38 | 
 
-###  **USESiSO19115** 
+###  **použitíSisISO19115** 
 
-Popis
-Používá knihovnu Apache SIS k generování metadat ISO19115 namísto generátoru odkazu. Pokud je zapnuto a není zapnuto USISISO19139, výchozí metadata IOS19115 budou ve formátu ISO19115 _3 _2016. Je-li toto false, bude výchozí formát ve formátu modifikovaném v odkazu ISO19115 _2.
+Popis zboží
+Používá knihovnu Apache SIS k generování ISO 19115 metadat namísto původního generátoru. Pokud toto není zapnuto a použitoSisISO19139, výchozí IOS 19115 metadata budou ve formátu ISO19115_3_2016. Pokud je to false, bude výchozí formát ve starém upraveném formátu ISO19115_2.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
- |   **Životní cyklus**   | Zkouška | 
- |   **Aktuální výchozí**   | false | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
+ |   **Životní cyklus**   | Testování | 
+ |   **Současná výchozí**   | false | 
  |   **Dlouhodobý cíl**   | pravda | 
  |   **Historie**   | Přidáno v 2.26 | 
 
-###  **USESiSO19139** 
+###  **použitíSisISO19139** 
 
-Popis
-Používá knihovnu Apache SIS k generování metadat ISO19139 _2007.
+Popis zboží
+Používá knihovnu Apache SIS pro generování metadat ISO19139_2007.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
- |   **Životní cyklus**   | Zkouška | 
- |   **Aktuální výchozí**   | false | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
+ |   **Životní cyklus**   | Testování | 
+ |   **Současná výchozí**   | false | 
  |   **Dlouhodobý cíl**   | false | 
- |   **Historie**   | Přidáno v 2.29.0 | 
+ |   **Historie**   | Přidáno 2.29.0 | 
 
-###  **jsonldActive** 
+###  **JsonldActive** 
 
-Popis
-Vytváří a slouží JSON-LD (Propojená data) metadata.
+Popis zboží
+Generuje a slouží JSON-LD (Propojené údaje) metadata.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
  |   **Životní cyklus**   | Stabilní | 
- |   **Aktuální výchozí**   | pravda | 
+ |   **Současná výchozí**   | pravda | 
  |   **Dlouhodobý cíl**   | pravda | 
  |   **Historie**   | Odkaz | 
 
-###  **generateCroissantSchema** 
+###  **generovatCroissantSchema** 
 
-Popis
-Vytváří schéma metadat "Croissant" jako výchozí schéma pro připravenost strojového učení.
+Popis zboží
+Generuje "Croissant" metadata schema jako výchozí schéma pro připravenost strojového učení.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
- |   **Životní cyklus**   | Zkouška | 
- |   **Aktuální výchozí**   | pravda | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
+ |   **Životní cyklus**   | Testování | 
+ |   **Současná výchozí**   | pravda | 
  |   **Dlouhodobý cíl**   | pravda | 
  |   **Historie**   | Přidáno v 2.28.0 | 
 
-###  **VariablesMustHaveloosCategory** 
+###  **proměnnéMusímmítIoosKategorie** 
 
-Popis
-Zdůrazňuje, že proměnné musí mít atribut kategorie IOOS.
+Popis zboží
+Vymáhá, aby proměnné měly atribut kategorie IOOS.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
  |   **Životní cyklus**   | Stabilní | 
- |   **Aktuální výchozí**   | pravda | 
- |   **Dlouhodobý cíl**   | nastavit dle potřeby | 
+ |   **Současná výchozí**   | pravda | 
+ |   **Dlouhodobý cíl**   | nastavit podle potřeby | 
  |   **Historie**   | Odkaz | 
 
-###  **includeNcCFSubsetProměnné** 
+###  **zahrnujíNcCFSubsetVariables** 
 
-Popis
-Chování legality bylo generovat podmnožiny proměnných pouze pro soubory EDDTableFromNcCFFiles. To bylo přidáno k výchozímu chování EDDTableFromNcCFFiles být v souladu s ostatními typy datových souborů. Pokud potřebujete odkaz automaticky subsetVariables Můžete to povolit. Lepší by bylo přidat subsetVariables k definici souboru údajů.
+Popis zboží
+Chování Legacy bylo generování podmnožinových proměnných pouze pro datové soubory EDDTableFromNcCFFiles. To bylo přidáno do výchozího stavu chování pro EDDTableFromNcCFFiles, aby bylo v souladu s jinými typy souborů dat. Pokud potřebujete odkaz automatické subsetVariables Můžete to povolit. Lepší řešení by bylo přidat subsetVariables k definici datového souboru.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
- |   **Životní cyklus**   | Zkouška | 
- |   **Aktuální výchozí**   | false | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
+ |   **Životní cyklus**   | Testování | 
+ |   **Současná výchozí**   | false | 
  |   **Dlouhodobý cíl**   | false | 
  |   **Historie**   | Přidáno v 2.26 | 
 
 ##  **Předplatné a oznámení** 
 
-###  **NAME OF TRANSLATORS** 
+###  **předplatnéSystemActive** 
 
-Popis
-Umožňuje předplatné e-mailu pro aktualizace datových souborů.
+Popis zboží
+Umožňuje systém předplatného e-mailu pro aktualizace souborů dat.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
  |   **Životní cyklus**   | Stabilní | 
- |   **Aktuální výchozí**   | pravda | 
+ |   **Současná výchozí**   | pravda | 
  |   **Dlouhodobý cíl**   | pravda | 
  |   **Historie**   | Přidáno v 1.14 | 
 
-###  **předplatné ToRemoteErdapDataset** 
+###  **upsatDoRemoteErddapDataset** 
 
-Popis
-Umožňuje to ERDDAP instance pro přihlášení na vzdálený ERDDAP soubory dat pro aktualizace.
+Popis zboží
+Umožňuje ERDDAP instance pro přihlášení ke vzdálenému ERDDAP Data pro aktualizace.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
  |   **Životní cyklus**   | Stabilní | 
- |   **Aktuální výchozí**   | pravda | 
+ |   **Současná výchozí**   | pravda | 
  |   **Dlouhodobý cíl**   | pravda | 
  |   **Historie**   | Přidáno v 1.70 | 
 
-###  **updateSubsRssOnFileChanges** 
+###  **updateSubsRssOnFileChangs** 
 
-Popis
-Závodníci předplatné a RSS aktualizace, pokud se základní soubory změní. Dědičné chování bylo pouze pro aktualizaci datového souboru (které některé servery měly tak zřídka jako týdenní) .
+Popis zboží
+Spouštěcí předplatné a RSS aktualizace při změně základních souborů. Dědictví chování bylo pouze dělat aktualizace na soubor data reload (které některé servery měly jako často týdně) .
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
  |   **Životní cyklus**   | Stabilní | 
- |   **Aktuální výchozí**   | pravda | 
+ |   **Současná výchozí**   | pravda | 
  |   **Dlouhodobý cíl**   | pravda | 
  |   **Historie**   | Přidáno v 2.26 | 
 
-###  **Povolit MqttBroker** 
+###  **povolit MqttBroker** 
 
-Popis
-Spustí interní zprostředkovatel MQTT v rámci aplikace pro zpracování zpráv.
+Popis zboží
+Spustí vnitřní MQTT broker v rámci aplikace pro zpracování zpráv.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
- |   **Životní cyklus**   | Zkouška | 
- |   **Aktuální výchozí**   | false | 
- |   **Dlouhodobý cíl**   | nastavit dle potřeby | 
- |   **Historie**   | Přidáno v 2.29.0 | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
+ |   **Životní cyklus**   | Testování | 
+ |   **Současná výchozí**   | false | 
+ |   **Dlouhodobý cíl**   | nastavit podle potřeby | 
+ |   **Historie**   | Přidáno 2.29.0 | 
 
-###  **publishMqttNotif** 
+###  **publikovatMqttNotif** 
 
-Popis
-Umožňuje zveřejňování oznámení (jako změny datového souboru) k makléři MQTT.
+Popis zboží
+Povoluje zveřejňování oznámení (jako změny datového souboru) MQTT makléři.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
- |   **Životní cyklus**   | Zkouška | 
- |   **Aktuální výchozí**   | false | 
- |   **Dlouhodobý cíl**   | nastavit dle potřeby | 
- |   **Historie**   | Přidáno v 2.29.0 | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
+ |   **Životní cyklus**   | Testování | 
+ |   **Současná výchozí**   | false | 
+ |   **Dlouhodobý cíl**   | nastavit podle potřeby | 
+ |   **Historie**   | Přidáno 2.29.0 | 
 
-##  **Comment** 
+##  **Webové hlavičky/konfigurace** 
 
-###  **USEHeadersFor Url** 
+###  **UseHeadersPro Url** 
 
-Popis
-Umožňuje použití HTTP hlaviček pro určení údajů URL požadavku (užitečné za proxy) .
+Popis zboží
+Umožňuje pomocí hlaviček HTTP určit detaily URL požadavku (užitečné za proxy) .
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
  |   **Životní cyklus**   | Stabilní | 
- |   **Aktuální výchozí**   | pravda | 
+ |   **Současná výchozí**   | pravda | 
  |   **Dlouhodobý cíl**   | pravda | 
- |   **Historie**   | Výchozí změna platí v 2.28.0, přidána v 2.27.0 | 
+ |   **Historie**   | Výchozí změna na true v 2.28.0, Přidáno v 2.27.0 | 
 
-###  **Povolit Cors** 
+###  **povolit Cors** 
 
-Popis
-Umožňuje cross- Origin sdílení zdrojů (CORS) hlavičky HTTP odpovědí.
+Popis zboží
+Povoluje sdílení zdrojů přes zdroj (KORS) hlavičky HTTP odpovědí.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
  |   **Životní cyklus**   | Stabilní | 
- |   **Aktuální výchozí**   | false | 
- |   **Dlouhodobý cíl**   | nastavit dle potřeby | 
+ |   **Současná výchozí**   | false | 
+ |   **Dlouhodobý cíl**   | nastavit podle potřeby | 
  |   **Historie**   | Přidáno v 2.26 | 
 
-##  **Name** 
+###  **use422ForNoDataStatusCode** 
 
-###  **USELuceneSearchEngine** 
+Popis zboží
+Odpovědi 422 Neprocesovatelný obsah místo 404 když žádost jmenuje skutečný datový soubor, ale neodpovídá žádné údaje, například pokud časové omezení vylučuje každý řádek. Klient nemůže říct výchozí 404 kromě souboru, který neexistuje, a proxy, které zakazují klienty po opakované 404s může považovat běžné prázdné dotazy za skenování. Pobyt v rozsahu 4xx `raise_for_status () ` a rovnocenné kontroly ostatních klientů. Databáze, která skutečně neexistuje, odpovídá na 404.
 
-Popis
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
+ |   **Životní cyklus**   | Stabilní | 
+ |   **Současná výchozí**   | false | 
+ |   **Dlouhodobý cíl**   | nastavit podle potřeby | 
+ |   **Historie**   | Přidáno v 2.32.0 | 
+
+##  **Hledat** 
+
+###  **použítLuceneSearchEngine** 
+
+Popis zboží
 Přepne vnitřní vyhledávač pro použití Apache Lucene.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
- |   **Životní cyklus**   | Zkouška | 
- |   **Aktuální výchozí**   | false | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
+ |   **Životní cyklus**   | Testování | 
+ |   **Současná výchozí**   | false | 
  |   **Dlouhodobý cíl**   | ? | 
  |   **Historie**   | Odkaz | 
 
 ##  **Služby a protokoly** 
 
-###  **filesActive** 
+###  **souboryActive** 
 
-Popis
-Umožňuje zobrazení prohlížeče "Soubory" pro soubory dat, které jej podporují.
+Popis zboží
+Umožňuje zobrazení prohlížeče "Files" pro soubory, které jej podporují.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
  |   **Životní cyklus**   | Stabilní | 
- |   **Aktuální výchozí**   | pravda | 
+ |   **Současná výchozí**   | pravda | 
  |   **Dlouhodobý cíl**   | pravda | 
  |   **Historie**   | Přidáno v 1.58 | 
 
-###  **convertersActive** 
+###  **měničeActive** 
 
-Popis
-Umožňuje konverzi nástrojů v UI.
+Popis zboží
+Povoluje konvertační nástroje v UI.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
  |   **Životní cyklus**   | Stabilní | 
- |   **Aktuální výchozí**   | pravda | 
+ |   **Současná výchozí**   | pravda | 
  |   **Dlouhodobý cíl**   | pravda | 
  |   **Historie**   | Přidáno v 1.44 | 
 
 ###  **slideSorterActive** 
 
-Popis
-Umožňuje Slide Sorter.
+Popis zboží
+Povoluje Slide Sorter.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
  |   **Životní cyklus**   | Stabilní | 
- |   **Aktuální výchozí**   | pravda | 
+ |   **Současná výchozí**   | pravda | 
  |   **Dlouhodobý cíl**   | pravda | 
  |   **Historie**   | Přidáno v 1.44 | 
 
 ###  **dataProviderFormActive** 
 
-Popis
-Umožňuje zadávat metadata poskytovatelům dat.
+Popis zboží
+Umožňuje formulář umožňující poskytovatelům dat vstupní metadata.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
  |   **Životní cyklus**   | Stabilní | 
- |   **Aktuální výchozí**   | pravda | 
+ |   **Současná výchozí**   | pravda | 
  |   **Dlouhodobý cíl**   | pravda | 
  |   **Historie**   | Odkaz | 
 
-###  **outOfDateDatasetsActive** 
+###  **OutOfDateDatasetsActive** 
 
-Popis
-Umožňuje vykazování souborů údajů o externím datu.
+Popis zboží
+Povoluje hlášení zastaralých souborů dat.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
  |   **Životní cyklus**   | Stabilní | 
- |   **Aktuální výchozí**   | pravda | 
+ |   **Současná výchozí**   | pravda | 
  |   **Dlouhodobý cíl**   | pravda | 
- |   **Historie**   | Přidáno v 1.82 | 
+ |   **Historie**   | Přidáno 1.82 | 
 
 ###  **wmsActive** 
 
-Popis
-Umožňuje službu Web Map ( WMS ) rozhraní.
+Popis zboží
+Povolí službu Web Map ( WMS ) rozhraní.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
  |   **Životní cyklus**   | Stabilní | 
- |   **Aktuální výchozí**   | pravda | 
+ |   **Současná výchozí**   | pravda | 
  |   **Dlouhodobý cíl**   | pravda | 
  |   **Historie**   | Přidáno v 1.44 | 
 
 ###  **wmsClientActive** 
 
-Popis
-Umožňuje vnitřní WMS funkce klienta.
+Popis zboží
+Povolí vnitřní WMS Klientské rysy.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
  |   **Životní cyklus**   | Stabilní | 
- |   **Aktuální výchozí**   | pravda | 
+ |   **Současná výchozí**   | pravda | 
  |   **Dlouhodobý cíl**   | pravda | 
  |   **Historie**   | Odkaz | 
 
-###  **geoServiceRestartActive** 
+###  **geoSlužbyRestActive** 
 
-Popis
-Umožňuje RESTful rozhraní pro geoprostorové služby. Není plně provedena.
+Popis zboží
+Povolí RESTful rozhraní pro geoprostorové služby. Není plně realizován.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
- |   **Životní cyklus**   | Pod stavbou | 
- |   **Aktuální výchozí**   | false (Hardcode)   | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
+ |   **Životní cyklus**   | Ve výstavbě | 
+ |   **Současná výchozí**   | false (Hardcoded)   | 
  |   **Dlouhodobý cíl**   | pravda | 
 
 ###  **wcsActive** 
 
-Popis
-Umožňuje službu pokrytí webu ( WCS ) rozhraní. Není plně provedena.
+Popis zboží
+Povolí Webovou službu pokrytí ( WCS ) rozhraní. Není plně realizován.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
- |   **Životní cyklus**   | Pod stavbou | 
- |   **Aktuální výchozí**   | false (Hardcode)   | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
+ |   **Životní cyklus**   | Ve výstavbě | 
+ |   **Současná výchozí**   | false (Hardcoded)   | 
  |   **Dlouhodobý cíl**   | pravda | 
 
 ###  **sosActive** 
 
-Popis
-Umožňuje službu sledování senzorů ( SOS ) rozhraní.
+Popis zboží
+Umožňuje službu pozorování senzorů ( SOS ) rozhraní.
 
- | Vlastnost | Podrobnosti | 
- | : -- -- | : -- -- | 
- |   **Životní cyklus**   | Pod stavbou | 
- |   **Aktuální výchozí**   | false (Hardcode)   | 
+ | Majetek | Podrobnosti | 
+ | :--- | :--- | 
+ |   **Životní cyklus**   | Ve výstavbě | 
+ |   **Současná výchozí**   | false (Hardcoded)   | 
  |   **Dlouhodobý cíl**   | pravda | 

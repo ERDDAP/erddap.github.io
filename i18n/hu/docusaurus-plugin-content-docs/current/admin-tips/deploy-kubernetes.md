@@ -38,10 +38,10 @@ spec:
 A telepítés manifesztálja a ERDDAP™ pod maga. Javasoljuk a hivatalos erddap / erddap Docker kép használatát hosszú távú támogatással.
 
 :::Info
-2026 májusától, [v2.30.0](https://github.com/erddap/erddap/pkgs/container/erddap/779906687?tag=v2.30.0) volt a legújabb verzió. Bölcs dolog alkalmanként újratelepíteni a biztonsági sebezhetőségeket.
+2026 novemberétől, [v2.31.3](https://github.com/erddap/erddap/pkgs/container/erddap) volt a legújabb verzió. Bölcs dolog alkalmanként újratelepíteni a biztonsági sebezhetőségeket.
 :::
 
-Ebben a konfigurációban a kulcsfontosságú környezeti változókat az időzóna beállításainak kezelésére injektáljuk, biztosítva, hogy a Tomcat rendelkezik a megfelelő olvasási / írási engedélyekkel a tárolási volumenhez, és elmondja ERDDAP™ hogyan kell megfelelően útvonalazni az URL-eket egy Kubernetes Ingress mögött. A PVC-t is felszereljük `/erddapData`   (az alapértelmezett `bigParentDirectory[szerkesztés]` ) injekcióba datasets.xml and setup.xml into `/usr/local/tomcat/content/erddap` ...
+Ebben a konfigurációban a kulcsfontosságú környezeti változókat az időzóna beállításainak kezelésére injektáljuk, biztosítva, hogy a Tomcat rendelkezik a megfelelő olvasási / írási engedélyekkel a tárolási volumenhez, és elmondja ERDDAP™ hogyan kell megfelelően útvonalazni az URL-eket egy Kubernetes Ingress mögött. A PVC-t is felszereljük `/erddapData`   (az alapértelmezett `bigParentDirectory[szerkesztés]` ) ... A v2.31 óta a képbejegyzési pont fut `Chown - R` tovább `/usr/local/tomcat/content/erddap` és kilép a kudarcból, így az olvasó-only ConfigMaps ( `setup.xml` , ` datasets.xml ` ) nem lehet közvetlenül elhelyezni. Ehelyett egy `copy-config` init konténer szereli a ConfigMaps alatt `/erddap-config` és másolja mindkét fájlt a `tartalom/erddap` kötet a ERDDAP konténer kezdődik.
 
 Készítsen egy fájlt neve `telepítés.yaml` :
 
@@ -60,9 +60,26 @@ spec:
       labels:
         app: erddap
     spec:
+      initContainers:
+      - name: copy-config
+        image: ghcr.io/erddap/erddap:v2.31.3
+        command:
+          - /bin/sh
+          - -c
+          - cp /erddap-config/setup/setup.xml /erddap-config/datasets/datasets.xml /usr/local/tomcat/content/erddap/
+        volumeMounts:
+        - name: erddap-storage
+          mountPath: /usr/local/tomcat/content/erddap
+          subPath: config
+        - name: setup-xml
+          mountPath: /erddap-config/setup
+          readOnly: true
+        - name: datasets-xml
+          mountPath: /erddap-config/datasets
+          readOnly: true
       containers:
       - name: erddap
-        image: ghcr.io/erddap/erddap:v2.30.0
+        image: ghcr.io/erddap/erddap:v2.31.3
         imagePullPolicy: "Always"
         ports:
         - name: http
@@ -120,6 +137,12 @@ spec:
       - name: erddap-storage
         persistentVolumeClaim:
           claimName: erddap-pvc
+      - name: setup-xml
+        configMap: 
+          name: setup-xml
+      - name: datasets-xml
+        configMap:
+          name: datasets-xml
 ```
 -  **TZ** : Beállítja az időzónát a Tomcat szervernek és ERDDAP™ logok.
 

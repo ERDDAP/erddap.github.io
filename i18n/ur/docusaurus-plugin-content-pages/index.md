@@ -3,7 +3,7 @@ title: "ERDDAP™ Documentation"
 ---
 ## تاریخ ERDDAP™ ورژن{#latest-erddap-version} 
 
-2.31.1، دیکھیں [دستاویز تبدیل کریں](/changes#version-2311) اور [اسے اتار دو](https://github.com/ERDDAP/erddap/releases/tag/v2.31.1) . .
+2.34، دیکھیں [دستاویز تبدیل کریں](/changes#version-2314) اور [اسے اتار دو](https://github.com/ERDDAP/erddap/releases/tag/v2.31.4) . .
 
 ##  ERDDAP™ معلومات{#erddap-information} 
 

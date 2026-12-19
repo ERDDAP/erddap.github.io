@@ -357,9 +357,9 @@ je dobrý nápad ověřit, že výsledek je dobře vytvořený XML vložením XM
      
 ### Nainstalujte erddap. válečný soubor{#install-the-erddapwar-file} 
 
-4. Na Linuxu, Macu a Windows, __download [erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war) __ do `Tamcat/webaps` :
+4. Na Linuxu, Macu a Windows, __download [erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.4/ERDDAP-2.31.4.war) __ do `Tamcat/webaps` :
 
-__Version 2.31.1, 719,561,982 bytes, MD5=2F6D2B2992B3233CB918B80629A09853, dated 2026-09-03__
+__Version 2.31.4, 718,218,131 bytes, MD5=9DFBF6B6FA58F6A29254E11C5BFB146E, dated 2026-12-06__
 
 Soubor .war je velký, protože obsahuje pobřeží s vysokým rozlišením, hranice a nadmořské výšky potřebné k vytvoření map.
 
@@ -377,6 +377,7 @@ Některé předchozí verze jsou také k dispozici.
    *  [2, 28, 1](https://github.com/ERDDAP/erddap/releases/download/v2.28.1/erddap.war)   (622,676,238 bytes, MD5=48b4226045f950c8a8d69ef9521b9bc9, dat. 2025-09-05) 
    *  [2, 29, 0](https://github.com/ERDDAP/erddap/releases/download/v2.29.0/erddap.war)   (706,788,135 bytes, MD5=A5ED0DCC8D46CA27640FFEB8CE4A8560, dat. 2025-12-15) 
    *  [2, 30](https://github.com/ERDDAP/erddap/releases/download/v2.30.0/ERDDAP-2.30.0.war)   (706,939,121, MD5=CDC4B3D82A20B33A6623B85312F6DC21, dat. 2026-04-06) 
+   *  [2, 31](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war)   (719,561,982 bytes, MD5=2F6D2B2992B3233CB918B80629A09853, dat. 2026-09-03) 
 
 ### Nastavit proxy (specifické nasazení)  {#proxy} 
 

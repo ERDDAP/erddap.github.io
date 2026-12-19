@@ -357,9 +357,9 @@ Det er en god ide at bekræfte, at resultatet er veldannet XML ved at indsætte 
      
 ### Installer æraen. krig fil{#install-the-erddapwar-file} 
 
-4. På Linux, Mac og Windows, __download [Erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war) __ ind i `Tomcat/webapps` :
+4. På Linux, Mac og Windows, __download [Erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.4/ERDDAP-2.31.4.war) __ ind i `Tomcat/webapps` :
 
-__Version 2.31.1, 719,561,982 bytes, MD5=2F6D2B2992B3233CB918B80629A09853, dateret 2026-09-03__
+__Version 2.31.4, 718,218,131 bytes, MD5=9DFBF6B6FA58F6A29254E11C5BFB146E, dateret 2026-12-06-__
 
 .war-filen er stor, fordi den indeholder høj opløsning kystlinje, grænse og højdedata, der er nødvendige for at oprette kort.
 
@@ -377,6 +377,7 @@ Nogle tidligere versioner er også tilgængelige.
    *  [2.28.1](https://github.com/ERDDAP/erddap/releases/download/v2.28.1/erddap.war)   (622,676,238 bytes, MD5=48b4226045f950c8a8d69ef9521b9bc9, af 2025-09-05) 
    *  [2.29.0](https://github.com/ERDDAP/erddap/releases/download/v2.29.0/erddap.war)   (706,788,135 bytes, MD5=A5ED0DCC8D46CA27640FFEB8CE4A8560, af 2025-12-15) 
    *  [2.30.0](https://github.com/ERDDAP/erddap/releases/download/v2.30.0/ERDDAP-2.30.0.war)   (706,939,121 bytes, MD5=CDC4B3D82A20B33A6623B85312F6DC21, af 2026-04-06-06) 
+   *  [2.31.1](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war)   (719,561,982 bytes, MD5=2F6D2B2992B3233CB918B80629A09853, af 2026-09-03) 
 
 ### Konfigurer proxy (implementering af specifikke)  {#proxy} 
 

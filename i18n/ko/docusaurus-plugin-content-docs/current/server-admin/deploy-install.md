@@ -357,9 +357,9 @@ XML 텍스트를 XML 검수원과 같은 XML 검수원에 붙여진 결과가 �
      
 ### erddap 설치. 전쟁 파일{#install-the-erddapwar-file} 
 
-4. 리눅스, Mac 및 Windows에서, __download [다운로드](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war) __ 로그인 `tomcat/웹앱` ::
+4. 리눅스, Mac 및 Windows에서, __download [다운로드](https://github.com/ERDDAP/erddap/releases/download/v2.31.4/ERDDAP-2.31.4.war) __ 로그인 `tomcat/웹앱` ::
 
-__Version 2.31.1, 719,561,982 바이트, MD5=2F6D2B2992B3233CB918B80629A09853, dated 2026-09-03__ ·
+__Version 2.31.4, 718,218,131 바이트, MD5=9DFBF6B6FA58F6A29254E11C5BFB146E, dated 2026-12-06__에
 
 .war 파일은 고해상도 해안선, 경계선 및 지도를 생성하는 데 필요한 고도 데이터가 포함되어 있기 때문에 큰 파일입니다.
 
@@ -377,6 +377,7 @@ __Version 2.31.1, 719,561,982 바이트, MD5=2F6D2B2992B3233CB918B80629A09853, d
    *  [2.28.1의](https://github.com/ERDDAP/erddap/releases/download/v2.28.1/erddap.war)   (622,676,238 바이트, MD5=48b4226045f950c8a8d69ef9521b9bc9, 날짜 2025-09-05) 
    *  [2. 명세](https://github.com/ERDDAP/erddap/releases/download/v2.29.0/erddap.war)   (706,788,135 바이트, MD5=A5ED0DCC8D46CA27640FFEB8CE4A8560, 날짜 2025-12-15) 
    *  [2.30.0의](https://github.com/ERDDAP/erddap/releases/download/v2.30.0/ERDDAP-2.30.0.war)   (706,939,121 바이트, MD5=CDC4B3D82A20B33A6623B85312F6DC21, 날짜 2026-04-06) 
+   *  [2.31.1의](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war)   (719,561,982 바이트, MD5=2F6D2B2992B3233CB918B80629A09853, 날짜 2026-09-03) 
 
 ### 프록시 구성 (특정)  {#proxy} 
 

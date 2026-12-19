@@ -4,15 +4,15 @@ Denne siden dokumenterer konfigurasjonsflaggene som er tilgjengelige i systemet.
 
 ##  **Flag Lifecycle Legend** 
 
-*  **Stabil:** Tiltenkt som langsiktige flagg for å tillate administratorer å endre funksjonalitet. Sikker for produksjon.
-*  **Testing:** Funksjoner som er klare til å teste. Disse vil enten utdanne til "Stable" eller til slutt bli satt til deres målverdi og få flagget fjernet.
+*  **Stabilt:** Tiltenkt som langsiktige flagg for å tillate administratorer å endre funksjonalitet. Sikker for produksjon.
+*  **Testing:** Funksjoner som er klare til testing. Disse vil enten utdanne til "Stable" eller til slutt bli satt til deres målverdi og få flagget fjernet.
 *  **Under konstruksjon:** For tiden hardcoded til falsk i koden, uansett konfigurasjon. Funksjonen er ennå ikke klar til bruk.
 
 ##  **🚀 Optimasjon i testing** 
 
 Dette er flagg som sannsynligvis vil bli fjernet i fremtiden.
 
-###  **touchTreadOnlyWhenItems** 
+###  **TouchTreadOnlyWhen items** 
 
 Beskrivelse
 Optimasjonsflagg. Hvis det er sant, kjører berøringstråden bare når det er elementer å behandle.
@@ -24,14 +24,14 @@ Optimasjonsflagg. Hvis det er sant, kjører berøringstråden bare når det er e
  |   **Langsiktige mål**   | sant | 
  |   **Historie**   | Lagt til i 2.29.0 | 
 
-###  **taskCacheClear** 
+###  **oppgaveCacheClear** 
 
 Beskrivelse
 Aktiverer bakgrunnsoppgaven som fjerner utløpte elementer fra bufferen.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
- |   **Livssyklus**   | Stabil | 
+ |   **Livssyklus**   | Stable | 
  |   **Gjeldende standard**   | sant | 
  |   **Langsiktige mål**   | sant | 
  |   **Historie**   | Lagt til i 2.27.0 | 
@@ -39,7 +39,7 @@ Aktiverer bakgrunnsoppgaven som fjerner utløpte elementer fra bufferen.
 ###  **ncHeaderMakeFile** 
 
 Beskrivelse
-Hvis det er sant vil serveren generere hele nc-filen før du oppretter ncheader-resultatet. Den nye (Foretrukket) atferd når falsk er å direkte generere ncheader-resultatet.
+Hvis sant serveren vil generere hele nc-filen før du oppretter ncheader-resultatet. Den nye (Foretrukket) atferd når falsk er å direkte generere ncheader resultat.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
@@ -63,7 +63,7 @@ Aktiverer bruk av Java Refleksjon til å instantere EDD ( ERDDAP Datasett) klass
 ###  **BakgrunnOpprettSubsetTables** 
 
 Beskrivelse
-Tillater undergruppetabeller å opprettes i bakgrunnstråder for å forbedre datasettets lastingstid.
+Tillater undergruppetabeller å bli opprettet i bakgrunnstråder for å forbedre datasettets lastetid.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
@@ -75,11 +75,11 @@ Tillater undergruppetabeller å opprettes i bakgrunnstråder for å forbedre dat
 ###  **brukNcMetadataForFileTable** 
 
 Beskrivelse
-Bruker NetCDF metadata for å populere filtabellvisningen. Spesielt hvis en nc-fil inneholder actual_range for hver variabel, kan datasettlastingen hoppe over å lese hele filen.
+Bruker NetCDF metadata for å populere filtabellvisningen. Spesielt hvis en nc-fil inneholder faktisk_område for hver variabel, kan datasettet lastes over å lese hele filen.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
- |   **Livssyklus**   | Stabil | 
+ |   **Livssyklus**   | Stable | 
  |   **Gjeldende standard**   | sant | 
  |   **Langsiktige mål**   | sant | 
  |   **Historie**   | Lagt til i 2.29.0 | 
@@ -93,23 +93,23 @@ Kontrollerer om systemet prøver å sende faktiske e-poster (For eksempel for ab
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
- |   **Livssyklus**   | Stabil | 
+ |   **Livssyklus**   | Stable | 
  |   **Gjeldende standard**   | falsk | 
  |   **Langsiktige mål**   | sant (Avhengig av administratorinnstilling)   | 
  |   **Historie**   | Legacy | 
 
-::info Logic
-Dette flagget beregnes dynamisk ved oppstart. Det er standard til falsk med mindre alle nødvendige SMTP- legitimasjoner (host, port, bruker, passord, fra-adresse) er strengt anordnet i setup.xml.
-::
+:::info Logic
+Dette flagget beregnes dynamisk ved oppstart. Det standarder til falsk med mindre alle nødvendige SMTP- legitimasjoner (host, port, bruker, passord, fra-adresse) er strengt levert i setup.xml.
+:::
 
 ###  **showLoadErrorsOnStatusPage** 
 
 Beskrivelse
-Bestemer om detaljerte datasettslastfeil vises offentlig på statussiden.
+Avgjør om detaljerte datasettlastfeil vises offentlig på statussiden.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
- |   **Livssyklus**   | Stabil | 
+ |   **Livssyklus**   | Stable | 
  |   **Gjeldende standard**   | sant | 
  |   **Langsiktige mål**   | Sett som ønsket | 
  |   **Historie**   | Lagt til i 2.25 | 
@@ -121,7 +121,7 @@ Angi standard atferd for om et datasetts underliggende filer kan nås i filtjene
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
- |   **Livssyklus**   | Stabil | 
+ |   **Livssyklus**   | Stable | 
  |   **Gjeldende standard**   | falsk | 
  |   **Langsiktige mål**   | falsk | 
  |   **Historie**   | Lagt til i 2.10 | 
@@ -131,11 +131,11 @@ Angi standard atferd for om et datasetts underliggende filer kan nås i filtjene
 ###  **Rask omstart** 
 
 Beskrivelse
-Hvis aktivert, forsøker systemet å starte opp raskere ved å hoppe over visse dype valideringskontroller på datasett under initialisering.
+Hvis aktivert, forsøker systemet å starte opp raskere ved å hoppe over visse dype valideringskontroller på datasett under oppstart.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
- |   **Livssyklus**   | Stabil | 
+ |   **Livssyklus**   | Stable | 
  |   **Gjeldende standard**   | sant | 
  |   **Langsiktige mål**   | sant | 
  |   **Historie**   | Lagt til i 1.38 | 
@@ -143,11 +143,11 @@ Hvis aktivert, forsøker systemet å starte opp raskere ved å hoppe over visse 
 ###  **EnvParsing** 
 
 Beskrivelse
-Aktiverer behandling av datasets.xml fil med a [StringSubstitutor](https://commons.apache.org/proper/commons-text/apidocs/org/apache/commons/text/StringSubstitutor.html) .. Dette har mange bruksområder inkludert å sette private verdier (som passord) bruk av miljøvariabler.
+Tillater behandling av datasets.xml fil med en [StringSubstitor](https://commons.apache.org/proper/commons-text/apidocs/org/apache/commons/text/StringSubstitutor.html) .. Dette har mange bruksområder inkludert å sette private verdier (som passord) bruk av miljøvariabler.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
- |   **Livssyklus**   | Stabil | 
+ |   **Livssyklus**   | Stable | 
  |   **Gjeldende standard**   | sant | 
  |   **Langsiktige mål**   | Sett som ønsket | 
  |   **Historie**   | Lagt til i 2.29.0 | 
@@ -155,7 +155,7 @@ Aktiverer behandling av datasets.xml fil med a [StringSubstitutor](https://commo
 ###  **brukSaxParser** 
 
 Beskrivelse
-Bytter den interne XML-tolkingmotoren til å bruke en SAX (Enkelt API for XML) Tolker i stedet for DOM-tolkeren. Dette muliggjør noen nye avanserte funksjoner som XInclude, og [egendefinerte skjermattributter](https://erddap.github.io/docs/server-admin/display-info?_highlight=usesaxparser#usage-instructions) ..
+Bytter den interne XML-tolkermotoren til å bruke en SAX (Enkelt API for XML) I stedet for DOM-tolkeren. Dette muliggjør nye avanserte funksjoner som XInclude, og [egendefinerte skjermattributter](https://erddap.github.io/docs/server-admin/display-info?_highlight=usesaxparser#usage-instructions) ..
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
@@ -164,52 +164,52 @@ Bytter den interne XML-tolkingmotoren til å bruke en SAX (Enkelt API for XML) T
  |   **Langsiktige mål**   | sant | 
  |   **Historie**   | Lagt til i 2.25 | 
 
-###  **listePrivateDatasett** 
+###  **ListePrivateDatasett** 
 
 Beskrivelse
 Avgjør om private datasett (De som krever autentisering) vises i hovedlisten.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
- |   **Livssyklus**   | Stabil | 
+ |   **Livssyklus**   | Stable | 
  |   **Gjeldende standard**   | falsk | 
  |   **Langsiktige mål**   | falsk | 
  |   **Historie**   | Lagt til i 1.20 | 
 
-###  **politisk** 
+###  **politiske bøker** 
 
 Beskrivelse
-Kontrollerer om politiske grenser kan tegnes på kart.
+Kontrollere om politiske grenser kan tegnes på kart.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
- |   **Livssyklus**   | Stabil | 
+ |   **Livssyklus**   | Stable | 
  |   **Gjeldende standard**   | sant | 
  |   **Langsiktige mål**   | sant | 
  |   **Historie**   | Lagt til i 1.80 | 
 
-###  **ForceSynkronousLoading** 
+###  **ForceSynchronousLoading** 
 
 Beskrivelse
 Last datasett synkron i stedet for utsett bakgrunnslasting.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
- |   **Livssyklus**   | Stabil | 
+ |   **Livssyklus**   | Stable | 
  |   **Gjeldende standard**   | falsk | 
  |   **Langsiktige mål**   | falsk | 
  |   **Historie**   | Lagt til i 2.30 | 
 
-##  **Metadata og standarder** 
+##  **📂 Metadata og standarder** 
 
 ###  **fgdcActive** 
 
 Beskrivelse
-Oppretter og tjener FGDC (Federal Geographic Datakomiteen) Metadata.
+Oppretter og tjener FGDC (forbundsgeografisk Datakomiteen) metadata.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
- |   **Livssyklus**   | Stabil | 
+ |   **Livssyklus**   | Stable | 
  |   **Gjeldende standard**   | sant | 
  |   **Langsiktige mål**   | sant | 
  |   **Historie**   | Lagt til i 1.38 | 
@@ -221,7 +221,7 @@ Oppretter og betjener ISO 19115 metadata.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
- |   **Livssyklus**   | Stabil | 
+ |   **Livssyklus**   | Stable | 
  |   **Gjeldende standard**   | sant | 
  |   **Langsiktige mål**   | sant | 
  |   **Historie**   | Lagt til i 1.38 | 
@@ -229,7 +229,7 @@ Oppretter og betjener ISO 19115 metadata.
 ###  **brukSisISO19115** 
 
 Beskrivelse
-Bruker Apache SIS-biblioteket til å generere ISO 19115 metadata i stedet for arvegeneratoren. Hvis dette er på og brukSisISO19139 er ikke på, vil standard IOS 19115 metadata være i ISO19115_3_2016 format. Hvis dette er falsk, vil standardformatet være i det tidligere endret ISO19115_2-formatet.
+Bruker Apache SIS-biblioteket til å generere ISO 19115 metadata i stedet for arvegeneratoren. Hvis dette er på og brukSisISO19139 ikke er på, vil standard IOS 19115 metadata være i ISO19115_3_2016-format. Hvis dette er feil, vil standardformatet være i det tidligere endret ISO19115_2-formatet.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
@@ -253,11 +253,11 @@ Bruker Apache SIS-biblioteket til å generere ISO19139_2007 metadata.
 ###  **JsonldActive** 
 
 Beskrivelse
-Genererer og tjener JSON-LD (Linked Data) Metadata.
+Genererer og tjener JSON-LD (Linkede data) metadata.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
- |   **Livssyklus**   | Stabil | 
+ |   **Livssyklus**   | Stable | 
  |   **Gjeldende standard**   | sant | 
  |   **Langsiktige mål**   | sant | 
  |   **Historie**   | Legacy | 
@@ -265,7 +265,7 @@ Genererer og tjener JSON-LD (Linked Data) Metadata.
 ###  **genererCroissantSchema** 
 
 Beskrivelse
-Genererer "Croissant" metadata skjema som standard skjema for maskinlæring beredskap.
+Oppretter "Croissant" metadata skjema som standard skjema for maskinlæring beredskap.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
@@ -281,15 +281,15 @@ Forsterker at variabler må ha en IOOS-kategoriattributt.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
- |   **Livssyklus**   | Stabil | 
+ |   **Livssyklus**   | Stable | 
  |   **Gjeldende standard**   | sant | 
  |   **Langsiktige mål**   | Sett som ønsket | 
  |   **Historie**   | Legacy | 
 
-###  **inkludertNcCFSubsetVariables** 
+###  **NcCFSubsetVariables** 
 
 Beskrivelse
-Legacy-adferd var å generere undergruppevariabler bare for EDDTableFromNcCFFiles-datasett. Dette ble lagt til standard atferden for EDDTableFromNcCFFiles å være i samsvar med andre datasett typer. Hvis du trenger arven automatisk subsetVariables Du kan aktivere dette. Den bedre løsningen vil være å legge til subsetVariables til definisjonen av datasett.
+Legacy-adferd var å generere undergruppevariabler kun for EDDTableFromNcCFFiles-datasett. Dette ble lagt til standard atferd for EDDTableFromNcCFFiles å være i samsvar med andre datasett typer. Hvis du trenger arven automatisk subsetVariables Du kan aktivere dette. Den bedre løsningen vil være å legge til subsetVariables til definisjonen av datasett.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
@@ -303,11 +303,11 @@ Legacy-adferd var å generere undergruppevariabler bare for EDDTableFromNcCFFile
 ###  **abonnement SystemActive** 
 
 Beskrivelse
-Aktiverer e-postabonnementsystemet for datasettoppdateringer.
+Aktiverer e-postabonnementssystemet for datasettoppdateringer.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
- |   **Livssyklus**   | Stabil | 
+ |   **Livssyklus**   | Stable | 
  |   **Gjeldende standard**   | sant | 
  |   **Langsiktige mål**   | sant | 
  |   **Historie**   | Lagt til i 1.14 | 
@@ -315,11 +315,11 @@ Aktiverer e-postabonnementsystemet for datasettoppdateringer.
 ###  **abonnentToRemoteErddapDataset** 
 
 Beskrivelse
-Tillater dette ERDDAP å abonnere på fjernkontrollen ERDDAP datasett for oppdateringer.
+Tillater dette ERDDAP eksempel å abonnere på fjernkontrollen ERDDAP datasett for oppdateringer.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
- |   **Livssyklus**   | Stabil | 
+ |   **Livssyklus**   | Stable | 
  |   **Gjeldende standard**   | sant | 
  |   **Langsiktige mål**   | sant | 
  |   **Historie**   | Lagt til i 1.70 | 
@@ -327,16 +327,16 @@ Tillater dette ERDDAP å abonnere på fjernkontrollen ERDDAP datasett for oppdat
 ###  **updateSubsRssOnFileChanges** 
 
 Beskrivelse
-Triggers abonnement og RSS Oppdaterer når underliggende filer endres. Den gamle oppførselen var bare å gjøre oppdateringer på datasett reload (som noen servere hadde så sjelden som ukentlig) ..
+Abonnement og RSS Oppdaterer når underliggende filer endres. Den gamle oppførselen var bare å gjøre oppdateringer på datasett reload (som noen servere hadde så sjelden som ukentlig) ..
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
- |   **Livssyklus**   | Stabil | 
+ |   **Livssyklus**   | Stable | 
  |   **Gjeldende standard**   | sant | 
  |   **Langsiktige mål**   | sant | 
  |   **Historie**   | Lagt til i 2.26 | 
 
-###  **Aktiver MqttBroker** 
+###  **aktiver MqttBroker** 
 
 Beskrivelse
 Starter en intern MQTT megler i programmet for å håndtere meldinger.
@@ -348,10 +348,10 @@ Starter en intern MQTT megler i programmet for å håndtere meldinger.
  |   **Langsiktige mål**   | Sett som ønsket | 
  |   **Historie**   | Lagt til i 2.29.0 | 
 
-###  **publisereMqttNotif** 
+###  **publiseringMqttNotif** 
 
 Beskrivelse
-Aktiverer publisering av meldinger (som endringer i datasett) til MQTT megleren.
+Aktiverer publisering av varslinger (som endringer i datasett) til MQTT megler.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
@@ -365,33 +365,45 @@ Aktiverer publisering av meldinger (som endringer i datasett) til MQTT megleren.
 ###  **brukHeadersFor Url** 
 
 Beskrivelse
-Tillater bruk av HTTP-hoder å bestemme forespørselens URL-detaljer (nyttig bak proxies) ..
+Tillater bruk av HTTP-overskrifter å bestemme forespørselens URL-detaljer (Nyttig bak proxies) ..
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
- |   **Livssyklus**   | Stabil | 
+ |   **Livssyklus**   | Stable | 
  |   **Gjeldende standard**   | sant | 
  |   **Langsiktige mål**   | sant | 
  |   **Historie**   | Standard endret til sant i 2.28.0, lagt til i 2.27.0 | 
 
-###  **Aktiver Cors** 
+###  **aktiver Cors** 
 
 Beskrivelse
-Aktiverer deling av ressurser i kryssorigo (CORS) overskrifter på HTTP-svar.
+Aktiverer deling av ressurser på krysset (CORS) overskrifter på HTTP-svar.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
- |   **Livssyklus**   | Stabil | 
+ |   **Livssyklus**   | Stable | 
  |   **Gjeldende standard**   | falsk | 
  |   **Langsiktige mål**   | Sett som ønsket | 
  |   **Historie**   | Lagt til i 2.26 | 
+
+###  **bruk422ForNoDataStatusCode** 
+
+Beskrivelse
+Svar 422 Ubearbeidbart innhold i stedet for 404 når en forespørsel navnger et ekte datasett, men samsvarer ikke med data, for eksempel når en tidsbegrensning utelukker hver rad. En klient kan ikke fortelle standard 404 bortsett fra et datasett som ikke eksisterer, og proxies som forbyr klienter etter gjentatte 404s kan behandle vanlige tomme spørringer som skanning. Opphold i 4xx-serien holder `heise_for_status () ` og tilsvarende kontroller i andre kunder avfyres. Et datasett som egentlig ikke er det fortsatt svar 404 uansett.
+
+ | Eiendom | Detaljer | 
+ | ---- | ---- | 
+ |   **Livssyklus**   | Stable | 
+ |   **Gjeldende standard**   | falsk | 
+ |   **Langsiktige mål**   | Sett som ønsket | 
+ |   **Historie**   | Lagt til i 2.32.0 | 
 
 ##  **🔍 Søk** 
 
 ###  **brukLuceneSearchEngine** 
 
 Beskrivelse
-Bytter den interne søkemotoren til å bruke Apache Lucene.
+Bytter den interne søkemotoren for å bruke Apache Lucene.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
@@ -409,19 +421,19 @@ Aktiverer browser Filer" nettleservisning for datasett som støtter det.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
- |   **Livssyklus**   | Stabil | 
+ |   **Livssyklus**   | Stable | 
  |   **Gjeldende standard**   | sant | 
  |   **Langsiktige mål**   | sant | 
  |   **Historie**   | Lagt til i 1.58 | 
 
-###  **konvertereActive** 
+###  **omformereActive** 
 
 Beskrivelse
 Aktiverer konverteringsverktøy i UI.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
- |   **Livssyklus**   | Stabil | 
+ |   **Livssyklus**   | Stable | 
  |   **Gjeldende standard**   | sant | 
  |   **Langsiktige mål**   | sant | 
  |   **Historie**   | Lagt til i 1.44 | 
@@ -433,7 +445,7 @@ Aktiverer lysbildesorteringen.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
- |   **Livssyklus**   | Stabil | 
+ |   **Livssyklus**   | Stable | 
  |   **Gjeldende standard**   | sant | 
  |   **Langsiktige mål**   | sant | 
  |   **Historie**   | Lagt til i 1.44 | 
@@ -441,23 +453,23 @@ Aktiverer lysbildesorteringen.
 ###  **dataProviderFormActive** 
 
 Beskrivelse
-Aktiverer skjemaet som gjør det mulig å skrive inn metadata.
+Aktiverer skjemaet som gjør det mulig for dataleverandører å skrive inn metadata.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
- |   **Livssyklus**   | Stabil | 
+ |   **Livssyklus**   | Stable | 
  |   **Gjeldende standard**   | sant | 
  |   **Langsiktige mål**   | sant | 
  |   **Historie**   | Legacy | 
 
-###  **outOfDateDatasett** 
+###  **outOfDateDatasettActive** 
 
 Beskrivelse
 Aktiverer rapportering av utdaterte datasett.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
- |   **Livssyklus**   | Stabil | 
+ |   **Livssyklus**   | Stable | 
  |   **Gjeldende standard**   | sant | 
  |   **Langsiktige mål**   | sant | 
  |   **Historie**   | Lagt til i 1.82 | 
@@ -469,7 +481,7 @@ Aktiverer webkarttjenesten ( WMS ) grensesnitt.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
- |   **Livssyklus**   | Stabil | 
+ |   **Livssyklus**   | Stable | 
  |   **Gjeldende standard**   | sant | 
  |   **Langsiktige mål**   | sant | 
  |   **Historie**   | Lagt til i 1.44 | 
@@ -477,11 +489,11 @@ Aktiverer webkarttjenesten ( WMS ) grensesnitt.
 ###  **wmsClientActive** 
 
 Beskrivelse
-Aktiverer den interne WMS kundefunksjoner.
+Aktiverer det interne WMS Kundefunksjoner.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
- |   **Livssyklus**   | Stabil | 
+ |   **Livssyklus**   | Stable | 
  |   **Gjeldende standard**   | sant | 
  |   **Langsiktige mål**   | sant | 
  |   **Historie**   | Legacy | 
@@ -494,18 +506,18 @@ Aktiverer RESTful grensesnitt for Geospatial Services. Ikke fullt implementert.
  | Eiendom | Detaljer | 
  | ---- | ---- | 
  |   **Livssyklus**   | Under konstruksjon | 
- |   **Gjeldende standard**   | falsk (Hardkodet)   | 
+ |   **Gjeldende standard**   | falsk (Hardcoded)   | 
  |   **Langsiktige mål**   | sant | 
 
 ###  **wcsActive** 
 
 Beskrivelse
-Aktiverer webdekningstjenesten ( WCS ) grensesnitt. Ikke fullt implementert.
+Aktiverer nettdekningstjenesten ( WCS ) grensesnitt. Ikke fullt implementert.
 
  | Eiendom | Detaljer | 
  | ---- | ---- | 
  |   **Livssyklus**   | Under konstruksjon | 
- |   **Gjeldende standard**   | falsk (Hardkodet)   | 
+ |   **Gjeldende standard**   | falsk (Hardcoded)   | 
  |   **Langsiktige mål**   | sant | 
 
 ###  **sosActive** 
@@ -516,5 +528,5 @@ Aktiverer sensorobservasjonstjenesten ( SOS ) grensesnitt.
  | Eiendom | Detaljer | 
  | ---- | ---- | 
  |   **Livssyklus**   | Under konstruksjon | 
- |   **Gjeldende standard**   | falsk (Hardkodet)   | 
+ |   **Gjeldende standard**   | falsk (Hardcoded)   | 
  |   **Langsiktige mål**   | sant | 

@@ -357,9 +357,9 @@ Det är en bra idé att verifiera att resultatet är välformat XML genom att kl
      
 ### Installera erddap. krigsfil{#install-the-erddapwar-file} 
 
-4. På Linux, Mac och Windows, __download [Erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war) __ in `Tomcat/webapps` Från:
+4. På Linux, Mac och Windows, __download [Erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.4/ERDDAP-2.31.4.war) __ in `Tomcat/webapps` Från:
 
-__Version 2.31.1, 719,561,982 byte, MD5=2F6D2B2992B3233CB918B80629A09853, daterad 2026-09-03___
+__Version 2.31.4, 718.218.131 byte, MD5=9DFBF6B6FA58F6A29254E11C5BFB146E, daterad 2026-12-06___
 
 Krigsfilen är stor eftersom den innehåller högupplöst kustlinje, gräns och höjddata som behövs för att skapa kartor.
 
@@ -377,6 +377,7 @@ Vissa tidigare versioner finns också tillgängliga.
    *  [2.28.1](https://github.com/ERDDAP/erddap/releases/download/v2.28.1/erddap.war)   (622,676,238 byte, MD5=48b4226045f950c8a8d69ef9521b9bc9, daterad 2025-09-05) 
    *  [2.29.0](https://github.com/ERDDAP/erddap/releases/download/v2.29.0/erddap.war)   (706 788,135 byte, MD5=A5ED0DCC8D46CA27640FFEB8CE4A8560, daterad 2025-12-15) 
    *  [2.30.0](https://github.com/ERDDAP/erddap/releases/download/v2.30.0/ERDDAP-2.30.0.war)   (706 939 121 byte, MD5=CDC4B3D82A20B33A6623B85312F6DC21, daterad 2026-04-06) 
+   *  [2.31.1](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war)   (719,561,982 byte, MD5=2F6D2B2992B3233CB918B80629A09853, daterad 2026-09-03) 
 
 ### Konfigurera proxy (Utplaceringsspecifik)  {#proxy} 
 

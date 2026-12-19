@@ -38,10 +38,10 @@ spec:
 Utplaceringsmanifestet hanterar ERDDAP™ Pod själv. Vi rekommenderar att du använder den officiella erddap/erddap Docker-bilden med långsiktigt stöd.
 
 :::info info info
-i maj 2026, [v2.30.0](https://github.com/erddap/erddap/pkgs/container/erddap/779906687?tag=v2.30.0) var den senaste versionen. Det är klokt att omplacera ibland för att hålla jämna steg med säkerhetsproblem.
+från november 2026, [v2.31.3](https://github.com/erddap/erddap/pkgs/container/erddap) var den senaste versionen. Det är klokt att omplacera ibland för att hålla jämna steg med säkerhetsproblem.
 :::
 
-I denna konfiguration injicerar vi viktiga miljövariabler för att hantera tidszoninställningar, se till att Tomcat har rätt läs- / skrivbehörigheter för lagringsvolymen och berätta ERDDAP™ Hur man korrekt dirigerar webbadresser när man sitter bakom en Kubernetes Ingress Vi monterar också PVC till `/erddapData`   (Default `bigParentDirectory` ) att injicera datasets.xml och setup.xml in `/usr/local/tomcat/content/erddap` .
+I denna konfiguration injicerar vi viktiga miljövariabler för att hantera tidszoninställningar, se till att Tomcat har rätt läs- / skrivbehörigheter för lagringsvolymen och berätta ERDDAP™ Hur man korrekt dirigerar webbadresser när man sitter bakom en Kubernetes Ingress Vi monterar också PVC till `/erddapData`   (Default `bigParentDirectory` ) . Sedan v2.31 körs bildinmatningspunkten `Chown -R` på `/usr/local/tomcat/content/erddap` och utgångar på misslyckande, så läs-bara ConfigMaps ( `setup.xml` , ` datasets.xml ` ) kan inte monteras där direkt. Istället en `copy-config` Init container monterar ConfigMaps under `/erddap-config` och kopierar båda filerna i `innehåll/erddap` volym före ERDDAP containern börjar.
 
 Skapa en fil som heter `Utplacering.yaml` Från:
 
@@ -60,9 +60,26 @@ spec:
       labels:
         app: erddap
     spec:
+      initContainers:
+      - name: copy-config
+        image: ghcr.io/erddap/erddap:v2.31.3
+        command:
+          - /bin/sh
+          - -c
+          - cp /erddap-config/setup/setup.xml /erddap-config/datasets/datasets.xml /usr/local/tomcat/content/erddap/
+        volumeMounts:
+        - name: erddap-storage
+          mountPath: /usr/local/tomcat/content/erddap
+          subPath: config
+        - name: setup-xml
+          mountPath: /erddap-config/setup
+          readOnly: true
+        - name: datasets-xml
+          mountPath: /erddap-config/datasets
+          readOnly: true
       containers:
       - name: erddap
-        image: ghcr.io/erddap/erddap:v2.30.0
+        image: ghcr.io/erddap/erddap:v2.31.3
         imagePullPolicy: "Always"
         ports:
         - name: http
@@ -120,6 +137,12 @@ spec:
       - name: erddap-storage
         persistentVolumeClaim:
           claimName: erddap-pvc
+      - name: setup-xml
+        configMap: 
+          name: setup-xml
+      - name: datasets-xml
+        configMap:
+          name: datasets-xml
 ```
 -  **TZ** Från: Anger tidszonen för Tomcat-servern och ERDDAP™ loggar.
 

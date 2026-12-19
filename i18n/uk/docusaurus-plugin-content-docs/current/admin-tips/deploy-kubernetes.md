@@ -38,10 +38,10 @@ spec:
 Розгортання проявляється в управлінні ERDDAP™ сам под. Ми рекомендуємо використовувати офіційне зображення erddap/erddap Docker з довгостроковою підтримкою.
 
 :::Контакти
-Станом на 2026 травня, [в2.30.0](https://github.com/erddap/erddap/pkgs/container/erddap/779906687?tag=v2.30.0) була остання версія. Звісно, що для забезпечення безпеки є можливість повторно реєструватися.
+Станом на 2026 листопада, [в2.31.3](https://github.com/erddap/erddap/pkgs/container/erddap) була остання версія. Звісно, що для забезпечення безпеки є можливість повторно реєструватися.
 :::
 
-У цій конфігурації ми вводили змінні середовища для обробки параметрів часового поясу, переконайтеся, що Tomcat має правильний дозвіл на читання/запису для обсягу зберігання, і розповісти ERDDAP™ Як правильно маршрутувати URL-адреси, коли сидять за допомогою Kubernetes Ingress. Ми також монтуємо ПВХ до `КСНУМКС`   (За замовчуванням `bigParentПублічний` ) вводити datasets.xml JavaScript licenses API Веб-сайт `/usr/local/tomcat/content/erddap` й
+У цій конфігурації ми вводили змінні середовища для обробки параметрів часового поясу, переконайтеся, що Tomcat має правильний дозвіл на читання/запису для обсягу зберігання, і розповісти ERDDAP™ Як правильно маршрутувати URL-адреси, коли сидять за допомогою Kubernetes Ingress. Ми також монтуємо ПВХ до `КСНУМКС`   (За замовчуванням `bigParentПублічний` ) й З v2.31 точки запису зображення `халати -R` на `/usr/local/tomcat/content/erddap` і виходи з ладу, тому чит-only ConfigMaps ( `Налаштування.xml` й ` datasets.xml ` ) не можна встановлювати безпосередньо. замість, `Статус на сервери` init контейнер mounts Конфігмапи під `КСНУМКС` і копіювати обидва файли у файли `JavaScript licenses API Веб-сайт` об'єм до ERDDAP контейнер починається.
 
 Створити файл `Розгортання.yaml` :
 
@@ -60,9 +60,26 @@ spec:
       labels:
         app: erddap
     spec:
+      initContainers:
+      - name: copy-config
+        image: ghcr.io/erddap/erddap:v2.31.3
+        command:
+          - /bin/sh
+          - -c
+          - cp /erddap-config/setup/setup.xml /erddap-config/datasets/datasets.xml /usr/local/tomcat/content/erddap/
+        volumeMounts:
+        - name: erddap-storage
+          mountPath: /usr/local/tomcat/content/erddap
+          subPath: config
+        - name: setup-xml
+          mountPath: /erddap-config/setup
+          readOnly: true
+        - name: datasets-xml
+          mountPath: /erddap-config/datasets
+          readOnly: true
       containers:
       - name: erddap
-        image: ghcr.io/erddap/erddap:v2.30.0
+        image: ghcr.io/erddap/erddap:v2.31.3
         imagePullPolicy: "Always"
         ports:
         - name: http
@@ -120,6 +137,12 @@ spec:
       - name: erddap-storage
         persistentVolumeClaim:
           claimName: erddap-pvc
+      - name: setup-xml
+        configMap: 
+          name: setup-xml
+      - name: datasets-xml
+        configMap:
+          name: datasets-xml
 ```
 -  **ТЗ** : Налаштовує часовий пояс для сервера Tomcat та ERDDAP™ Увійти
 

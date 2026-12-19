@@ -1,520 +1,532 @@
-# Ominaisuusliput
+# Lippujen ominaisuudet
 
-Tällä sivulla dokumentoidaan järjestelmän asetusliput. Nämä liput kontrolloivat erilaisia ominaisuuksia, kokeellisia ominaisuuksia ja perinteistä käyttäytymistä.
+Tällä sivulla dokumentoidaan järjestelmässä käytettävissä olevat konfiguraatioliput. Nämä liput hallitsevat erilaisia ominaisuuksia, kokeellisia kykyjä ja perintökäyttäytymistä.
 
-##  **Lippu Lifecycle Legend** 
+##  **Lipun elinkaaren legenda** 
 
-*  **Vakaa:** Suunniteltu pitkän aikavälin lippuja, jotta ylläpitäjät voivat muuttaa toimintoja. Turvallinen tuotannolle.
-*  **Testaus:** Ominaisuudet, jotka ovat valmiita testattavaksi. Nämä joko valmistuvat "stabiiliksi" tai asetetaan lopulta niiden tavoitearvoon ja poistetaan lippu.
-*  **Rakennuksessa:** Tällä hetkellä koodattu vääräksi koodissa riippumatta konfiguraatiosta. Ominaisuus ei ole vielä valmis käyttöön.
+*  **Vakaa:** Pitkän aikavälin lippuja, joiden avulla järjestelmänvalvojat voivat muuttaa toiminnallisuutta. Turvallinen tuotantoon.
+*  **Testaus:** Ominaisuudet, jotka ovat valmiita testaamiseen. Nämä joko valmistuvat "Stable" tai lopulta asetetaan niiden tavoitearvo ja poistaa lippu.
+*  **Rakentamisen alla:** Tällä hetkellä koodissa on väärennetty, koodauksesta riippumatta. Ominaisuus ei ole vielä valmis käytettäväksi.
 
-##  **... Optimointi testauksessa** 
+##  **&gt; Optimointi testeissä** 
 
-Nämä ovat todennäköisesti tulevaisuudessa poistettavat liput.
+Nämä liput todennäköisesti poistetaan tulevaisuudessa.
 
-###  **kosketaThradeVain silloin, kun** 
+###  **Kosketa vain kun kohteet** 
 
-Tavaran kuvaus
-Optimointilippu. Jos se on totta, kosketuslanka toimii vain silloin, kun on asioita käsiteltävänä.
+Kuvaus
+optimointilippu. Jos on totta, kosketuslanka kulkee vain silloin, kun on asioita, joita käsitellään.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Testaus | 
- |   **Oletus**   | tosi | 
- |   **Pitkän aikavälin tavoite**   | tosi | 
- |   **Historia**   | Lisätty 2.29.0 | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | Testaus | 
+ |   **Nykyinen oletus**   | Todellista | 
+ |   **Pitkän aikavälin tavoite**   | Todellista | 
+ |   **Historian historia**   | Lisätty 2.29.0 | 
 
-###  **tehtäväCacheClear** 
+###  **Tehtävä: Clear** 
 
-Tavaran kuvaus
-Mahdollistaa taustatehtävän, joka poistaa vanhentuneet kohteet välimuistista.
+Kuvaus
+Mahdollistaa taustatehtävän, joka puhdistaa päättyneet kohteet välimuistista.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Vakaa | 
- |   **Oletus**   | tosi | 
- |   **Pitkän aikavälin tavoite**   | tosi | 
- |   **Historia**   | Lisätty 2.27,0 | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | vakaa | 
+ |   **Nykyinen oletus**   | Todellista | 
+ |   **Pitkän aikavälin tavoite**   | Todellista | 
+ |   **Historian historia**   | Lisätty 2.27.0 | 
 
-###  **ncHeaderMakeFile** 
+###  **ncheaderMakeFile** 
 
-Tavaran kuvaus
-Jos totta palvelin luo koko nc-tiedoston ennen kuin luot ncheaderin tuloksen. Uusi (parempi) Käyttäydy, kun väärä on suoraan luoda Ncheader tulos.
+Kuvaus
+Jos totta, palvelin tuottaa koko nc-tiedoston ennen ncheader-tuloksen luomista. Uusi (Mieluiten) Käyttäytyminen, kun valhe on suoranainen tulos.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Testaus | 
- |   **Oletus**   | väärä | 
- |   **Pitkän aikavälin tavoite**   | väärä | 
- |   **Historia**   | Lisätty 2.29.0 | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | Testaus | 
+ |   **Nykyinen oletus**   | Väärin väärä | 
+ |   **Pitkän aikavälin tavoite**   | Väärin väärä | 
+ |   **Historian historia**   | Lisätty 2.29.0 | 
 
-###  **useEdddReflection** 
+###  **Käyttövalmius** 
 
-Tavaran kuvaus
-Mahdollistaa Java EDD:n instantiointi ( ERDDAP Dataset) kurssit.
+Kuvaus
+mahdollistaa käytön Java Instantiate EDD ( ERDDAP Dataa) luokkia.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Testaus | 
- |   **Oletus**   | tosi | 
- |   **Pitkän aikavälin tavoite**   | tosi | 
- |   **Historia**   | Oletus muuttunut todeksi kohdassa 2.28.0, lisätty kohtaan 2.25 | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | Testaus | 
+ |   **Nykyinen oletus**   | Todellista | 
+ |   **Pitkän aikavälin tavoite**   | Todellista | 
+ |   **Historian historia**   | Oletus muuttui todeksi 2.28.0, lisätty 2,25 | 
 
-###  **taustaCreateSubsetTables** 
+###  **Taustaluominen subsettables** 
 
-Tavaran kuvaus
-Sallii osajoukkotaulukot luodaan taustakierteitä parantaa tietoaineistojen latausaika.
+Kuvaus
+Alijoukkotaulukot voidaan luoda taustasäikeissä, jotta voidaan parantaa tietoaineistojen latausaikaa.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Testaus | 
- |   **Oletus**   | tosi | 
- |   **Pitkän aikavälin tavoite**   | tosi | 
- |   **Historia**   | Lisätty 2.29.0 | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | Testaus | 
+ |   **Nykyinen oletus**   | Todellista | 
+ |   **Pitkän aikavälin tavoite**   | Todellista | 
+ |   **Historian historia**   | Lisätty 2.29.0 | 
 
-###  **useNcMetadataForFileTable** 
+###  **NcMetadataForFileTable (käytetty)** 
 
-Tavaran kuvaus
-Käyttö NetCDF metadataa tiedostotaulukosta. Erityisesti jos nc-tiedosto sisältää kunkin muuttujan todellisen_vaihteluvälin, tiedoston lataus voi ohittaa koko tiedoston lukemisen.
+Kuvaus
+käyttää NetCDF Metadata populoida tiedostotaulukon näkymä. Erityisesti jos nc-tiedosto sisältää todellisen_range-arvon jokaiselle muuttujalle, tietojen lataaminen voi ohittaa koko tiedoston lukemisen.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Vakaa | 
- |   **Oletus**   | tosi | 
- |   **Pitkän aikavälin tavoite**   | tosi | 
- |   **Historia**   | Lisätty 2.29.0 | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | vakaa | 
+ |   **Nykyinen oletus**   | Todellista | 
+ |   **Pitkän aikavälin tavoite**   | Todellista | 
+ |   **Historian historia**   | Lisätty 2.29.0 | 
 
-##  **Järjestelmä & ydin käyttäytyminen** 
+##  **Järjestelmä ja ydinkäyttäytyminen** 
 
-###  **sähköposti Aktiivinen** 
+###  **Sähköposti Aktiivinen** 
 
-Tavaran kuvaus
-Valvoo, yrittääkö järjestelmä lähettää oikeita sähköposteja (Esimerkiksi tilauspäivityksiä tai virheraportteja varten) SMTP-palvelimen kautta.
+Kuvaus
+Järjestelmä yrittää lähettää todellisia sähköposteja (esimerkiksi tilauspäivitysten tai virheilmoitusten osalta) SMTP-palvelimen kautta.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Vakaa | 
- |   **Oletus**   | väärä | 
- |   **Pitkän aikavälin tavoite**   | tosi (Riippuu admin config)   | 
- |   **Historia**   | Perintö | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | vakaa | 
+ |   **Nykyinen oletus**   | Väärin väärä | 
+ |   **Pitkän aikavälin tavoite**   | Todellista (Admin Config)   | 
+ |   **Historian historia**   | Legacy | 
 
-:: info Logic
-Tämä lippu lasketaan dynaamisesti käynnistettäessä. Se on virheellinen, ellei kaikki vaaditut SMTP-tiedot (isäntä, portti, käyttäjä, salasana, osoitteesta) ovat tiukasti toimitetaan setup.xml.
-:
+:::Info Logiikka
+Lippu lasketaan dynaamisesti käynnistysvaiheessa. Epäonnistuu, ellei kaikki tarvittavat SMTP-tunnukset (isäntä, portti, käyttäjä, salasana, osoitteesta) Se on tiukasti määritelty asennus.xml.
+:::
 
-###  **näytäLoadErrorsOnStatusPage** 
+###  **Näyttelijät:LoadErrorsOnStatusPage** 
 
-Tavaran kuvaus
-Määrittää, jos yksityiskohtaiset tiedostojen kuormitusvirheet näkyvät julkisesti tila sivulla.
+Kuvaus
+Määrittää, näkyvätkö yksityiskohtaiset tiedonsiirtovirheet julkisesti statussivulla.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Vakaa | 
- |   **Oletus**   | tosi | 
- |   **Pitkän aikavälin tavoite**   | Aseta haluamallasi tavalla | 
- |   **Historia**   | Lisätty 2.25 | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | vakaa | 
+ |   **Nykyinen oletus**   | Todellista | 
+ |   **Pitkän aikavälin tavoite**   | kuin haluttu | 
+ |   **Historian historia**   | Lisätty 2.25 | 
 
-###  **OletusAccessibleViaFiles** 
+###  **Epäonnistumismahdollisuus** 
 
-Tavaran kuvaus
-Asettaa oletuskäyttäytymisen siitä, voidaanko tiedoston taustalla olevia tiedostoja käyttää tiedostopalvelussa.
+Kuvaus
+Aseta oletuskäyttäytyminen siitä, voidaanko tietoaineiston taustalla olevia tiedostoja käyttää tiedostopalvelussa.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Vakaa | 
- |   **Oletus**   | väärä | 
- |   **Pitkän aikavälin tavoite**   | väärä | 
- |   **Historia**   | Lisätty kohtaan 2.10 | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | vakaa | 
+ |   **Nykyinen oletus**   | Väärin väärä | 
+ |   **Pitkän aikavälin tavoite**   | Väärin väärä | 
+ |   **Historian historia**   | Lisätty 2.10 | 
 
-##  **** 
+##  **&gt; Datasetit** 
 
-###  **pikakäynnistys** 
+###  **Nopea käynnistys** 
 
-Tavaran kuvaus
-Jos käytössä, järjestelmä yrittää käynnistyä nopeammin ohittamalla tiettyjä syvä validointi tarkastuksia tietokokonaisuuksia alustamisen aikana.
+Kuvaus
+Järjestelmä pyrkii käynnistymään nopeammin ohittamalla tiettyjä perusteellisia validointitarkastuksia tietoaineistoissa aloittamisen aikana.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Vakaa | 
- |   **Oletus**   | tosi | 
- |   **Pitkän aikavälin tavoite**   | tosi | 
- |   **Historia**   | Lisätty 1,38 | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | vakaa | 
+ |   **Nykyinen oletus**   | Todellista | 
+ |   **Pitkän aikavälin tavoite**   | Todellista | 
+ |   **Historian historia**   | Lisätty 1.38 | 
 
-###  **Ota EnvParsing käyttöön** 
+###  **mahdollistaa** 
 
-Tavaran kuvaus
-Mahdollistaa käsittelyn datasets.xml tiedosto, jolla [StringSubstitutor](https://commons.apache.org/proper/commons-text/apidocs/org/apache/commons/text/StringSubstitutor.html) . Tällä on monia käyttötarkoituksia, kuten yksityisten arvojen asettaminen (kuten salasanat) ympäristömuuttujien käyttö.
+Kuvaus
+Mahdollistaa käsittelyn datasets.xml tiedoston kanssa [StringSubstitutor](https://commons.apache.org/proper/commons-text/apidocs/org/apache/commons/text/StringSubstitutor.html) . Sillä on monia käyttötarkoituksia, kuten yksityisten arvojen asettaminen. (kuin salasanat) ympäristömuuttujat.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Vakaa | 
- |   **Oletus**   | tosi | 
- |   **Pitkän aikavälin tavoite**   | Aseta haluamallasi tavalla | 
- |   **Historia**   | Lisätty 2.29.0 | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | vakaa | 
+ |   **Nykyinen oletus**   | Todellista | 
+ |   **Pitkän aikavälin tavoite**   | kuin haluttu | 
+ |   **Historian historia**   | Lisätty 2.29.0 | 
 
-###  **käytäSaxParseria** 
+###  **Käyttäjä:SaxParser** 
 
-Tavaran kuvaus
-Vaihda sisäinen XML jäsennys moottori käyttää SAX (Yksinkertainen XML- sovellusliittymä) -Ei DOM-järjestäjää. Tämä mahdollistaa joitakin uusia kehittyneitä ominaisuuksia kuten XInclude, ja [mukautetut näytön ominaisuudet](https://erddap.github.io/docs/server-admin/display-info?_highlight=usesaxparser#usage-instructions) .
+Kuvaus
+Siirrä sisäistä XML-suojausmoottoria SAX:n käyttöön (Yksinkertainen XML) Sarjan sijaan. Tämä mahdollistaa joitakin kehittyneitä ominaisuuksia, kuten Xinclude. [Mukautetut näytön ominaisuudet](https://erddap.github.io/docs/server-admin/display-info?_highlight=usesaxparser#usage-instructions) .
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Testaus | 
- |   **Oletus**   | väärä | 
- |   **Pitkän aikavälin tavoite**   | tosi | 
- |   **Historia**   | Lisätty 2.25 | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | Testaus | 
+ |   **Nykyinen oletus**   | Väärin väärä | 
+ |   **Pitkän aikavälin tavoite**   | Todellista | 
+ |   **Historian historia**   | Lisätty 2.25 | 
 
-###  **luetteloPrivateDatasets** 
+###  **PrivateDatasets** 
 
-Tavaran kuvaus
-Määrittää onko yksityinen tietoaineisto (jotka edellyttävät todentamista) esitetään päätietoluettelossa.
+Kuvaus
+määrittää, onko yksityiset tietoaineistot (jotka vaativat todentamista) näkyy päätietojen luettelossa.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Vakaa | 
- |   **Oletus**   | väärä | 
- |   **Pitkän aikavälin tavoite**   | väärä | 
- |   **Historia**   | Lisätään 1.20 kohtaan. | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | vakaa | 
+ |   **Nykyinen oletus**   | Väärin väärä | 
+ |   **Pitkän aikavälin tavoite**   | Väärin väärä | 
+ |   **Historian historia**   | Lisätty 1.20 | 
 
-###  **poliittiset rajatAktiivinen** 
+###  **Poliittiset rajat** 
 
-Tavaran kuvaus
-Valvoo, voidaanko kartalle piirtää poliittisia rajoja.
+Kuvaus
+Poliittiset rajat voidaan määritellä kartoilla.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Vakaa | 
- |   **Oletus**   | tosi | 
- |   **Pitkän aikavälin tavoite**   | tosi | 
- |   **Historia**   | Lisätty 1,80 | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | vakaa | 
+ |   **Nykyinen oletus**   | Todellista | 
+ |   **Pitkän aikavälin tavoite**   | Todellista | 
+ |   **Historian historia**   | Lisätty 1.80 | 
 
-###  **VoimaSynchronousLoading** 
+###  **SynchronousLoading** 
 
-Tavaran kuvaus
-Kuormitustietokokonaisuudet synkronoitu eikä lykätty taustakuormitus.
+Kuvaus
+Load datasets synkroninen sijaan lykätty tausta lataus.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Vakaa | 
- |   **Oletus**   | väärä | 
- |   **Pitkän aikavälin tavoite**   | väärä | 
- |   **Historia**   | Lisätty 2.30 | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | vakaa | 
+ |   **Nykyinen oletus**   | Väärin väärä | 
+ |   **Pitkän aikavälin tavoite**   | Väärin väärä | 
+ |   **Historian historia**   | Lisätty 2.30 | 
 
-##  **Metatiedot ja standardit** 
+##  **Metadata & Standards** 
 
-###  **fgdcActive** 
+###  **fgdaktiivista** 
 
-Tavaran kuvaus
-Luo ja palvelee FGDC:tä (Federal Geographic Datakomitea) metadata.
+Kuvaus
+Sukupolvet ja FGDC (liittovaltion maantieteellinen Datakomitea) metadataa.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Vakaa | 
- |   **Oletus**   | tosi | 
- |   **Pitkän aikavälin tavoite**   | tosi | 
- |   **Historia**   | Lisätty 1,38 | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | vakaa | 
+ |   **Nykyinen oletus**   | Todellista | 
+ |   **Pitkän aikavälin tavoite**   | Todellista | 
+ |   **Historian historia**   | Lisätty 1.38 | 
 
-###  **iso19115 Aktiivinen** 
+###  **Isoäiti 115 Aktiivinen** 
 
-Tavaran kuvaus
-Luo ja palvelee ISO 19115 metatietoja.
+Kuvaus
+Käytössä on ISO 19115 metadata.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Vakaa | 
- |   **Oletus**   | tosi | 
- |   **Pitkän aikavälin tavoite**   | tosi | 
- |   **Historia**   | Lisätty 1,38 | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | vakaa | 
+ |   **Nykyinen oletus**   | Todellista | 
+ |   **Pitkän aikavälin tavoite**   | Todellista | 
+ |   **Historian historia**   | Lisätty 1.38 | 
 
-###  **useSisISO19115** 
+###  **Käyttöjärjestelmä 19115** 
 
-Tavaran kuvaus
-Käyttää Apache SIS -kirjastoa ISO 19115 -metadatan tuottamiseen aiemman generaattorin sijaan. Jos tämä on päällä ja käyttääSisISO19139 ei ole päällä, oletus IOS 19115 metadata on ISO 19115_3_2016-muodossa. Jos tämä on väärä oletusmuoto on perintöä muutettu ISO19115_2 muodossa.
+Kuvaus
+Apache SIS -kirjastolla luodaan ISO 19115 -metadata perintögeneraattorin sijaan. Jos tämä on käytössä ja ei ole SisISO19139, oletusarvoinen IOS 19115 -metadata on ISO19115_3_2016 -muodossa. Jos tämä on virheellistä, oletusmuoto on muutettu ISO19115_2 -muodossa.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Testaus | 
- |   **Oletus**   | väärä | 
- |   **Pitkän aikavälin tavoite**   | tosi | 
- |   **Historia**   | Lisätty 2.26 | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | Testaus | 
+ |   **Nykyinen oletus**   | Väärin väärä | 
+ |   **Pitkän aikavälin tavoite**   | Todellista | 
+ |   **Historian historia**   | Lisätty 2.26 | 
 
-###  **useSisISO19139** 
+###  **Käyttöjärjestelmä 19139** 
 
-Tavaran kuvaus
-Käyttää Apache SIS-kirjastoa ISO19139_2007 -metatiedon tuottamiseen.
+Kuvaus
+Apache SIS -kirjastolla luodaan ISO19139_2007-metadata.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Testaus | 
- |   **Oletus**   | väärä | 
- |   **Pitkän aikavälin tavoite**   | väärä | 
- |   **Historia**   | Lisätty 2.29.0 | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | Testaus | 
+ |   **Nykyinen oletus**   | Väärin väärä | 
+ |   **Pitkän aikavälin tavoite**   | Väärin väärä | 
+ |   **Historian historia**   | Lisätty 2.29.0 | 
 
-###  **jsonldActive** 
+###  **jsonldactive** 
 
-Tavaran kuvaus
-Luo ja palvelee JSON-LD:ää (Linkit) metadata.
+Kuvaus
+Sukupolvet ja palvelut JSON-LD (Liittyvät tiedot) metadataa.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Vakaa | 
- |   **Oletus**   | tosi | 
- |   **Pitkän aikavälin tavoite**   | tosi | 
- |   **Historia**   | Perintö | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | vakaa | 
+ |   **Nykyinen oletus**   | Todellista | 
+ |   **Pitkän aikavälin tavoite**   | Todellista | 
+ |   **Historian historia**   | Legacy | 
 
-###  **createCroissantSchema** 
+###  **CroissantSchema** 
 
-Tavaran kuvaus
-Luo "Croissant" metadata skeema oletuksena skeema koneen oppimisen valmius.
+Kuvaus
+"Croissant" metadata schema on koneoppimisen valmiuden oletuskohta.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Testaus | 
- |   **Oletus**   | tosi | 
- |   **Pitkän aikavälin tavoite**   | tosi | 
- |   **Historia**   | Lisätty 2.28.0 | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | Testaus | 
+ |   **Nykyinen oletus**   | Todellista | 
+ |   **Pitkän aikavälin tavoite**   | Todellista | 
+ |   **Historian historia**   | Lisätty 2.28.0 | 
 
-###  **muuttujatHaveIoos-luokka** 
+###  **MuuttujiaMustHaveIoosCategory** 
 
-Tavaran kuvaus
-Voimat, että muuttujat on oltava IOOS luokka ominaisuus.
+Kuvaus
+Muuttujilla on oltava IOOS-luokitus.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Vakaa | 
- |   **Oletus**   | tosi | 
- |   **Pitkän aikavälin tavoite**   | Aseta haluamallasi tavalla | 
- |   **Historia**   | Perintö | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | vakaa | 
+ |   **Nykyinen oletus**   | Todellista | 
+ |   **Pitkän aikavälin tavoite**   | kuin haluttu | 
+ |   **Historian historia**   | Legacy | 
 
-###  **includeNcCFSubsetVarataan** 
+###  **Sisältää NCFSubsetVariables** 
 
-Tavaran kuvaus
-Legacy käyttäytyminen oli luoda subset muuttujia vain EDDtableFromNcCFFles tietoaineistot. Tämä lisättiin oletuksena käyttäytyminen EDDtableFromNcCFFles olla yhdenmukainen muiden tiedostotyyppien. Jos tarvitset perinnön automaattinen subsetVariables Voit sallia tämän. Parempi ratkaisu olisi lisätä subsetVariables tietokokonaisuuden määritelmään.
+Kuvaus
+Legacy-käyttäytymisenä oli tuottaa subset-muuttujat vain EDDTableFromNcFiles-tiedostoille. Tämä lisättiin oletusarvoisesti EDDTableFromNcCFiles-käyttäytymiseen muiden aineistotyyppien kanssa. Jos tarvitset automaattista perintöä subsetVariables Voit ottaa tämän käyttöön. Paras ratkaisu olisi lisätä subsetVariables aineiston määritelmään.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Testaus | 
- |   **Oletus**   | väärä | 
- |   **Pitkän aikavälin tavoite**   | väärä | 
- |   **Historia**   | Lisätty 2.26 | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | Testaus | 
+ |   **Nykyinen oletus**   | Väärin väärä | 
+ |   **Pitkän aikavälin tavoite**   | Väärin väärä | 
+ |   **Historian historia**   | Lisätty 2.26 | 
 
-##  **Tilaukset ja ilmoitukset** 
+##  **• Tilaukset ja ilmoitukset** 
 
-###  **TilausSystemActive** 
+###  **Järjestelmäaktiivinen** 
 
-Tavaran kuvaus
-Mahdollistaa sähköpostin tilausjärjestelmän tiedostojen päivityksiä varten.
+Kuvaus
+Mahdollistaa sähköpostin tilausjärjestelmän tietoaineiston päivityksille.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Vakaa | 
- |   **Oletus**   | tosi | 
- |   **Pitkän aikavälin tavoite**   | tosi | 
- |   **Historia**   | Lisätään kohtaan 1.14. | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | vakaa | 
+ |   **Nykyinen oletus**   | Todellista | 
+ |   **Pitkän aikavälin tavoite**   | Todellista | 
+ |   **Historian historia**   | Lisätty 1.14 | 
 
-###  **tilataToRemoteErddapDataset** 
+###  **Tekijä: RemoteErddapDataset** 
 
-Tavaran kuvaus
-Mahdollistaa tämän ERDDAP esimerkiksi tilata etä ERDDAP tiedot päivityksistä.
+Kuvaus
+Sallikaa tämän ERDDAP Etätilaaminen ERDDAP päivityksiin liittyviä tietoja.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Vakaa | 
- |   **Oletus**   | tosi | 
- |   **Pitkän aikavälin tavoite**   | tosi | 
- |   **Historia**   | Lisätty 1,70 | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | vakaa | 
+ |   **Nykyinen oletus**   | Todellista | 
+ |   **Pitkän aikavälin tavoite**   | Todellista | 
+ |   **Historian historia**   | Lisätty 1.70 | 
 
-###  **updateSubsRssOnFileMuutoksia** 
+###  **PäivitysSubsRssOnFileChanges** 
 
-Tavaran kuvaus
-Matkanjärjestäjät RSS päivittää, kun taustalla olevat tiedostot muuttuvat. Perinnöllinen käytös oli vain tehdä päivityksiä aineisto uudelleen ladata (Jotkut palvelimet oli yhtä harvoin kuin viikoittain) .
+Kuvaus
+Triggersin tilaus ja RSS Päivitykset, kun taustalla olevat tiedostot muuttuvat. Perintökäyttäytyminen teki vain päivityksiä tietoaineiston lataamiseen. (joita palvelimilla oli yhtä usein kuin viikoittain) .
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Vakaa | 
- |   **Oletus**   | tosi | 
- |   **Pitkän aikavälin tavoite**   | tosi | 
- |   **Historia**   | Lisätty 2.26 | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | vakaa | 
+ |   **Nykyinen oletus**   | Todellista | 
+ |   **Pitkän aikavälin tavoite**   | Todellista | 
+ |   **Historian historia**   | Lisätty 2.26 | 
 
-###  **käytössä MqttBroker** 
+###  **mahdollistaa MqttBroker** 
 
-Tavaran kuvaus
-Aloittaa sisäisen MQTT-välittäjän sovelluksen sisällä viestien käsittelyyn.
+Kuvaus
+Käynnistä sisäinen MQTT-välittäjä sovelluksessa viestien käsittelyyn.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Testaus | 
- |   **Oletus**   | väärä | 
- |   **Pitkän aikavälin tavoite**   | Aseta haluamallasi tavalla | 
- |   **Historia**   | Lisätty 2.29.0 | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | Testaus | 
+ |   **Nykyinen oletus**   | Väärin väärä | 
+ |   **Pitkän aikavälin tavoite**   | kuin haluttu | 
+ |   **Historian historia**   | Lisätty 2.29.0 | 
 
-###  **julkaistaMqttNotif** 
+###  **Lähde:MqttNotif** 
 
-Tavaran kuvaus
-Mahdollistaa ilmoitusten julkaisemisen (kuten tietokokonaisuuksien muutokset) MQTT-välittäjälle.
+Kuvaus
+Mahdollistaa ilmoitusten julkaisemisen (Tietojen muuttaminen) MQTT-välittäjä.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Testaus | 
- |   **Oletus**   | väärä | 
- |   **Pitkän aikavälin tavoite**   | Aseta haluamallasi tavalla | 
- |   **Historia**   | Lisätty 2.29.0 | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | Testaus | 
+ |   **Nykyinen oletus**   | Väärin väärä | 
+ |   **Pitkän aikavälin tavoite**   | kuin haluttu | 
+ |   **Historian historia**   | Lisätty 2.29.0 | 
 
-##  **Web-otsikot/konfiguraatio** 
+##  **Web Headers / Konfiguraatio** 
 
-###  **useOtsikko Url** 
+###  **Käyttöpäät Url** 
 
-Tavaran kuvaus
-Sallii HTTP- otsikoiden käytön pyynnön URL-tietojen määrittämiseen (hyödyllisiä apurahojen takana) .
+Kuvaus
+HTTP-otsikoiden avulla voidaan määrittää pyynnön URL-osoitteen tiedot (Hyödyllisiä proksien takana) .
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Vakaa | 
- |   **Oletus**   | tosi | 
- |   **Pitkän aikavälin tavoite**   | tosi | 
- |   **Historia**   | Oletus muuttunut todeksi 2.28.0, lisätty 2.27.0 | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | vakaa | 
+ |   **Nykyinen oletus**   | Todellista | 
+ |   **Pitkän aikavälin tavoite**   | Todellista | 
+ |   **Historian historia**   | Oletus muuttui todeksi 2.28.0, lisätty 2.27.0 | 
 
-###  **käytössä Cors** 
+###  **mahdollistaa Cors** 
 
-Tavaran kuvaus
-Mahdollistaa lähtöalueiden välisen resurssien jakamisen (KORIT) HTTP-vastausten otsikot.
+Kuvaus
+Mahdollistaa Cross-Origin -resurssien jakamisen (Koruja) HTTP-vastaukset.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Vakaa | 
- |   **Oletus**   | väärä | 
- |   **Pitkän aikavälin tavoite**   | Aseta haluamallasi tavalla | 
- |   **Historia**   | Lisätty 2.26 | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | vakaa | 
+ |   **Nykyinen oletus**   | Väärin väärä | 
+ |   **Pitkän aikavälin tavoite**   | kuin haluttu | 
+ |   **Historian historia**   | Lisätty 2.26 | 
 
-##  **Etsi** 
+###  **422ForNoDataStatusCode** 
 
-###  **useLuceneSearchEngine** 
+Kuvaus
+Vastauksia 422 Käsittelemätön sisältö 404:n sijaan, kun pyyntö nimeää todellisen tietoaineiston, mutta ei vastaa tietoja, esimerkiksi silloin, kun aikarajoitukset sulkevat pois jokaisen rivin. Asiakas ei voi kertoa oletusarvoa 404 lukuun ottamatta tietoaineistoa, jota ei ole olemassa, ja skannaus voi käsitellä tavallisia tyhjiä kyselyjä skannauksena. 4xx-alueen asuminen jatkuu `Tekijä:_for_status () ` vastaavia tarkastuksia muiden asiakkaiden ampumisessa. Tiedot, joita ei oikeasti ole, vastaavat aina 404:ään.
 
-Tavaran kuvaus
-Vaihda sisäinen hakukone käyttää Apache Lucene.
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | vakaa | 
+ |   **Nykyinen oletus**   | Väärin väärä | 
+ |   **Pitkän aikavälin tavoite**   | kuin haluttu | 
+ |   **Historian historia**   | Lisätty 2.32.0 | 
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Testaus | 
- |   **Oletus**   | väärä | 
- |   **Pitkän aikavälin tavoite**   | ? | 
- |   **Historia**   | Perintö | 
+##  **Search** 
 
-##  **Palvelut & Protokollat** 
+###  **Käyttöluettelo** 
 
-###  **tiedostotAktiivinen** 
+Kuvaus
+Siirrä sisäinen hakukone käyttää Apache Lucene.
 
-Tavaran kuvaus
-Mahdollistaa tiedostojen selaimen näkymän tiedostoille, jotka tukevat sitä.
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | Testaus | 
+ |   **Nykyinen oletus**   | Väärin väärä | 
+ |   **Pitkän aikavälin tavoite**   | ?? | 
+ |   **Historian historia**   | Legacy | 
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Vakaa | 
- |   **Oletus**   | tosi | 
- |   **Pitkän aikavälin tavoite**   | tosi | 
- |   **Historia**   | Lisätty 1,58 | 
+##  **Palvelut ja pöytäkirjat** 
 
-###  **MuuttajatAktiivinen** 
+###  **tiedostoja aktiivisesti** 
 
-Tavaran kuvaus
-Mahdollistaa muuntaminen työkaluja käyttöliittymässä.
+Kuvaus
+Mahdollistaa "Files"-selainnäkymän tietoaineistoille, jotka tukevat sitä.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Vakaa | 
- |   **Oletus**   | tosi | 
- |   **Pitkän aikavälin tavoite**   | tosi | 
- |   **Historia**   | Lisätty 1,44 | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | vakaa | 
+ |   **Nykyinen oletus**   | Todellista | 
+ |   **Pitkän aikavälin tavoite**   | Todellista | 
+ |   **Historian historia**   | Lisätty 1.58 | 
 
-###  **diaSorterActive** 
+###  **Transaktiivisuus** 
 
-Tavaran kuvaus
-Slide Sorter on käytössä.
+Kuvaus
+mahdollistaa muuntotyökalut UI:ssa.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Vakaa | 
- |   **Oletus**   | tosi | 
- |   **Pitkän aikavälin tavoite**   | tosi | 
- |   **Historia**   | Lisätty 1,44 | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | vakaa | 
+ |   **Nykyinen oletus**   | Todellista | 
+ |   **Pitkän aikavälin tavoite**   | Todellista | 
+ |   **Historian historia**   | Lisätty 1.44 | 
 
-###  **dataProviderFormActive** 
+###  **Sorteraktiivisuus** 
 
-Tavaran kuvaus
-Sallii lomakkeen, jonka avulla tietojen tarjoajat voivat syöttää metatietoja.
+Kuvaus
+Sisältää Slide Sorterin.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Vakaa | 
- |   **Oletus**   | tosi | 
- |   **Pitkän aikavälin tavoite**   | tosi | 
- |   **Historia**   | Perintö | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | vakaa | 
+ |   **Nykyinen oletus**   | Todellista | 
+ |   **Pitkän aikavälin tavoite**   | Todellista | 
+ |   **Historian historia**   | Lisätty 1.44 | 
 
-###  **outOfDateDatasetsActive** 
+###  **Palveluntarjoaja FormActive** 
 
-Tavaran kuvaus
-Mahdollistaa vanhentuneiden tietoaineistojen raportoinnin.
+Kuvaus
+mahdollistaa lomakkeen, jonka avulla tietojen tarjoajat voivat syöttää metatietoja.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Vakaa | 
- |   **Oletus**   | tosi | 
- |   **Pitkän aikavälin tavoite**   | tosi | 
- |   **Historia**   | Lisätty 1.82 | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | vakaa | 
+ |   **Nykyinen oletus**   | Todellista | 
+ |   **Pitkän aikavälin tavoite**   | Todellista | 
+ |   **Historian historia**   | Legacy | 
 
-###  **WMSActive** 
+###  **OutDateDatasetsActive** 
 
-Tavaran kuvaus
-Mahdollistaa verkkokarttapalvelun ( WMS ) käyttöliittymä.
+Kuvaus
+mahdollistaa ajantasaisten tietoaineistojen raportoinnin.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Vakaa | 
- |   **Oletus**   | tosi | 
- |   **Pitkän aikavälin tavoite**   | tosi | 
- |   **Historia**   | Lisätty 1,44 | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | vakaa | 
+ |   **Nykyinen oletus**   | Todellista | 
+ |   **Pitkän aikavälin tavoite**   | Todellista | 
+ |   **Historian historia**   | Lisätty 1.82 | 
 
-###  **wmsClientActive** 
+###  **ms aktiivisesti** 
 
-Tavaran kuvaus
-Mahdollistaa sisäisen WMS asiakkaan ominaisuudet.
+Kuvaus
+Verkkokarttapalvelun käyttöönotto ( WMS ) rajapinta.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Vakaa | 
- |   **Oletus**   | tosi | 
- |   **Pitkän aikavälin tavoite**   | tosi | 
- |   **Historia**   | Perintö | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | vakaa | 
+ |   **Nykyinen oletus**   | Todellista | 
+ |   **Pitkän aikavälin tavoite**   | Todellista | 
+ |   **Historian historia**   | Lisätty 1.44 | 
 
-###  **GeoServicesRestactive** 
+###  **MSClientActive** 
 
-Tavaran kuvaus
-Mahdollistaa RESTful Geospatiaalipalvelujen käyttöliittymä. Ei täysin toteutettu.
+Kuvaus
+Mahdollistaa sisäisen WMS asiakkaan ominaisuuksia.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Rakentamisessa | 
- |   **Oletus**   | väärä (Koodattu)   | 
- |   **Pitkän aikavälin tavoite**   | tosi | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | vakaa | 
+ |   **Nykyinen oletus**   | Todellista | 
+ |   **Pitkän aikavälin tavoite**   | Todellista | 
+ |   **Historian historia**   | Legacy | 
 
-###  **wcsActive** 
+###  **GeoServices** 
 
-Tavaran kuvaus
-Mahdollistaa Web Coverage -palvelun ( WCS ) käyttöliittymä. Ei täysin toteutettu.
+Kuvaus
+mahdollistaa RESTful Geospatial-palveluiden käyttöliittymä. Ei täysin toteutettu.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Rakentamisessa | 
- |   **Oletus**   | väärä (Koodattu)   | 
- |   **Pitkän aikavälin tavoite**   | tosi | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | Rakentamisen alla | 
+ |   **Nykyinen oletus**   | Väärin väärä (Hardcode)   | 
+ |   **Pitkän aikavälin tavoite**   | Todellista | 
 
-###  **sosActive** 
+###  **WC** 
 
-Tavaran kuvaus
-Mahdollistaa sensorien tarkkailupalvelun ( SOS ) käyttöliittymä.
+Kuvaus
+Verkon kattavuuspalvelun käyttöönotto ( WCS ) rajapinta. Ei täysin toteutettu.
 
- | Omaisuus | Yksityiskohdat | 
- | ---- | ---- | 
- |   **Elinkaari**   | Rakentamisessa | 
- |   **Oletus**   | väärä (Koodattu)   | 
- |   **Pitkän aikavälin tavoite**   | tosi | 
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | Rakentamisen alla | 
+ |   **Nykyinen oletus**   | Väärin väärä (Hardcode)   | 
+ |   **Pitkän aikavälin tavoite**   | Todellista | 
+
+###  **Sonsaktiivisuus** 
+
+Kuvaus
+Sensorin tarkkailupalvelun käyttöönotto ( SOS ) rajapinta.
+
+ | omaisuus | Yksityiskohdat | 
+ | :--- | :--- | 
+ |   **elinkaari**   | Rakentamisen alla | 
+ |   **Nykyinen oletus**   | Väärin väärä (Hardcode)   | 
+ |   **Pitkän aikavälin tavoite**   | Todellista | 

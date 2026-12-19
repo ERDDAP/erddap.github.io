@@ -3,7 +3,7 @@ title: "ERDDAP™ Documentation"
 ---
 ## Viimeisin ERDDAP™ versio versio versio versio versio{#latest-erddap-version} 
 
-2.31.1 Katso lisää [Muutoksen dokumentointi](/changes#version-2311) ja [Lataa](https://github.com/ERDDAP/erddap/releases/tag/v2.31.1) .
+2.31.4 Katso lisää [Muutoksen dokumentointi](/changes#version-2314) ja [Lataa](https://github.com/ERDDAP/erddap/releases/tag/v2.31.4) .
 
 ##  ERDDAP™ Tietoa{#erddap-information} 
 

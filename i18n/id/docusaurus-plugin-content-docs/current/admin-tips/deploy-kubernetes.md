@@ -38,10 +38,10 @@ Sitemap
 Manifest Deployment mengelola ERDDAP™ Login Kami merekomendasikan menggunakan gambar Docker erddap/erddap resmi dengan dukungan jangka panjang.
 
 :::Sitemap
-Pada tanggal 2026 Mei, [v2.30.0](https://github.com/erddap/erddap/pkgs/container/erddap/779906687?tag=v2.30.0) adalah versi terbaru. Hal ini bijaksana untuk menyebarkan sesekali untuk menjaga kerentanan keamanan.
+Pada tanggal 2026 November [maksimka215](https://github.com/erddap/erddap/pkgs/container/erddap) adalah versi terbaru. Hal ini bijaksana untuk menyebarkan sesekali untuk menjaga kerentanan keamanan.
 :::
 
-Dalam konfigurasi ini, kami menyuntikkan variabel lingkungan kunci untuk menangani pengaturan zona waktu, memastikan Tomcat memiliki izin baca / tulis yang benar untuk volume penyimpanan, dan memberitahukan ERDDAP™ bagaimana untuk benar rute URL ketika duduk di balik Ingress Kubernetes. Kami juga memasang PVC ke `Login`   (Login `Login` ) untuk menyuntikkan datasets.xml dan setup.xml ke `/usr/local/tomcat/datasheet` Sitemap
+Dalam konfigurasi ini, kami menyuntikkan variabel lingkungan kunci untuk menangani pengaturan zona waktu, memastikan Tomcat memiliki izin baca / tulis yang benar untuk volume penyimpanan, dan memberitahukan ERDDAP™ bagaimana untuk benar rute URL ketika duduk di balik Ingress Kubernetes. Kami juga memasang PVC ke `Login`   (Login `Login` ) Sitemap Sejak v2.31 entri gambar berjalan `Login` Sitemap `/usr/local/tomcat/datasheet` dan keluar dari kegagalan, jadi only ConfigMaps ( `WordPress.org` Login ` datasets.xml ` ) tidak dapat dipasang di sana secara langsung. Sebaliknya, `Login` wadah ini memasang ConfigMaps di bawah `Login` dan menyalin kedua file ke dalam `Login` volume sebelum ERDDAP start kontainer.
 
 Buat file bernama `Login` Sitemap
 
@@ -60,9 +60,26 @@ spec:
       labels:
         app: erddap
     spec:
+      initContainers:
+      - name: copy-config
+        image: ghcr.io/erddap/erddap:v2.31.3
+        command:
+          - /bin/sh
+          - -c
+          - cp /erddap-config/setup/setup.xml /erddap-config/datasets/datasets.xml /usr/local/tomcat/content/erddap/
+        volumeMounts:
+        - name: erddap-storage
+          mountPath: /usr/local/tomcat/content/erddap
+          subPath: config
+        - name: setup-xml
+          mountPath: /erddap-config/setup
+          readOnly: true
+        - name: datasets-xml
+          mountPath: /erddap-config/datasets
+          readOnly: true
       containers:
       - name: erddap
-        image: ghcr.io/erddap/erddap:v2.30.0
+        image: ghcr.io/erddap/erddap:v2.31.3
         imagePullPolicy: "Always"
         ports:
         - name: http
@@ -120,6 +137,12 @@ spec:
       - name: erddap-storage
         persistentVolumeClaim:
           claimName: erddap-pvc
+      - name: setup-xml
+        configMap: 
+          name: setup-xml
+      - name: datasets-xml
+        configMap:
+          name: datasets-xml
 ```
 -  **Login** Sitemap Mengatur zona waktu untuk server Tomcat dan ERDDAP™ login
 

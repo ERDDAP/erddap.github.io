@@ -1,520 +1,532 @@
-# Jellemzők
+# Feature zászlók
 
-Ez az oldal a rendszerben elérhető konfigurációs zászlókat dokumentálja. Ezek a zászlók ellenőrzik a különböző funkciók, kísérleti képességek, és örökölt viselkedés.
+Ez az oldal dokumentálja a rendszerben elérhető konfigurációs zászlókat. Ezek a zászlók különböző funkciókat, kísérleti képességeket és örökös viselkedéseket irányítanak.
 
-##  **Flag Lifeccle Legend** 
+##  **zászló életciklus legenda** 
 
-*  **Stabil:** Hosszú távú zászlóknak szánták, hogy lehetővé tegyék az adminok számára a funkcionalitás megváltoztatását. Biztonságos.
-*  **Vizsgálat:** A tesztelésre kész jellemzők. Ezek vagy lediplomáznak a "Stabil" -re, vagy végül a célértékhez igazodnak, és eltávolítják a zászlót.
-*  **Építkezés alatt:** Jelenleg a kódban hamisra van kódolva, a konfigurációtól függetlenül. A funkció még nem készült fel a használatra.
+*  **Stabil:** Olyan hosszú távú zászlókként fejlesztettek ki, amelyek lehetővé teszik az adminok számára a funkcionalitás megváltoztatását. Biztonságos a termeléshez.
+*  **Tesztelés:** Jellemzők, amelyek készen állnak a tesztelésre. Ezek vagy diplomások "Stabil" vagy végül beállítják a célértéket, és a zászló eltávolítása.
+*  **Építés alatt:** Jelenleg keményen kódolt hamis a kódban, függetlenül a konfigurációtól. A funkció még nem áll készen a használatra.
 
-##  *** A vizsgálat optimalizálása** 
+##  **Ó Optimalizálások tesztelés** 
 
 Ezek a zászlók valószínűleg eltávolításra kerülnek a jövőben.
 
-###  **touchead Only Whentelek** 
+###  **ThreadOnlyWhenItems** 
 
 Leírás
-Optimalizáló zászló. Ha igaz, az érintőszál csak akkor fut, ha vannak feldolgozandó elemek.
+Optimalizációs zászló. Ha igaz, az érintő szál csak akkor fut, ha vannak elemek feldolgozására.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
- |   **Életciklus**   | Vizsgálat | 
- |   **Jelenlegi alapértelmezés**   | igaz | 
- |   **Hosszú távú cél**   | igaz | 
- |   **Történelem**   | Hozzáadva: 2.29.0. | 
+ | ---- | ---- | 
+ |   **Életciklus**   | Tesztelés | 
+ |   **Jelenlegi alapértelmezés**   | Igaz | 
+ |   **Hosszú távú cél**   | Igaz | 
+ |   **Történelem**   | Hozzáadva 2,29.0 | 
 
-###  **Task CacheClear** 
+###  **feladatCacheClear** 
 
 Leírás
-A gyorsítótárból letisztító háttérfeladat engedélyezése.
+Lehetővé teszi a háttér feladatát, amely megtisztítja a lejáratott elemeket a csészéből.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
+ | ---- | ---- | 
  |   **Életciklus**   | Stabil | 
- |   **Jelenlegi alapértelmezés**   | igaz | 
- |   **Hosszú távú cél**   | igaz | 
- |   **Történelem**   | Hozzáadva: 2.27.0 | 
+ |   **Jelenlegi alapértelmezés**   | Igaz | 
+ |   **Hosszú távú cél**   | Igaz | 
+ |   **Történelem**   | Hozzáadva 2.27.0 | 
 
 ###  **ncHeaderMakeFile** 
 
 Leírás
-Ha igaz, a szerver generálja a teljes nc fájlt, mielőtt létrehozza a olcsóbb eredményt. Az új (előnyben részesített) viselkedés, amikor hamis, hogy közvetlenül generálja a olcsóbb eredményt.
+Ha igaz, a szerver generálja az egész nc fájlt, mielőtt létrehozza a ncheader eredményt. Az új (preferált) viselkedés, ha hamis, hogy közvetlenül generálja a ncheader eredményt.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
- |   **Életciklus**   | Vizsgálat | 
+ | ---- | ---- | 
+ |   **Életciklus**   | Tesztelés | 
  |   **Jelenlegi alapértelmezés**   | hamis | 
  |   **Hosszú távú cél**   | hamis | 
- |   **Történelem**   | Hozzáadva: 2.29.0. | 
+ |   **Történelem**   | Hozzáadva 2,29.0 | 
 
-###  **useEddReflection** 
-
-Leírás
-Engedélyezi a Java Az instant EDD reflexiója ( ERDDAP Dataset) órák.
-
- | Tulajdonság | Részletek | 
- | : -- | : -- | 
- |   **Életciklus**   | Vizsgálat | 
- |   **Jelenlegi alapértelmezés**   | igaz | 
- |   **Hosszú távú cél**   | igaz | 
- |   **Történelem**   | Alapértelmezés 2.28.0-ra módosítva, hozzáadva 2.25-höz | 
-
-###  **backgroundCreateSubsetTables** 
+###  **HasználataEddReflection** 
 
 Leírás
-Lehetővé teszi, hogy a háttérszálakban létrehozandó altáblák javítsák az adatkészletek terhelési idejét.
+Lehetővé teszi a használatát Java Az EDD azonnali ( ERDDAP Adatbázis) osztályok.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
- |   **Életciklus**   | Vizsgálat | 
- |   **Jelenlegi alapértelmezés**   | igaz | 
- |   **Hosszú távú cél**   | igaz | 
- |   **Történelem**   | Hozzáadva: 2.29.0. | 
+ | ---- | ---- | 
+ |   **Életciklus**   | Tesztelés | 
+ |   **Jelenlegi alapértelmezés**   | Igaz | 
+ |   **Hosszú távú cél**   | Igaz | 
+ |   **Történelem**   | Az alapértelmezettség 2,28,0-ban változott, 2,25-ben | 
 
-###  **useNcMetadataForFileTable** 
+###  **háttérCreateSubsetTables** 
 
 Leírás
-Felhasználások NetCDF metaadatok a fájltábla megtekintéséhez. Különösen, ha az nc file minden változóhoz valós _ range-ot tartalmaz, az adatkészlet betöltése kihagyhatja az egész fájl elolvasását.
+Lehetővé teszi az alkatrész táblák létrehozását a háttér szálakban, hogy javítsák az adatkészletek betöltési időt.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
+ | ---- | ---- | 
+ |   **Életciklus**   | Tesztelés | 
+ |   **Jelenlegi alapértelmezés**   | Igaz | 
+ |   **Hosszú távú cél**   | Igaz | 
+ |   **Történelem**   | Hozzáadva 2,29.0 | 
+
+###  **NcMetadataForFileTable** 
+
+Leírás
+Használatok NetCDF metadata, hogy populálja a fájl táblázat nézetét. Különösen, ha egy nc fájl tartalmazza a tényleges_range-t minden változóhoz, az adatkészlet-terhelést kihagyhatja az egész fájl olvasását.
+
+ | Tulajdonság | Részletek | 
+ | ---- | ---- | 
  |   **Életciklus**   | Stabil | 
- |   **Jelenlegi alapértelmezés**   | igaz | 
- |   **Hosszú távú cél**   | igaz | 
- |   **Történelem**   | Hozzáadva: 2.29.0. | 
+ |   **Jelenlegi alapértelmezés**   | Igaz | 
+ |   **Hosszú távú cél**   | Igaz | 
+ |   **Történelem**   | Hozzáadva 2,29.0 | 
 
-##  **A rendszer és a mag viselkedése** 
+##  **Rendszer és alapvető viselkedés** 
 
-###  **e-mail IsActive** 
+###  **e-mail cím IsActive** 
 
 Leírás
-Ellenőrzi, hogy a rendszer megpróbálja-e küldeni a tényleges e-maileket (például az előfizetés frissítéséhez vagy hibajelentéséhez) a beállított SMTP szerveren keresztül.
+Ellenőrzi, hogy a rendszer megpróbál-e tényleges e-maileket küldeni (pl. előfizetési frissítésekre vagy hibajelentésekre) a konfigurált SMTP szerveren keresztül.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
+ | ---- | ---- | 
  |   **Életciklus**   | Stabil | 
  |   **Jelenlegi alapértelmezés**   | hamis | 
- |   **Hosszú távú cél**   | igaz (Admin config függő)   | 
- |   **Történelem**   | Joghatóság | 
+ |   **Hosszú távú cél**   | Igaz (Az admin konfigurációtól függően)   | 
+ |   **Történelem**   | Legacy | 
 
-::: info Logic
-Ezt a zászlót indításkor dinamikusan számítják ki. Hamis, kivéve, ha az összes szükséges SMTP hitelesítő (host, port, felhasználó, jelszó, a címről) szigorúan a setup.xml-ben biztosítják.
+:::Info Logic
+Ezt a zászlót dinamikusan az induláskor számítják ki. Ez hamisnak bizonyul, hacsak nem minden szükséges SMTP hitelesítő (host, port, felhasználó, jelszó, öltözködő) szigorúan a setup.xml.
 :::
 
-###  **show LoadErrorsOnStatusPage** 
+###  **dalszöveg: LoadErrorsOnStatusPage** 
 
 Leírás
-Meghatározza, hogy a részletes adatbetöltési hibák megjelennek-e nyilvánosan az állapotoldalon.
+Határozza meg, hogy a részletes adatkészlet-terhelési hibák nyilvánosan jelennek meg a status oldalon.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
+ | ---- | ---- | 
  |   **Életciklus**   | Stabil | 
- |   **Jelenlegi alapértelmezés**   | igaz | 
- |   **Hosszú távú cél**   | beállítás a kívánt módon | 
- |   **Történelem**   | Hozzáadva a 2.25-höz | 
+ |   **Jelenlegi alapértelmezés**   | Igaz | 
+ |   **Hosszú távú cél**   | a kívánt | 
+ |   **Történelem**   | Hozzáadva 2,25 | 
 
-###  **defaultAccessibleViaFiles** 
+###  **DefaultAccessibleViaFiles** 
 
 Leírás
-Beállítja az alapértelmezett viselkedést, hogy egy adatkészlet alapfájljai elérhetők-e a fájlszolgáltatásban.
+Beállítja az alapértelmezett viselkedést annak érdekében, hogy egy adatkészlet mögöttes fájljai elérhetők-e a fájlok szolgáltatásában.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
+ | ---- | ---- | 
  |   **Életciklus**   | Stabil | 
  |   **Jelenlegi alapértelmezés**   | hamis | 
  |   **Hosszú távú cél**   | hamis | 
- |   **Történelem**   | Hozzáadva: 2.10. | 
+ |   **Történelem**   | Hozzáadva 2,10 | 
 
-##  **- Adatbázisok** 
+##  **Adatkészletek** 
 
-###  **quickRestart** 
+###  **GyorsRestart** 
 
 Leírás
-Ha ez be van jelölve, a rendszer megkísérli felgyorsítani a folyamatot azáltal, hogy kihagy bizonyos mély validálási ellenőrzéseket az adatkészleteken az inicializáció során.
+Ha engedélyezett, a rendszer gyorsabban próbálja kiindulni azáltal, hogy kihagy bizonyos mély validálási ellenőrzéseket az adatkészleteken az indulás során.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
+ | ---- | ---- | 
  |   **Életciklus**   | Stabil | 
- |   **Jelenlegi alapértelmezés**   | igaz | 
- |   **Hosszú távú cél**   | igaz | 
- |   **Történelem**   | Hozzáadva: 1.38 | 
+ |   **Jelenlegi alapértelmezés**   | Igaz | 
+ |   **Hosszú távú cél**   | Igaz | 
+ |   **Történelem**   | Hozzáadva 1,38 | 
 
-###  **enableEnvParsing** 
+###  **lehetővé teszi az EnvParsing** 
 
 Leírás
-A datasets.xml fájl [StringSubstitutor](https://commons.apache.org/proper/commons-text/apidocs/org/apache/commons/text/StringSubstitutor.html) . Ennek sok haszna van, beleértve a magánértékek meghatározását (mint a jelszavak) környezeti változók használata.
+Lehetővé teszi a feldolgozást datasets.xml fájl egy [StringSubstitutor](https://commons.apache.org/proper/commons-text/apidocs/org/apache/commons/text/StringSubstitutor.html) ... Ez sok felhasználással rendelkezik, beleértve a magánértékek beállítását (mint a jelszavak) környezeti változók használata.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
+ | ---- | ---- | 
  |   **Életciklus**   | Stabil | 
- |   **Jelenlegi alapértelmezés**   | igaz | 
- |   **Hosszú távú cél**   | beállítás a kívánt módon | 
- |   **Történelem**   | Hozzáadva: 2.29.0. | 
+ |   **Jelenlegi alapértelmezés**   | Igaz | 
+ |   **Hosszú távú cél**   | a kívánt | 
+ |   **Történelem**   | Hozzáadva 2,29.0 | 
 
-###  **useSax Parser** 
+###  **HasználataSaxParser** 
 
 Leírás
-Kapcsolja a belső XML oldó motort SAX használatához (Egyszerű API XML-hez) a DOM-parser helyett. Ez lehetővé tesz néhány új fejlett funkciókat, mint például az XInverde, és [egyedi megjelenítő attribútumok](https://erddap.github.io/docs/server-admin/display-info?_highlight=usesaxparser#usage-instructions) .
+kapcsolja be a belső XML pótlómotort egy SAX használatára (Egyszerű API az XML számára) parser a DOM parser helyett. Ez lehetővé teszi néhány új fejlett funkciók, mint a XInclude, és [egyedi megjelenítési tulajdonságok](https://erddap.github.io/docs/server-admin/display-info?_highlight=usesaxparser#usage-instructions) ...
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
- |   **Életciklus**   | Vizsgálat | 
+ | ---- | ---- | 
+ |   **Életciklus**   | Tesztelés | 
  |   **Jelenlegi alapértelmezés**   | hamis | 
- |   **Hosszú távú cél**   | igaz | 
- |   **Történelem**   | Hozzáadva a 2.25-höz | 
+ |   **Hosszú távú cél**   | Igaz | 
+ |   **Történelem**   | Hozzáadva 2,25 | 
 
 ###  **ListPrivateDatasets** 
 
 Leírás
-Meghatározza, ha privát adatkészletek (a hitelesítést igénylő személyek) megjelenik a fő adatkészlet listán.
+Határozza meg a magánadatbázisokat (azok, amelyek hitelesítést igényelnek) megjelenik a fő adatkészlet listán.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
+ | ---- | ---- | 
  |   **Életciklus**   | Stabil | 
  |   **Jelenlegi alapértelmezés**   | hamis | 
  |   **Hosszú távú cél**   | hamis | 
- |   **Történelem**   | Hozzáadva: 1.20 | 
+ |   **Történelem**   | Hozzáadva 1,20 | 
 
-###  **politikaiHatárokAktív** 
+###  **Politikai határok** 
 
 Leírás
-Ellenőrzi, hogy a politikai határok rajzolhatók-e a térképeken.
+Ellenőrzi, hogy a politikai határokat térképekre lehet-e rajzolni.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
+ | ---- | ---- | 
  |   **Életciklus**   | Stabil | 
- |   **Jelenlegi alapértelmezés**   | igaz | 
- |   **Hosszú távú cél**   | igaz | 
- |   **Történelem**   | Hozzáadva: 1.80 | 
+ |   **Jelenlegi alapértelmezés**   | Igaz | 
+ |   **Hosszú távú cél**   | Igaz | 
+ |   **Történelem**   | Hozzáadva 1,80 | 
 
-###  **forceSynchronousLoading** 
+###  **EmberSynchronousLoading** 
 
 Leírás
-A betöltési adatok szinkronizálódnak a késleltetett háttérterhelés helyett.
+A terhelési adatkészletek szinkronszerűek, ahelyett, hogy elhalasztották a háttérterhelést.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
+ | ---- | ---- | 
  |   **Életciklus**   | Stabil | 
  |   **Jelenlegi alapértelmezés**   | hamis | 
  |   **Hosszú távú cél**   | hamis | 
- |   **Történelem**   | Hozzáadva: 2.30. | 
+ |   **Történelem**   | Hozzáadva 2,30 | 
 
-##  **- Method & Standards** 
+##  **Metadata és szabványok** 
 
 ###  **fgdcActive** 
 
 Leírás
-Az FGDC generálása és kiszolgálása (Szövetségi földrajzi Adatbizottság) metaadatok.
+Generál és szolgálja az FGDC-t (Szövetségi Földrajz Adatbizottság) Metaadata.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
+ | ---- | ---- | 
  |   **Életciklus**   | Stabil | 
- |   **Jelenlegi alapértelmezés**   | igaz | 
- |   **Hosszú távú cél**   | igaz | 
- |   **Történelem**   | Hozzáadva: 1.38 | 
+ |   **Jelenlegi alapértelmezés**   | Igaz | 
+ |   **Hosszú távú cél**   | Igaz | 
+ |   **Történelem**   | Hozzáadva 1,38 | 
 
-###  **izo19115 Aktív** 
+###  **Iso19115 Aktív** 
 
 Leírás
-ISO 19115 metaadatokat generál és szolgál.
+Generálja és szolgálja az ISO 19115 metaadatot.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
+ | ---- | ---- | 
  |   **Életciklus**   | Stabil | 
- |   **Jelenlegi alapértelmezés**   | igaz | 
- |   **Hosszú távú cél**   | igaz | 
- |   **Történelem**   | Hozzáadva: 1.38 | 
+ |   **Jelenlegi alapértelmezés**   | Igaz | 
+ |   **Hosszú távú cél**   | Igaz | 
+ |   **Történelem**   | Hozzáadva 1,38 | 
 
-###  **useSISO19115** 
+###  **HasználataSisO19115** 
 
 Leírás
-Az Apache SIS könyvtárát használja az ISO 19115 metaadatok előállítására az örökölt generátor helyett. Ha ez be van kapcsolva, és a SisISO19139 nincs bekapcsolva, az alapértelmezett IOS 19115 metaadatok ISO19115 _ 3 _ 2016 formátumban lesznek. Ha ez hamis, akkor az alapértelmezett formátum a módosított ISO19115 _ 2 formátumban lesz.
+Használja az Apache SIS könyvtárat, hogy ISO 19115 metaadatot generáljon az örökség generátor helyett. Ha ez van, és használjaSisISO19139 nem működik, az alapértelmezett IOS 19115 metaadata lesz az ISO19115_3_2016 formátumban. Ha ez hamis, akkor az alapértelmezett formátum az ISO19115_2 örök módosított formátumban lesz.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
- |   **Életciklus**   | Vizsgálat | 
+ | ---- | ---- | 
+ |   **Életciklus**   | Tesztelés | 
  |   **Jelenlegi alapértelmezés**   | hamis | 
- |   **Hosszú távú cél**   | igaz | 
- |   **Történelem**   | Hozzáadva: 2.26. | 
+ |   **Hosszú távú cél**   | Igaz | 
+ |   **Történelem**   | Hozzáadva 2,26 | 
 
-###  **useSISO19139** 
-
-Leírás
-ISO19139 _ 2007 metaadatok előállítására használja az Apache SIS könyvtárat.
-
- | Tulajdonság | Részletek | 
- | : -- | : -- | 
- |   **Életciklus**   | Vizsgálat | 
- |   **Jelenlegi alapértelmezés**   | hamis | 
- |   **Hosszú távú cél**   | hamis | 
- |   **Történelem**   | Hozzáadva: 2.29.0. | 
-
-###  **jsondActive** 
+###  **HasználataSisO19139** 
 
 Leírás
-JSON- LD generál és szolgál (Kapcsolt adatok) metaadatok.
+Használja az Apache SIS könyvtárat az ISO19139_2007 metaadat létrehozására.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
- |   **Életciklus**   | Stabil | 
- |   **Jelenlegi alapértelmezés**   | igaz | 
- |   **Hosszú távú cél**   | igaz | 
- |   **Történelem**   | Joghatóság | 
-
-###  **generateCroissantSchema** 
-
-Leírás
-A "Croissant" metaadatrendszert generálja a gépi tanulási készség alapértelmezett sémájaként.
-
- | Tulajdonság | Részletek | 
- | : -- | : -- | 
- |   **Életciklus**   | Vizsgálat | 
- |   **Jelenlegi alapértelmezés**   | igaz | 
- |   **Hosszú távú cél**   | igaz | 
- |   **Történelem**   | Hozzáadva: 2.28.0 | 
-
-###  **változók MustahaveIoosKategória** 
-
-Leírás
-A változóknak IOOS kategóriájú attribútummal kell rendelkezniük.
-
- | Tulajdonság | Részletek | 
- | : -- | : -- | 
- |   **Életciklus**   | Stabil | 
- |   **Jelenlegi alapértelmezés**   | igaz | 
- |   **Hosszú távú cél**   | beállítás a kívánt módon | 
- |   **Történelem**   | Joghatóság | 
-
-###  **ide tartoznak az NcCFSubsetVariables** 
-
-Leírás
-Legacy viselkedés volt generálni alset változók csak EDDTableFromNcCFFiles adatkészletek. Ez került hozzáadásra, hogy alapértelmezett viselkedést EDDTableFromNcCFFiles, hogy összhangban más adatkészlet típusok. Ha szükséged van a hagyaték automatikus subsetVariables Engedélyezheti. A jobb megoldás az lenne, ha hozzáadnánk subsetVariables az adatkészlet definíciójához.
-
- | Tulajdonság | Részletek | 
- | : -- | : -- | 
- |   **Életciklus**   | Vizsgálat | 
+ | ---- | ---- | 
+ |   **Életciklus**   | Tesztelés | 
  |   **Jelenlegi alapértelmezés**   | hamis | 
  |   **Hosszú távú cél**   | hamis | 
- |   **Történelem**   | Hozzáadva: 2.26. | 
+ |   **Történelem**   | Hozzáadva 2,29.0 | 
 
-##  **Feliratkozások és bejelentések** 
-
-###  **előfizetés Rendszeraktív** 
+###  **dalszöveg: JsonldActive** 
 
 Leírás
-Lehetővé teszi az e-mail előfizetési rendszer adatkészlet frissítések.
+Generál és szolgálja a JSON-LD-t (Linked adatok) Metaadata.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
+ | ---- | ---- | 
  |   **Életciklus**   | Stabil | 
- |   **Jelenlegi alapértelmezés**   | igaz | 
- |   **Hosszú távú cél**   | igaz | 
- |   **Történelem**   | Hozzáadva: 1.14. | 
+ |   **Jelenlegi alapértelmezés**   | Igaz | 
+ |   **Hosszú távú cél**   | Igaz | 
+ |   **Történelem**   | Legacy | 
 
-###  **előfizetés ToRemoteErddapDataset** 
+###  **CroissantSchema** 
 
 Leírás
-Lehetővé teszi ERDDAP a távoli előfizetés ERDDAP adatkészletek frissítéséhez.
+Generálja a "Croissant" metaadat schema, mint az alapértelmezett schema gépi tanulási készenlét.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
+ | ---- | ---- | 
+ |   **Életciklus**   | Tesztelés | 
+ |   **Jelenlegi alapértelmezés**   | Igaz | 
+ |   **Hosszú távú cél**   | Igaz | 
+ |   **Történelem**   | Hozzáadva 2,28.0 | 
+
+###  **változókMustHaveIoosCategory** 
+
+Leírás
+Annak érdekében, hogy a változóknak IOOS-kategóriával kell rendelkezniük.
+
+ | Tulajdonság | Részletek | 
+ | ---- | ---- | 
  |   **Életciklus**   | Stabil | 
- |   **Jelenlegi alapértelmezés**   | igaz | 
- |   **Hosszú távú cél**   | igaz | 
- |   **Történelem**   | Hozzáadva: 1.70 | 
+ |   **Jelenlegi alapértelmezés**   | Igaz | 
+ |   **Hosszú távú cél**   | a kívánt | 
+ |   **Történelem**   | Legacy | 
 
-###  **frissítések** 
-
-Leírás
-Triggers előfizetés és RSS frissítések, ha a mögöttes fájlok változnak. Az örökletes viselkedés csak az adatkészlet újratöltése volt. (ami néhány szervernek olyan ritkán volt heti) .
-
- | Tulajdonság | Részletek | 
- | : -- | : -- | 
- |   **Életciklus**   | Stabil | 
- |   **Jelenlegi alapértelmezés**   | igaz | 
- |   **Hosszú távú cél**   | igaz | 
- |   **Történelem**   | Hozzáadva: 2.26. | 
-
-###  **engedélyezése MqttBroker** 
+###  **NcCFSubsetVariables** 
 
 Leírás
-Elindít egy belső MQTT bróker az alkalmazás kezelni üzenetküldő.
+A legacy magatartás az volt, hogy csak az EDDTableFromNcCFFiles adatkészleteket generáljon. Ezt hozzáadták az EDDTableFromNcCFFiles viselkedésének visszaállításához, hogy következetes legyen más adatkészlettípusokkal. Ha szüksége van a örökség automatikus subsetVariables Ezt lehetővé teheted. A jobb megoldás az lenne, ha hozzáadnánk subsetVariables az adatkészlet meghatározása.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
- |   **Életciklus**   | Vizsgálat | 
+ | ---- | ---- | 
+ |   **Életciklus**   | Tesztelés | 
  |   **Jelenlegi alapértelmezés**   | hamis | 
- |   **Hosszú távú cél**   | beállítás a kívánt módon | 
- |   **Történelem**   | Hozzáadva: 2.29.0. | 
+ |   **Hosszú távú cél**   | hamis | 
+ |   **Történelem**   | Hozzáadva 2,26 | 
 
-###  **publishMqttNotip** 
+##  **Előfizetések és értesítések** 
 
-Leírás
-A bejelentések közzététele (mint az adatkészlet változásai) az MQTT brókernek.
-
- | Tulajdonság | Részletek | 
- | : -- | : -- | 
- |   **Életciklus**   | Vizsgálat | 
- |   **Jelenlegi alapértelmezés**   | hamis | 
- |   **Hosszú távú cél**   | beállítás a kívánt módon | 
- |   **Történelem**   | Hozzáadva: 2.29.0. | 
-
-##  **Web Headers / konfiguráció** 
-
-###  **Felhasználás HeadersFor Url** 
+###  **ElőfizetésSystemActive** 
 
 Leírás
-Lehetővé teszi HTTP fejlécek segítségével a kérés URL részleteit (hasznos mögött proxies) .
+Lehetővé teszi az e-mail előfizetési rendszert az adatkészlet-frissítésekhez.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
+ | ---- | ---- | 
  |   **Életciklus**   | Stabil | 
- |   **Jelenlegi alapértelmezés**   | igaz | 
- |   **Hosszú távú cél**   | igaz | 
- |   **Történelem**   | Alapértelmezés: 2.28.0, hozzáadva: 2.27.0 | 
+ |   **Jelenlegi alapértelmezés**   | Igaz | 
+ |   **Hosszú távú cél**   | Igaz | 
+ |   **Történelem**   | Hozzáadva 1,14 | 
 
-###  **engedélyezése Cors** 
+###  **SubscribeToRemoteErddapDataset** 
 
 Leírás
-Lehetővé teszi az eredet-források megosztását (CORS) HTTP válaszok fejlécei.
+Lehetővé teszi ezt ERDDAP Például, hogy feliratkozzon a távoli ERDDAP adatkészletek a frissítésekhez.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
+ | ---- | ---- | 
+ |   **Életciklus**   | Stabil | 
+ |   **Jelenlegi alapértelmezés**   | Igaz | 
+ |   **Hosszú távú cél**   | Igaz | 
+ |   **Történelem**   | Hozzáadva 1,70 | 
+
+###  **frissítésSubsRssOnFileChanges** 
+
+Leírás
+Triggers előfizetés és RSS frissítések, amikor a mögöttes fájlok megváltoznak. Az örökség viselkedése csak az adatkészlet-visszatöltésre vonatkozó frissítések voltak (melyik szervernek volt olyan gyakran hetente) ...
+
+ | Tulajdonság | Részletek | 
+ | ---- | ---- | 
+ |   **Életciklus**   | Stabil | 
+ |   **Jelenlegi alapértelmezés**   | Igaz | 
+ |   **Hosszú távú cél**   | Igaz | 
+ |   **Történelem**   | Hozzáadva 2,26 | 
+
+###  **lehetővé teszi MqttBroker** 
+
+Leírás
+Indítsa el a belső MQTT brókert az alkalmazáson belül, hogy kezelje a üzeneteket.
+
+ | Tulajdonság | Részletek | 
+ | ---- | ---- | 
+ |   **Életciklus**   | Tesztelés | 
+ |   **Jelenlegi alapértelmezés**   | hamis | 
+ |   **Hosszú távú cél**   | a kívánt | 
+ |   **Történelem**   | Hozzáadva 2,29.0 | 
+
+###  **dalszöveg: MqttNotif** 
+
+Leírás
+Lehetővé teszi az értesítések közzétételét (mint az adatkészlet változása) az MQTT brókerhez.
+
+ | Tulajdonság | Részletek | 
+ | ---- | ---- | 
+ |   **Életciklus**   | Tesztelés | 
+ |   **Jelenlegi alapértelmezés**   | hamis | 
+ |   **Hosszú távú cél**   | a kívánt | 
+ |   **Történelem**   | Hozzáadva 2,29.0 | 
+
+##  **Headers/konfiguráció** 
+
+###  **HasználatHeadersFor Url** 
+
+Leírás
+Lehetővé teszi a HTTP-fejlesztők használatát, hogy meghatározzák a kérés URL részleteit (hasznos proxis mögött) ...
+
+ | Tulajdonság | Részletek | 
+ | ---- | ---- | 
+ |   **Életciklus**   | Stabil | 
+ |   **Jelenlegi alapértelmezés**   | Igaz | 
+ |   **Hosszú távú cél**   | Igaz | 
+ |   **Történelem**   | Az alapértelmezettség 2,28,0-ban változott, 2,27,0-ban | 
+
+###  **lehetővé teszi Súgó** 
+
+Leírás
+Lehetővé teszi a Cross-Origin erőforrás megosztását (CORS) HTTP válaszok vezetői.
+
+ | Tulajdonság | Részletek | 
+ | ---- | ---- | 
  |   **Életciklus**   | Stabil | 
  |   **Jelenlegi alapértelmezés**   | hamis | 
- |   **Hosszú távú cél**   | beállítás a kívánt módon | 
- |   **Történelem**   | Hozzáadva: 2.26. | 
+ |   **Hosszú távú cél**   | a kívánt | 
+ |   **Történelem**   | Hozzáadva 2,26 | 
 
-##  **- Keresés** 
-
-###  **useLuceneSearchEngine** 
+###  **használat422ForNoDataStatusCode** 
 
 Leírás
-Kapcsolja a belső keresőmotort az Apache Lucene használatához.
+Válaszok 422 A feldolgozhatatlan tartalom 404 helyett, amikor a kérés valódi adatkészletet jelöl, de nem egyezik meg például, amikor egy időkorlátozás kizár minden sort. Az ügyfél nem tudja elmesélni az alapértelmezett 404-et egy olyan adatkészlettől eltekintve, amely nem létezik, és a proxis, hogy az ügyfeleket az ismételt 404-ek után betilthatja a rendszeres üres lekérdezéseket, mint a szkennelést. A 4xx tartományban való tartózkodás továbbra is `Fejlesztés_for_status () ` és az ezzel egyenértékű ellenőrzések más ügyfeleknél, akik beszivárognak. Egy olyan adatkészlet, amely valóban nincs, még mindig 404-re válaszol.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
- |   **Életciklus**   | Vizsgálat | 
+ | ---- | ---- | 
+ |   **Életciklus**   | Stabil | 
+ |   **Jelenlegi alapértelmezés**   | hamis | 
+ |   **Hosszú távú cél**   | a kívánt | 
+ |   **Történelem**   | Hozzáadva: 2.32.0 | 
+
+##  **Keresés** 
+
+###  **HasználataLuceneSearchEngine** 
+
+Leírás
+Váltja a belső keresőmotort az Apache Lucene használatára.
+
+ | Tulajdonság | Részletek | 
+ | ---- | ---- | 
+ |   **Életciklus**   | Tesztelés | 
  |   **Jelenlegi alapértelmezés**   | hamis | 
  |   **Hosszú távú cél**   | ? | 
- |   **Történelem**   | Joghatóság | 
+ |   **Történelem**   | Legacy | 
 
-##  **- Szolgáltatások és jegyzőkönyvek** 
+##  **Szolgáltatások és protokollok** 
 
-###  **filesActive** 
-
-Leírás
-Engedélyezi a "Fájlok" böngésző nézetét az azt támogató adathalmazokhoz.
-
- | Tulajdonság | Részletek | 
- | : -- | : -- | 
- |   **Életciklus**   | Stabil | 
- |   **Jelenlegi alapértelmezés**   | igaz | 
- |   **Hosszú távú cél**   | igaz | 
- |   **Történelem**   | Hozzáadva: 1.58 | 
-
-###  **konvertersActive** 
+###  **fájlokActive** 
 
 Leírás
-Konverziós eszközök engedélyezése az EU-ban.
+Lehetővé teszi a "Files" böngésző nézetét az általa támogatott adatkészletekre.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
+ | ---- | ---- | 
  |   **Életciklus**   | Stabil | 
- |   **Jelenlegi alapértelmezés**   | igaz | 
- |   **Hosszú távú cél**   | igaz | 
- |   **Történelem**   | Hozzáadva: 1.44 | 
+ |   **Jelenlegi alapértelmezés**   | Igaz | 
+ |   **Hosszú távú cél**   | Igaz | 
+ |   **Történelem**   | Hozzáadva 1,58 | 
 
-###  **slideSorterActive** 
+###  **konverterekAktív** 
 
 Leírás
-Engedélyezi a Slide Sortert.
+Lehetővé teszi a konverziós eszközöket az UI-ban.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
+ | ---- | ---- | 
  |   **Életciklus**   | Stabil | 
- |   **Jelenlegi alapértelmezés**   | igaz | 
- |   **Hosszú távú cél**   | igaz | 
- |   **Történelem**   | Hozzáadva: 1.44 | 
+ |   **Jelenlegi alapértelmezés**   | Igaz | 
+ |   **Hosszú távú cél**   | Igaz | 
+ |   **Történelem**   | Hozzáadva 1,44 | 
 
-###  **dataProviderFormative** 
+###  **dalszöveg: SlideSorterActive** 
 
 Leírás
-Lehetővé teszi az adatszolgáltatók számára a bemeneti metaadatokat.
+Lehetővé teszi a Slide Sorter.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
+ | ---- | ---- | 
  |   **Életciklus**   | Stabil | 
- |   **Jelenlegi alapértelmezés**   | igaz | 
- |   **Hosszú távú cél**   | igaz | 
- |   **Történelem**   | Joghatóság | 
+ |   **Jelenlegi alapértelmezés**   | Igaz | 
+ |   **Hosszú távú cél**   | Igaz | 
+ |   **Történelem**   | Hozzáadva 1,44 | 
 
-###  **OfDateDatasetActive** 
+###  **DataProviderFormActive** 
 
 Leírás
-Engedélyezi a dátumon kívüli adatok bejelentését.
+Lehetővé teszi az adatszolgáltatók számára a metaadat bevitelét.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
+ | ---- | ---- | 
  |   **Életciklus**   | Stabil | 
- |   **Jelenlegi alapértelmezés**   | igaz | 
- |   **Hosszú távú cél**   | igaz | 
- |   **Történelem**   | Hozzáadva: 1.82 | 
+ |   **Jelenlegi alapértelmezés**   | Igaz | 
+ |   **Hosszú távú cél**   | Igaz | 
+ |   **Történelem**   | Legacy | 
+
+###  **OutOfDateDatasetsActive** 
+
+Leírás
+Lehetővé teszi a naprakész adatkészletek bejelentését.
+
+ | Tulajdonság | Részletek | 
+ | ---- | ---- | 
+ |   **Életciklus**   | Stabil | 
+ |   **Jelenlegi alapértelmezés**   | Igaz | 
+ |   **Hosszú távú cél**   | Igaz | 
+ |   **Történelem**   | Hozzáadva 1,82 | 
 
 ###  **wmsActive** 
 
 Leírás
-A webtérképszolgáltatás engedélyezése ( WMS ) interfész.
+Lehetővé teszi a Web Map szolgáltatást ( WMS ) interfész.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
+ | ---- | ---- | 
  |   **Életciklus**   | Stabil | 
- |   **Jelenlegi alapértelmezés**   | igaz | 
- |   **Hosszú távú cél**   | igaz | 
- |   **Történelem**   | Hozzáadva: 1.44 | 
+ |   **Jelenlegi alapértelmezés**   | Igaz | 
+ |   **Hosszú távú cél**   | Igaz | 
+ |   **Történelem**   | Hozzáadva 1,44 | 
 
-###  **wmsClienActive** 
+###  **wmsClientActive** 
 
 Leírás
-A belső WMS ügyfélfunkciók.
+Lehetővé teszi a belső WMS ügyfél funkciók.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
+ | ---- | ---- | 
  |   **Életciklus**   | Stabil | 
- |   **Jelenlegi alapértelmezés**   | igaz | 
- |   **Hosszú távú cél**   | igaz | 
- |   **Történelem**   | Joghatóság | 
+ |   **Jelenlegi alapértelmezés**   | Igaz | 
+ |   **Hosszú távú cél**   | Igaz | 
+ |   **Történelem**   | Legacy | 
 
 ###  **geoServicesRestActive** 
 
 Leírás
-A RESTful interfész a Geosteral Services számára. Nem teljes mértékben végrehajtott.
+Lehetővé teszi RESTful interfész a Geospatial Services számára. Nem teljesen megvalósított.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
+ | ---- | ---- | 
  |   **Életciklus**   | Építés alatt | 
- |   **Jelenlegi alapértelmezés**   | hamis (Kódolva)   | 
- |   **Hosszú távú cél**   | igaz | 
+ |   **Jelenlegi alapértelmezés**   | hamis (Hardcod)   | 
+ |   **Hosszú távú cél**   | Igaz | 
 
 ###  **wcsActive** 
 
 Leírás
-Engedélyezi a webes lefedettségi szolgáltatást ( WCS ) interfész. Nem teljes mértékben végrehajtott.
+Lehetővé teszi a Web Coverage szolgáltatást ( WCS ) interfész. Nem teljesen megvalósított.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
+ | ---- | ---- | 
  |   **Életciklus**   | Építés alatt | 
- |   **Jelenlegi alapértelmezés**   | hamis (Kódolva)   | 
- |   **Hosszú távú cél**   | igaz | 
+ |   **Jelenlegi alapértelmezés**   | hamis (Hardcod)   | 
+ |   **Hosszú távú cél**   | Igaz | 
 
-###  **sosActive** 
+###  **dalszöveg** 
 
 Leírás
-Az érzékelő megfigyelési szolgáltatás engedélyezése ( SOS ) interfész.
+Lehetővé teszi az érzékelő megfigyelési szolgáltatást ( SOS ) interfész.
 
  | Tulajdonság | Részletek | 
- | : -- | : -- | 
+ | ---- | ---- | 
  |   **Életciklus**   | Építés alatt | 
- |   **Jelenlegi alapértelmezés**   | hamis (Kódolva)   | 
- |   **Hosszú távú cél**   | igaz | 
+ |   **Jelenlegi alapértelmezés**   | hamis (Hardcod)   | 
+ |   **Hosszú távú cél**   | Igaz | 

@@ -3,7 +3,7 @@ title: "ERDDAP™ Documentation"
 ---
 ## Son Son Son Son Son Son Son Son ERDDAP™ sürüm sürüm sürüm sürüm sürüm sürüm sürüm sürüm sürüm versiyonu{#latest-erddap-version} 
 
-2.31.1, bakınız [Değişiklikler](/changes#version-2311) ve [indir](https://github.com/ERDDAP/erddap/releases/tag/v2.31.1) .
+2.31.4, bakınız [Değişiklikler](/changes#version-2314) ve [indir](https://github.com/ERDDAP/erddap/releases/tag/v2.31.4) .
 
 ##  ERDDAP™ Bilgi Bilgileri{#erddap-information} 
 

@@ -11,8 +11,8 @@ Wie man ein Update eines Vorstehenden tut ERDDAP™ auf Ihrem Server
 2. Wenn Sie von ERDDAP™ Version 2.18 oder unten, Sie müssen auf Java ANHANG (oder neuer) und den verwandten Tomcat 10. Siehe regelmäßige ERDDAP™ Installationsanweisungen für [ Java ](/docs/server-admin/deploy-install#java) und [Tomcat](/docs/server-admin/deploy-install#tomcat) . Sie müssen auch Ihre _tomcat_/content/erddap Verzeichnis von Ihrer alten Tomcat Installation auf Ihre neue Tomcat Installation.
 
 ## Downloads{#download} 
-3. Downloads [Erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war) in _tomcat_/webapps .
-     (Version 2.31.1, 719.561,982 Bytes, MD5=2F6D2B2992B3233CB918B80629A09853, datiert 2026-09-03) 
+3. Downloads [Erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.4/ERDDAP-2.31.4.war) Ich bin in der Lage. `tomcat/webapps` .
+     (Version 2.31.4, 718,218,131 Bytes, MD5=9DFBF6B6FA58F6A29254E11C5BFB146E, datiert 2026-12-06) 
      
 ## Nachrichten.xml{#messagesxml} 
 4. 

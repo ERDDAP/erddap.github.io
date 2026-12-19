@@ -38,10 +38,10 @@ spec:
 Ang Deployment ang namamahala sa ERDDAP™ Ang bunga mismo. Iminumungkahi namin ang paggamit ng opisyal na larawang erddap/erddap Docker na may pangmatagalang suporta.
 
 :::Pagkain
-Noong Mayo 2026, [v2.30.0](https://github.com/erddap/erddap/pkgs/container/erddap/779906687?tag=v2.30.0) ang pinakabagong bersiyon. Isang katalinuhan na muling-deploy paminsan-minsan upang makasabay sa seguridad volnerability.
+Noong Nobyembre 2026, [v2.31.3](https://github.com/erddap/erddap/pkgs/container/erddap) ang pinakabagong bersiyon. Isang katalinuhan na muling-deploy paminsan-minsan upang makasabay sa seguridad volnerability.
 :::
 
-Sa pagsasaayos na ito, aming itinuturok ang mga pangunahing variable na kapaligiran upang pangasiwaan ang mga timezone setting, tinitiyak na si Tomcat ay may tamang pagbasa/pagsusulat ng mga pahintulot para sa imbakan, at sabihin sa ERDDAP™ kung paano wastong mapapatakbo ang mga URL kapag nakaupo sa likod ng isang Kubernetes Ingres. Pinaakyat din namin ang PVC hanggang sa `/erddapData`   (ang default `Malaking Direktoryo` ) upang iturok ang datasets.xml at inilagay sa setup.xml `/usr/local/tomcat/content/erddap` .
+Sa pagsasaayos na ito, aming itinuturok ang mga pangunahing variable na kapaligiran upang pangasiwaan ang mga timezone setting, tinitiyak na si Tomcat ay may tamang pagbasa/pagsusulat ng mga pahintulot para sa imbakan, at sabihin sa ERDDAP™ kung paano wastong mapapatakbo ang mga URL kapag nakaupo sa likod ng isang Kubernetes Ingres. Pinaakyat din namin ang PVC hanggang sa `/erddapData`   (ang default `Malaking Direktoryo` ) . Mula noong v2.31 ang entidad ng imahen ay tumatakbo ` cho` patuloy `/usr/local/tomcat/content/erddap` At lumalabas kapag bigo, kaya't ang mga read-lamang ConfigMaps ( `setup.xml` , ` datasets.xml ` ) ay hindi tuwirang maitatayo roon. Sa halip, ang isang `copy-config` Pinaiilanglang ng init container ang mga ConfigMap sa ilalim `/erddap-config` at mga kopya ng dalawang files `nilalaman/erddap` bago ang ERDDAP Nagsisimula ang lalagyan.
 
 Gumawa ng talaksang may pangalan `Paglalagay.yaml` :
 
@@ -60,9 +60,26 @@ spec:
       labels:
         app: erddap
     spec:
+      initContainers:
+      - name: copy-config
+        image: ghcr.io/erddap/erddap:v2.31.3
+        command:
+          - /bin/sh
+          - -c
+          - cp /erddap-config/setup/setup.xml /erddap-config/datasets/datasets.xml /usr/local/tomcat/content/erddap/
+        volumeMounts:
+        - name: erddap-storage
+          mountPath: /usr/local/tomcat/content/erddap
+          subPath: config
+        - name: setup-xml
+          mountPath: /erddap-config/setup
+          readOnly: true
+        - name: datasets-xml
+          mountPath: /erddap-config/datasets
+          readOnly: true
       containers:
       - name: erddap
-        image: ghcr.io/erddap/erddap:v2.30.0
+        image: ghcr.io/erddap/erddap:v2.31.3
         imagePullPolicy: "Always"
         ports:
         - name: http
@@ -120,6 +137,12 @@ spec:
       - name: erddap-storage
         persistentVolumeClaim:
           claimName: erddap-pvc
+      - name: setup-xml
+        configMap: 
+          name: setup-xml
+      - name: datasets-xml
+        configMap:
+          name: datasets-xml
 ```
 -  **TZ** : Itakda ang timezone para sa Tomcat server at ERDDAP™ mga troso.
 

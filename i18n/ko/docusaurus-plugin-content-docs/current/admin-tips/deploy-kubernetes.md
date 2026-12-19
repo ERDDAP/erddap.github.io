@@ -38,10 +38,10 @@ spec:
 Deployment는 정의한다. ERDDAP™ 팟 자체. 장기 지원으로 공식 erddap/erddap Docker 이미지를 사용하는 것이 좋습니다.
 
 :::(주)
-5월 2026일 현재 [v2.30.0의](https://github.com/erddap/erddap/pkgs/container/erddap/779906687?tag=v2.30.0) 최신 버전이었다. 보안 취약점으로 계속 유지하려면 re-deploy가 현명합니다.
+으로 11월 2026, [v2.31.3의](https://github.com/erddap/erddap/pkgs/container/erddap) 최신 버전이었다. 보안 취약점으로 계속 유지하려면 re-deploy가 현명합니다.
 :::
 
-이 구성에서, 우리는 timezone 설정을 처리하는 주요 환경 변수를 주사하고, Tomcat은 스토리지 볼륨에 대한 올바른 읽기 / 쓰기 권한이 있습니다. ERDDAP™ 쿠버네티스 Ingress 뒤에 앉아 때 URL을 올바르게 경로하는 방법. 우리는 또한 PVC를에 거치합니다 `/erddap데이터`   (기본값 `큰Parent감독` ) 관련 기사 datasets.xml 그리고 setup.xml로 `/usr/현지/tomcat/content/erddap` ·
+이 구성에서, 우리는 timezone 설정을 처리하는 주요 환경 변수를 주사하고, Tomcat은 스토리지 볼륨에 대한 올바른 읽기 / 쓰기 권한이 있습니다. ERDDAP™ 쿠버네티스 Ingress 뒤에 앉아 때 URL을 올바르게 경로하는 방법. 우리는 또한 PVC를에 거치합니다 `/erddap데이터`   (기본값 `큰Parent감독` ) · v2.31 이후 이미지 엔트리포인트 실행 `카테고리` 으로 `/usr/현지/tomcat/content/erddap` 실패에 종료, 그래서 읽기 전용 ConfigMaps ( `설정.xml` · ` datasets.xml ` ) 직접 장착 할 수 없습니다. 대신, `복사 설정` init 콘테이너는 밑에 ConfigMaps를 거치합니다 `/erddap 설정` 파일 복사 `콘텐츠/erddap` 볼륨 전 ERDDAP 컨테이너 시작.
 
 파일 생성 `배포.yaml` ::
 
@@ -60,9 +60,26 @@ spec:
       labels:
         app: erddap
     spec:
+      initContainers:
+      - name: copy-config
+        image: ghcr.io/erddap/erddap:v2.31.3
+        command:
+          - /bin/sh
+          - -c
+          - cp /erddap-config/setup/setup.xml /erddap-config/datasets/datasets.xml /usr/local/tomcat/content/erddap/
+        volumeMounts:
+        - name: erddap-storage
+          mountPath: /usr/local/tomcat/content/erddap
+          subPath: config
+        - name: setup-xml
+          mountPath: /erddap-config/setup
+          readOnly: true
+        - name: datasets-xml
+          mountPath: /erddap-config/datasets
+          readOnly: true
       containers:
       - name: erddap
-        image: ghcr.io/erddap/erddap:v2.30.0
+        image: ghcr.io/erddap/erddap:v2.31.3
         imagePullPolicy: "Always"
         ports:
         - name: http
@@ -120,6 +137,12 @@ spec:
       - name: erddap-storage
         persistentVolumeClaim:
           claimName: erddap-pvc
+      - name: setup-xml
+        configMap: 
+          name: setup-xml
+      - name: datasets-xml
+        configMap:
+          name: datasets-xml
 ```
 -  **사이트맵** :: Tomcat 서버의 시간대를 설정하고 ERDDAP™ 로그아웃
 

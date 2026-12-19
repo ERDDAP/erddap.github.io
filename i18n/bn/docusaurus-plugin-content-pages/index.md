@@ -3,7 +3,7 @@ title: "ERDDAP™ Documentation"
 ---
 ## সর্বশেষ ERDDAP™ সংস্করণ{#latest-erddap-version} 
 
-২.১, দেখেন [ডকুমেন্টের বৈশিষ্ট্য পরিবর্তন](/changes#version-2311) এবং [ডাউনলোড করা সামগ্রী](https://github.com/ERDDAP/erddap/releases/tag/v2.31.1) . .
+২.৩১.৪, দেখেন [ডকুমেন্টের বৈশিষ্ট্য পরিবর্তন](/changes#version-2314) এবং [ডাউনলোড করা সামগ্রী](https://github.com/ERDDAP/erddap/releases/tag/v2.31.4) . .
 
 ##  ERDDAP™ তথ্য{#erddap-information} 
 

@@ -357,9 +357,9 @@ sidebar_position: 1
      
 ### 安装 erddap 。 战争文件{#install-the-erddapwar-file} 
 
-4. 在 Linux, Mac 和 Windows 上, 下载 [战争](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war) 改为 `Tomcat/网络应用程序` 数字 :
+4. 在 Linux, Mac 和 Windows 上, 下载 [战争](https://github.com/ERDDAP/erddap/releases/download/v2.31.4/ERDDAP-2.31.4.war) 改为 `Tomcat/网络应用程序` 数字 :
 
-− Version 2.31.1, 719, 561,982字节, MD5=2F6D2B2992B3233B918B80629A09853, 日期 2026-09-03__(简体中文).
+− Version 2.31.4, 718 218 131字节,MD5=9DFBF6B6FA58F6A29254E11C5BFB146E,日期: 2026-12-06___
 
 .war文件很大,因为它包含了高分辨率的海岸线,边界,以及创建地图所需的海拔数据.
 
@@ -377,6 +377,7 @@ sidebar_position: 1
    *  [2.28.1 国家](https://github.com/ERDDAP/erddap/releases/download/v2.28.1/erddap.war)   (622,676,238字节,MD5=48b4226045f950c8a8d69ef9521b9bc9,日期为2025-09-05) 
    *  [2.29.0 导弹](https://github.com/ERDDAP/erddap/releases/download/v2.29.0/erddap.war)   (706,788,135字节,MD5=A5ED0DCC8D46CA27640FFEB8CE4A8560,日期为2025-12-15) 
    *  [2.30.0 (中文(简体) ).](https://github.com/ERDDAP/erddap/releases/download/v2.30.0/ERDDAP-2.30.0.war)   (706,939,121字节,MD5=CDC4B3D82A20B33A6623B85312F6DC21,日期2026-04-06) 
+   *  [2.31.1 (中文(简体) ).](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war)   (719,561,982字节,MD5=2F6D2B2992B3233CB918B80629A09853,日期2026-09-03) 
 
 ### 配置代理服务器 (具体部署)  {#proxy} 
 

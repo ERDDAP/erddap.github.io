@@ -11,8 +11,8 @@ Jak udělat aktualizaci existujícího ERDDAP™ na Vašem serveru
 2. Pokud upgrade z ERDDAP™ verze 2.18 nebo níže, musíte přejít na Java 25 (nebo novější) a související Tomcat 10. Viz pravidelné ERDDAP™ návod k instalaci [ Java ](/docs/server-admin/deploy-install#java) a [Tomcat](/docs/server-admin/deploy-install#tomcat) . Budete muset také kopírovat _tomcat_/content/erddap adresář z vaší staré instalace Tomcat do vaší nové instalace Tomcat.
 
 ## Stáhnout{#download} 
-3. Stáhnout [erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war) do _tomcat_/webaps .
-     (verze 2.31.1, 719,561,982 bytes, MD5=2F6D2B2992B3233CB918B80629A09853, dat. 2026-09-03) 
+3. Stáhnout [erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.4/ERDDAP-2.31.4.war) __ do `Tamcat/webaps` .
+     (verze 2.31.4, 718,218,131 bytes, MD5=9DFBF6B6FA58F6A29254E11C5BFB146E, dat.2026-12-06) 
      
 ## zprávy.xml{#messagesxml} 
 4. 

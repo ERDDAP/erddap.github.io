@@ -357,9 +357,9 @@ Ito ay isang mabuting ideya upang kumpirmahin na ang resulta ay maayos na XML sa
      
 ### Iluklok ang erddap. talaksang digmaan{#install-the-erddapwar-file} 
 
-4. Sa Linux, Mac, at Windows, _download [erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war) _ ilagay `tomcat/webapps` :
+4. Sa Linux, Mac, at Windows, _download [erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.4/ERDDAP-2.31.4.war) _ ilagay `tomcat/webapps` :
 
-__Version 2.31.1, 719,561,982 bytes, MD5=2F6D2992B3233CB918B80629A09853, na may petsang09853 2026-09-03__
+__Version 2.31.4, 718,218,131 byte, MD5=9DFB6F6FA58F6A29254E11C5BB146E, na may petsang 165B146E 2026-12-06__
 
 Ang talaksang .war ay malaki dahil ito ay naglalaman ng mataas na resolution baybayin, hangganan, at taas na mga datos na kinakailangan upang lumikha ng mga mapa.
 
@@ -377,6 +377,7 @@ May ilang naunang bersyon din na makukuha.
    *  [2.28.1](https://github.com/ERDDAP/erddap/releases/download/v2.28.1/erddap.war)   (622,676,238 bytes, MD5=48b42260450c8a8d69ef9521bbc9, may petsang 2025-09-05) 
    *  [2.29.0](https://github.com/ERDDAP/erddap/releases/download/v2.29.0/erddap.war)   (706,788,135 bytes, MD5=A5ED0DC8D46CA27640FFEB8CE8560, na may petsang 2025-12-15) 
    *  [2.30.0.](https://github.com/ERDDAP/erddap/releases/download/v2.30.0/ERDDAP-2.30.0.war)   (706,939,121 bytes, MD5=CDC4B3D82A20B336623B85312F6DC21, na may petsang 2026-04-06) 
+   *  [2.31.1](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war)   (719,561,982 bytes, MD5=2F6D2992B3233CB918B806292953, na may petsang 2026-09-03) 
 
 ### Configure proxy (Espesipikong paglalagay)  {#proxy} 
 

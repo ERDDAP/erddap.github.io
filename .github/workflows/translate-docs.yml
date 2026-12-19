@@ -1,0 +1,139 @@
+name: Translate Changed Documentation
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'docs/**/*.md'
+      - 'src/pages/**/*.md'
+      - 'changelog/**/*.md'
+      - 'i18n/en/**/*.json'
+  workflow_dispatch:
+    inputs:
+      files:
+        description: 'Optional space- or comma-separated file paths. Leave blank to translate all.'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: translate-documentation-main
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  translate:
+    name: Translate Modified Docs
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+
+      - name: Install Argos Translate
+        run: |
+          set -euo pipefail
+          pip install "torch<2.6" argostranslate
+
+      - name: Determine and validate changed files
+        id: changed
+        env:
+          INPUT_FILES: ${{ inputs.files }}
+          EVENT_BEFORE: ${{ github.event.before }}
+          EVENT_AFTER: ${{ github.event.after }}
+        run: |
+          set -euo pipefail
+          : > changed-files.txt
+
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            if [[ -n "${INPUT_FILES//[[:space:]]/}" ]]; then
+              while IFS= read -r path; do
+                # Trim leading/trailing whitespace and skip blank lines
+                path="$(echo "$path" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+                [[ -z "$path" ]] && continue
+
+                if [[ "$path" == *".."* ]]; then
+                  echo "::error::Invalid path (traversal not allowed): $path"
+                  exit 1
+                fi
+                if [[ ! "$path" =~ ^(docs/|src/pages/|changelog/|i18n/en/).*\.(md|json)$ ]]; then
+                  echo "::error::Path outside allowed directories/extensions: $path"
+                  exit 1
+                fi
+                if [[ ! -f "$path" ]]; then
+                  echo "::error::File does not exist: $path"
+                  exit 1
+                fi
+                printf '%s\n' "$path" >> changed-files.txt
+              done < <(printf '%s\n' "$INPUT_FILES" | tr ', ' '\n')
+            fi
+          else
+            git diff \
+              --name-only \
+              --diff-filter=AMR \
+              "$EVENT_BEFORE" \
+              "$EVENT_AFTER" \
+              -- \
+              'docs/**/*.md' \
+              'src/pages/**/*.md' \
+              'changelog/**/*.md' \
+              'i18n/en/**/*.json' \
+              > changed-files.txt
+          fi
+
+          if [[ -s changed-files.txt ]]; then
+            echo "has_files=true" >> "$GITHUB_OUTPUT"
+            echo "Files to translate:"
+            cat changed-files.txt
+          else
+            echo "has_files=false" >> "$GITHUB_OUTPUT"
+            echo "No specific files listed."
+          fi
+
+      - name: Translate modified files
+        if: steps.changed.outputs.has_files == 'true' || github.event_name == 'workflow_dispatch'
+        run: |
+          set -euo pipefail
+          if [[ -s changed-files.txt ]]; then
+            mapfile -t FILES < changed-files.txt
+            python translate_docs.py "${FILES[@]}"
+          else
+            # Empty manual input -> translate all docs
+            python translate_docs.py
+          fi
+          rm -f changed-files.txt
+
+      - name: Create Pull Request with updated translations
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with:
+          token: ${{ github.token }}
+          branch: i18n/auto-translations
+          delete-branch: true
+          labels: |
+            documentation
+            i18n
+          commit-message: "docs(i18n): update translations for modified files"
+          title: "docs(i18n): update automated translations"
+          body: |
+            Automated Argos Translate updates for modified documentation files.
+
+            Once merged to `main`, `deploy-docs.yml` will run automatically (or you can trigger it manually).

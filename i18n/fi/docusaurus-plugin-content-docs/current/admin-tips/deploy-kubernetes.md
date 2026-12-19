@@ -38,10 +38,10 @@ spec:
 Käyttöohje hallitsee ERDDAP™ Pod itse. Suosittelemme käyttämään virallista erddap/erddap Docker -kuvaa pitkällä aikavälillä.
 
 :::Info
-toukokuussa 2026, [V2.30.0](https://github.com/erddap/erddap/pkgs/container/erddap/779906687?tag=v2.30.0) Se oli viimeisin versio. On viisasta ottaa joskus uudelleen käyttöön turvallisuushaavoittuvuuksia.
+marraskuussa 2026, [V2.31.3](https://github.com/erddap/erddap/pkgs/container/erddap) Se oli viimeisin versio. On viisasta ottaa joskus uudelleen käyttöön turvallisuushaavoittuvuuksia.
 :::
 
-Tässä kokoonpanossa injektoimme keskeisiä ympäristömuuttujat käsittelemään aikavyöhykeasetuksia, varmistamaan, että Tomcatilla on oikeat luku-/kirjoitusoikeudet varastointitilavuuteen. ERDDAP™ Miten reitittää URL-osoitteet kun istuu Kubernetes Ingressin takana PVC:tä on myös `ErddapData`   (Oletusarvo `isovanhemmat` ) injektoimaan datasets.xml Asennus.xml `Käyttäjä/Paikallinen/Tomcat/Sisältö/Erddap` .
+Tässä kokoonpanossa injektoimme keskeisiä ympäristömuuttujat käsittelemään aikavyöhykeasetuksia, varmistamaan, että Tomcatilla on oikeat luku-/kirjoitusoikeudet varastointitilavuuteen. ERDDAP™ Miten reitittää URL-osoitteet kun istuu Kubernetes Ingressin takana PVC:tä on myös `ErddapData`   (Oletusarvo `isovanhemmat` ) . V2.31:n jälkeen kuvan lähtökohta on `Kehittäjä: R` On `Käyttäjä/Paikallinen/Tomcat/Sisältö/Erddap` Epäonnistuminen, joten vain lukemistokartat ( `Asennus.xml` , ` datasets.xml ` ) Niitä ei voi suoraan asentaa. Sen sijaan a `Copy-config` Init ConfigMaps alla `Erddap-konfig` Kopioi molemmat tiedostot `Sisältö/erddap` volyymi ennen ERDDAP Kontti alkaa.
 
 Luo tiedosto nimeltä `Lähde: Yaml` :
 
@@ -60,9 +60,26 @@ spec:
       labels:
         app: erddap
     spec:
+      initContainers:
+      - name: copy-config
+        image: ghcr.io/erddap/erddap:v2.31.3
+        command:
+          - /bin/sh
+          - -c
+          - cp /erddap-config/setup/setup.xml /erddap-config/datasets/datasets.xml /usr/local/tomcat/content/erddap/
+        volumeMounts:
+        - name: erddap-storage
+          mountPath: /usr/local/tomcat/content/erddap
+          subPath: config
+        - name: setup-xml
+          mountPath: /erddap-config/setup
+          readOnly: true
+        - name: datasets-xml
+          mountPath: /erddap-config/datasets
+          readOnly: true
       containers:
       - name: erddap
-        image: ghcr.io/erddap/erddap:v2.30.0
+        image: ghcr.io/erddap/erddap:v2.31.3
         imagePullPolicy: "Always"
         ports:
         - name: http
@@ -120,6 +137,12 @@ spec:
       - name: erddap-storage
         persistentVolumeClaim:
           claimName: erddap-pvc
+      - name: setup-xml
+        configMap: 
+          name: setup-xml
+      - name: datasets-xml
+        configMap:
+          name: datasets-xml
 ```
 -  **T** : Aikavyöhyke Tomcat-palvelimelle ja ERDDAP™ Lokit.
 

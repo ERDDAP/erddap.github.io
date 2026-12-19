@@ -3,7 +3,7 @@ title: "ERDDAP™ Documentation"
 ---
 ## Τελευταία ERDDAP™ έκδοση{#latest-erddap-version} 
 
-2.31.1, βλέπε [τεκμηρίωση αλλαγών](/changes#version-2311) και [Κατέβασέ το.](https://github.com/ERDDAP/erddap/releases/tag/v2.31.1) .
+2.31.4, βλ. [τεκμηρίωση αλλαγών](/changes#version-2314) και [Κατέβασέ το.](https://github.com/ERDDAP/erddap/releases/tag/v2.31.4) .
 
 ##  ERDDAP™ Πληροφορίες{#erddap-information} 
 

@@ -357,9 +357,9 @@ Sonuç XML metnini bir XML çekerine geçmiş olarak iyi bilgilendirilmiş XML o
      
 ### Erddap'ı yükleyin. Savaş dosyası{#install-the-erddapwar-file} 
 
-4. Linux, Mac ve Windows, __download [Heddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war) __ into __ into __ `tomcat /webapps` :
+4. Linux, Mac ve Windows, __download [Heddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.4/ERDDAP-2.31.4.war) __ into __ into __ `tomcat /webapps` :
 
-__Version 2.31.1, 719,561,982 bytes, MD5=2F6D2B2992B3233CB918B80629A09853 tarihli, 2026-09-03
+__Version 2.31.4, 718,218,131 bytes, MD5=9DFBF6B6FA58F6A29254E11C5BFB146E 2026-12-06__
 
 Savaş dosyası büyük çünkü harita oluşturmak için gereken yüksek çözünürlüklü, sınır ve yükseklik verileri içeriyor.
 
@@ -377,6 +377,7 @@ Bazı önceki versiyonlar da mevcuttur.
    *  [2.28.1](https://github.com/ERDDAP/erddap/releases/download/v2.28.1/erddap.war)   (622,676,238 bytes, MD5=48b4226045f950c8a8d69ef9521b9bc9) 
    *  [2.29.0](https://github.com/ERDDAP/erddap/releases/download/v2.29.0/erddap.war)   (706,788,135 bytes, MD5=A5ED0DCC8D46CA27640FFEB8CE4A8560, 2025-12-15-15-15-1515) 
    *  [2.30.0](https://github.com/ERDDAP/erddap/releases/download/v2.30.0/ERDDAP-2.30.0.war)   (706,939,121 bytes, MD5=CDC4B3D82A20B33A6623B85312F6DC21, 2026-04-06 tarihli) 
+   *  [2.31.1](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war)   (719,561,982 bytes, MD5=2F6D2B2992B3233CB918B80629A09853, 2026-03) 
 
 ### Configure proxy (Belirli dağıtım belirli)  {#proxy} 
 

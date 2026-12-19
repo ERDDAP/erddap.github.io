@@ -357,9 +357,9 @@ det er en god ide å bekrefte at resultatet er velformet XML ved å lime XML-tek
      
 ### Installer erddap. krigsfil{#install-the-erddapwar-file} 
 
-4. På Linux, Mac og Windows _ Last ned [Erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war) _inn i `tomcat/webapps` :)
+4. På Linux, Mac og Windows _ Last ned [Erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.4/ERDDAP-2.31.4.war) _inn i `tomcat/webapps` :)
 
-_ _Versjon 2.3.1, 719.561.982 bytes, MD(2005)2F6D2B2992B3233CB918B80629A09853, dateret 2026-09-03_
+__Versjon 2.31.4, 718.218.131 bytes, MD(2005)9DF6B6FA58F6A29254E11C5BFB146E, datert 2026-12-06__
 
 .war-filen er stor fordi den inneholder høy oppløsning kystlinje, grenser og høydedata som trengs for å opprette kart.
 
@@ -377,6 +377,7 @@ Noen tidligere versjoner er også tilgjengelige.
    *  [2.28.1](https://github.com/ERDDAP/erddap/releases/download/v2.28.1/erddap.war)   (622 676 238 bytes, MD3=48b4226045f950c8a8d69ef9521b9bc9, datert 2025-09-05) 
    *  [2.29.0](https://github.com/ERDDAP/erddap/releases/download/v2.29.0/erddap.war)   (706.788.135 bytes, MD(2005)A5ED0DCC8D46CA27640FANG(94)A8560, datert 2025-12-15) 
    *  [2.30.0](https://github.com/ERDDAP/erddap/releases/download/v2.30.0/ERDDAP-2.30.0.war)   (706.939,121 bytes, MD(2005)CDC4B3D82A20B33A6623B85312F6DC21, datert 2026-04-06) 
+   *  [2.31.1](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war)   (719.561.982 bytes, MD(2005)2F6D2B2992B3233CB918B80629A09853, datert 2026-09-03) 
 
 ### Konfigurer proxy (bruksspesifikk)  {#proxy} 
 

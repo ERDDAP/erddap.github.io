@@ -38,10 +38,10 @@ spec:
 Manifestul de desfășurare gestionează ERDDAP™ capsula în sine. Vă recomandăm să utilizați imaginea oficială erddap/erddap Docker cu suport pe termen lung.
 
 :::info
-Din 20 mai26, [v2. 30. 0](https://github.com/erddap/erddap/pkgs/container/erddap/779906687?tag=v2.30.0) a fost ultima versiune. Este înţelept să te reangajezi ocazional pentru a ţine pasul cu vulnerabilităţile de securitate.
+În noiembrie 2026, [v2.31.3](https://github.com/erddap/erddap/pkgs/container/erddap) a fost ultima versiune. Este înţelept să te reangajezi ocazional pentru a ţine pasul cu vulnerabilităţile de securitate.
 :::
 
-În această configurație, vom injecta variabile cheie de mediu pentru a gestiona setările fusului orar, asigurați-vă că Tomcat are permisiunile corecte de citire/scriere pentru volumul de stocare, și spune ERDDAP™ cum să rutați corect URL-uri atunci când stați în spatele unui Kubernetes Ingress. Am monta, de asemenea, PVC la `/erddapData`   (implicit `Big ParentDirectory` ) pentru injectare datasets.xml și configurare.xml în `/usr/local/tomcat/content/erddap` .
+În această configurație, vom injecta variabile cheie de mediu pentru a gestiona setările fusului orar, asigurați-vă că Tomcat are permisiunile corecte de citire/scriere pentru volumul de stocare, și spune ERDDAP™ cum să rutați corect URL-uri atunci când stați în spatele unui Kubernetes Ingress. Am monta, de asemenea, PVC la `/erddapData`   (implicit `Big ParentDirectory` ) . Deoarece v2.31 punctul de intrare imagine ruleaza `Chown - R` privind `/usr/local/tomcat/content/erddap` și ieșiri pe eșec, astfel încât doar citit ConfigMaps ( `setup.xml` , ` datasets.xml ` ) nu poate fi montat acolo direct. În schimb, o `copie-config` containerul init pune ConfigMaps sub `/erddap-config` şi copii ambele fişiere în `conținut/erddap` volum înainte de ERDDAP Începe containerul.
 
 Creează un fișier numit `implementare. yaml` :
 
@@ -60,9 +60,26 @@ spec:
       labels:
         app: erddap
     spec:
+      initContainers:
+      - name: copy-config
+        image: ghcr.io/erddap/erddap:v2.31.3
+        command:
+          - /bin/sh
+          - -c
+          - cp /erddap-config/setup/setup.xml /erddap-config/datasets/datasets.xml /usr/local/tomcat/content/erddap/
+        volumeMounts:
+        - name: erddap-storage
+          mountPath: /usr/local/tomcat/content/erddap
+          subPath: config
+        - name: setup-xml
+          mountPath: /erddap-config/setup
+          readOnly: true
+        - name: datasets-xml
+          mountPath: /erddap-config/datasets
+          readOnly: true
       containers:
       - name: erddap
-        image: ghcr.io/erddap/erddap:v2.30.0
+        image: ghcr.io/erddap/erddap:v2.31.3
         imagePullPolicy: "Always"
         ports:
         - name: http
@@ -120,6 +137,12 @@ spec:
       - name: erddap-storage
         persistentVolumeClaim:
           claimName: erddap-pvc
+      - name: setup-xml
+        configMap: 
+          name: setup-xml
+      - name: datasets-xml
+        configMap:
+          name: datasets-xml
 ```
 -  **TZ** : Setează fusul orar pentru serverul Tomcat și ERDDAP™ buşteni.
 

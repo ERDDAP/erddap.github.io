@@ -38,10 +38,10 @@ spec:
 Bainistíonn an léiriú Imscaradh na ERDDAP™ pod féin. Molaimid ag baint úsáide as an erddap oifigiúil / erddap Docker íomhá le tacaíocht fadtéarmach.
 
 :::info
-Ó 2026 Bealtaine, [v2.30.0](https://github.com/erddap/erddap/pkgs/container/erddap/779906687?tag=v2.30.0) Bhí an leagan is déanaí. Tá sé ciallmhar ath-imlonnú ó am go chéile a choinneáil suas le le leochaileachtaí slándála.
+Ó mhí na Samhna 2026, [v2.31.3](https://github.com/erddap/erddap/pkgs/container/erddap) Bhí an leagan is déanaí. Tá sé ciallmhar ath-imlonnú ó am go chéile a choinneáil suas le le leochaileachtaí slándála.
 :::
 
-Sa chumraíocht, instealladh againn athróg timpeallacht eochair a láimhseáil suímh crios ama, a chinntiú go bhfuil Tomcat na ceadanna a léamh / scríobh ceart le haghaidh an toirt stórála, agus a insint ERDDAP™ conas URLanna bealach i gceart nuair a suí taobh thiar de Kubernetes Ingress. Táimid mount freisin ar an PVC a `Sonraí Táirge`   (taiseachas aeir: fliuch `Treoir do Thuismitheoirí` ) a instealladh an datasets.xml agus thus.xml isteach `/ úsáid tírdhreach: coimeádán, flowerbed, teorann` .
+Sa chumraíocht, instealladh againn athróg timpeallacht eochair a láimhseáil suímh crios ama, a chinntiú go bhfuil Tomcat na ceadanna a léamh / scríobh ceart le haghaidh an toirt stórála, agus a insint ERDDAP™ conas URLanna bealach i gceart nuair a suí taobh thiar de Kubernetes Ingress. Táimid mount freisin ar an PVC a `Sonraí Táirge`   (taiseachas aeir: fliuch `Treoir do Thuismitheoirí` ) . Ós rud é v2.31 Ritheann an iontráilphointe íomhá `bláthanna cumhra: cumhráin` ar aghaidh `/ úsáid tírdhreach: coimeádán, flowerbed, teorann` agus bealaí amach ar teip, mar sin an léamh-amháin ConfigMaps ( `crios fuar: aon sonraí` , ` datasets.xml ` ) Ní féidir a bheith suite ann go díreach. Ina áit sin, a `cóip-mhuinín` init mounts coimeádán an ConfigMaps faoi `Seirbhís do Chustaiméirí` agus cóipeanna an dá comhaid isteach sa `ábhar / erddap` toirt roimh an ERDDAP Tosaíonn coimeádán.
 
 Cruthaigh comhad ainmnithe `imscaradh.yaml` :
 
@@ -60,9 +60,26 @@ spec:
       labels:
         app: erddap
     spec:
+      initContainers:
+      - name: copy-config
+        image: ghcr.io/erddap/erddap:v2.31.3
+        command:
+          - /bin/sh
+          - -c
+          - cp /erddap-config/setup/setup.xml /erddap-config/datasets/datasets.xml /usr/local/tomcat/content/erddap/
+        volumeMounts:
+        - name: erddap-storage
+          mountPath: /usr/local/tomcat/content/erddap
+          subPath: config
+        - name: setup-xml
+          mountPath: /erddap-config/setup
+          readOnly: true
+        - name: datasets-xml
+          mountPath: /erddap-config/datasets
+          readOnly: true
       containers:
       - name: erddap
-        image: ghcr.io/erddap/erddap:v2.30.0
+        image: ghcr.io/erddap/erddap:v2.31.3
         imagePullPolicy: "Always"
         ports:
         - name: http
@@ -120,6 +137,12 @@ spec:
       - name: erddap-storage
         persistentVolumeClaim:
           claimName: erddap-pvc
+      - name: setup-xml
+        configMap: 
+          name: setup-xml
+      - name: datasets-xml
+        configMap:
+          name: datasets-xml
 ```
 -  **TZ** : Socraigh an t-amchrios don fhreastalaí Tomcat agus ERDDAP™ logs.
 

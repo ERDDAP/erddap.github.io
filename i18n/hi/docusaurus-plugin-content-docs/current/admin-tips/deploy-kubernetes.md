@@ -38,10 +38,10 @@ spec:
 तैनाती प्रकट होने का प्रबंधन करता है ERDDAP™ खुद को पोड करें। हम लंबी अवधि के समर्थन के साथ आधिकारिक erddap/erddap Docker छवि का उपयोग करने की सलाह देते हैं।
 
 :::जानकारी
-मई 2026 तक [v2.30.0](https://github.com/erddap/erddap/pkgs/container/erddap/779906687?tag=v2.30.0) नवीनतम संस्करण था। कभी-कभी सुरक्षा कमजोरियों के साथ रहने के लिए इसे फिर से लागू करने के लिए बुद्धिमान है।
+नवम्बर 2026 तक [v2.3.1.3](https://github.com/erddap/erddap/pkgs/container/erddap) नवीनतम संस्करण था। कभी-कभी सुरक्षा कमजोरियों के साथ रहने के लिए इसे फिर से लागू करने के लिए बुद्धिमान है।
 :::
 
-इस विन्यास में, हम टाइमज़ोन सेटिंग्स को संभालने के लिए प्रमुख पर्यावरण चर इंजेक्ट करते हैं, यह सुनिश्चित करते हैं कि टॉमकैट के पास स्टोरेज वॉल्यूम के लिए सही रीड / राइट अनुमतियां हैं, और बताते हैं कि टॉमकैट के पास स्टोरेज वॉल्यूम के लिए सही रीड / राइट अनुमतियां हैं। ERDDAP™ कैसे ठीक से यूआरएल रूट करने के लिए जब एक Kubernetes प्रवेश के पीछे बैठे। हम पीवीसी को भी माउंट करते हैं `/erddapData`   (डिफ़ॉल्ट `बड़ाParentDirectory` ) इंजेक्शन datasets.xml और सेटअप.xml में `/usr/local/tomcat/content/erddap` ।
+इस विन्यास में, हम टाइमज़ोन सेटिंग्स को संभालने के लिए प्रमुख पर्यावरण चर इंजेक्ट करते हैं, यह सुनिश्चित करते हैं कि टॉमकैट के पास स्टोरेज वॉल्यूम के लिए सही रीड / राइट अनुमतियां हैं, और बताते हैं कि टॉमकैट के पास स्टोरेज वॉल्यूम के लिए सही रीड / राइट अनुमतियां हैं। ERDDAP™ कैसे ठीक से यूआरएल रूट करने के लिए जब एक Kubernetes प्रवेश के पीछे बैठे। हम पीवीसी को भी माउंट करते हैं `/erddapData`   (डिफ़ॉल्ट `बड़ाParentDirectory` ) । V2.31 के बाद से छवि प्रविष्टि बिंदु रन `कोन -R` पर `/usr/local/tomcat/content/erddap` और असफलता पर बाहर निकलता है, इसलिए पठनीय रूप से ConfigMaps ( `साइटमैप` , ` datasets.xml ` ) वहाँ सीधे माउंट नहीं किया जा सकता है। इसके बजाय, एक `प्रतिलिपि-config` इनिट कंटेनर ने कन्फिगर मैप्स को नीचे माउंट किया `/erddap-config` और दोनों फाइलों को फाइलों में कॉपी करें `सामग्री / erddap` इससे पहले ERDDAP कंटेनर शुरू होता है।
 
 नाम की एक फ़ाइल बनाएं `तैनाती.yaml` :
 
@@ -60,9 +60,26 @@ spec:
       labels:
         app: erddap
     spec:
+      initContainers:
+      - name: copy-config
+        image: ghcr.io/erddap/erddap:v2.31.3
+        command:
+          - /bin/sh
+          - -c
+          - cp /erddap-config/setup/setup.xml /erddap-config/datasets/datasets.xml /usr/local/tomcat/content/erddap/
+        volumeMounts:
+        - name: erddap-storage
+          mountPath: /usr/local/tomcat/content/erddap
+          subPath: config
+        - name: setup-xml
+          mountPath: /erddap-config/setup
+          readOnly: true
+        - name: datasets-xml
+          mountPath: /erddap-config/datasets
+          readOnly: true
       containers:
       - name: erddap
-        image: ghcr.io/erddap/erddap:v2.30.0
+        image: ghcr.io/erddap/erddap:v2.31.3
         imagePullPolicy: "Always"
         ports:
         - name: http
@@ -120,6 +137,12 @@ spec:
       - name: erddap-storage
         persistentVolumeClaim:
           claimName: erddap-pvc
+      - name: setup-xml
+        configMap: 
+          name: setup-xml
+      - name: datasets-xml
+        configMap:
+          name: datasets-xml
 ```
 -  **TZ** : टॉमकैट सर्वर के लिए टाइमज़ोन सेट करता है और ERDDAP™ लॉग
 

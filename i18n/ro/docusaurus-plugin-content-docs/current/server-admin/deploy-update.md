@@ -11,8 +11,8 @@ Cum se face o actualizare a unei existenţe ERDDAP™ pe serverul dumneavoastră
 2. Dacă sunteți actualizarea de la ERDDAP™ versiunea 2.18 sau mai jos, trebuie să comutați la Java 25 (sau mai nou) şi Tomcat 10. A se vedea regulat ERDDAP™ instrucțiuni de instalare pentru [ Java ](/docs/server-admin/deploy-install#java) şi [Tomcat](/docs/server-admin/deploy-install#tomcat) . Va trebui, de asemenea, să copiezi _tomcat_/content/erddap director de la vechea ta instalare Tomcat la noua ta instalare Tomcat.
 
 ## Descărcare{#download} 
-3. Descărcare [erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war) în _tomcat_/webapps.
-     (versiunea 231.1, 719,561,982 bytes, MD5=2F6D2B2992B3233CB918B80629A09853, datată 2026-09-03) 
+3. Descărcare [erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.4/ERDDAP-2.31.4.war) __ în `Tomcat/Webapps` .
+     (versiunea 2.31.4, 718,218,131 bytes, MD5=9DFBF6B6FA58F6A29254E11C5BFB146E, datată 2026-12-06) 
      
 ## message.xml{#messagesxml} 
 4. 

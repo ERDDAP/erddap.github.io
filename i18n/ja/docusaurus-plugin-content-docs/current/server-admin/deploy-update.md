@@ -11,8 +11,8 @@ sidebar_position: 2
 2. からアップグレードする場合 ERDDAP™ バージョン 2.18 以下, 切り替える必要があります。 Java 25 日 (または新しい) 関連するTomcat 10. 定番を見る ERDDAP™ 取付けの指示のための [ Java ](/docs/server-admin/deploy-install#java) そして、 [トムキャット](/docs/server-admin/deploy-install#tomcat) お問い合わせ コピーする必要もあります _tomcat_/content/erddap 古いTomcatインストールから新しいTomcatインストールまでのディレクトリ。
 
 ## ダウンロード{#download} 
-3. ダウンロード [erddap.warの](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war) _tomcat_/webapps に。
-     (バージョン 2.31.1、719,561,982 バイト、MD5=2F6D2B2992B3233CB918B80629A09853、日付 2026-09-03) 
+3. ダウンロード [erddap.warの](https://github.com/ERDDAP/erddap/releases/download/v2.31.4/ERDDAP-2.31.4.war) __ に `tomcat/webappsの使い方` お問い合わせ
+     (バージョン2.31.4、718,218,131バイト、MD5=9DFBF6B6FA58F6A29254E11C5BFB146E、日付 2026-12-06) 
      
 ## メッセージ.xml{#messagesxml} 
 4. 

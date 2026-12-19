@@ -38,10 +38,10 @@ spec:
 ظاہر ظاہری کا انتظام کرتا ہے۔ ERDDAP™ خود کود. ہم طویل عرصے تک معاونت کے ساتھ سرکاری ایرڈاپ/رڈاپ ڈکر تصویر استعمال کرتے ہیں۔
 
 :::معلومات
-جیسا کہ مئی 2026ء کی بات ہے۔ ['وی2.30.0](https://github.com/erddap/erddap/pkgs/container/erddap/779906687?tag=v2.30.0) تازہ ترین ورژن تھا۔ حفاظتی سرگرمیوں کے ساتھ وقتاًفوقتاً دوبارہ رہنا دانشمندی کی بات ہے۔
+نومبر 2026ء کی حیثیت سے۔ ['وی2,31.3](https://github.com/erddap/erddap/pkgs/container/erddap) تازہ ترین ورژن تھا۔ حفاظتی سرگرمیوں کے ساتھ وقتاًفوقتاً دوبارہ رہنا دانشمندی کی بات ہے۔
 :::
 
-اس ڈھانچے میں، ہم نے کلیدی ماحول تبدیل کر دیا ہے تاکہ ٹائمز کی ترتیبات کو حل کیا جا سکے، ٹامکاٹ کو ذخیرہ کرنے کے لیے درست پڑھا / لکھنے کے اجازے موجود ہیں ERDDAP™ جب کوبرنیٹس انگریس کے پیچھے بیٹھا تو درست روٹ URLs کیسے بن سکتا ہے۔ ہم پی وی سی کو بھی ماؤنٹ کرتے ہیں۔ `/ بچہ`   (طے شدہ `بڑے کیمیائی مرکبات` ) کھانے کے لئے datasets.xml اور برابر برابر بچھے ہوئے قالین `/usr/local/tomcat/content/reddap` . .
+اس ڈھانچے میں، ہم نے کلیدی ماحول تبدیل کر دیا ہے تاکہ ٹائمز کی ترتیبات کو حل کیا جا سکے، ٹامکاٹ کو ذخیرہ کرنے کے لیے درست پڑھا / لکھنے کے اجازے موجود ہیں ERDDAP™ جب کوبرنیٹس انگریس کے پیچھے بیٹھا تو درست روٹ URLs کیسے بن سکتا ہے۔ ہم پی وی سی کو بھی ماؤنٹ کرتے ہیں۔ `/ بچہ`   (طے شدہ `بڑے کیمیائی مرکبات` ) . . چونکہ v2.31 تصویری داخلی پوائنٹ چلتا ہے۔ `کا رائٹر` پر `/usr/local/tomcat/content/reddap` اور ناکامی پر باہر نکالتے ہیں، تو صرف کوفیگ میپس پڑھ لیتے ہیں۔ ( `تیار` : ` datasets.xml ` ) براہ راست وہاں سوار نہیں کیا جا سکتا۔ بجائے، ایک `نقل و حمل` انف‌فِگ میپس کے نیچے `/erdap-dissue` اور دونوں فائلوں کو نقل کرتے ہیں۔ `مواد/اردو` آگے حجم ERDDAP برتن شروع ہوتا ہے ۔
 
 فائل کا نام بنائیں `مَیں نے اُس سے پوچھا : ” کیا مَیں اِس بات پر یقین رکھتا ہوں کہ یہوواہ خدا مجھے معاف کر دے گا ؟ “` :
 
@@ -60,9 +60,26 @@ spec:
       labels:
         app: erddap
     spec:
+      initContainers:
+      - name: copy-config
+        image: ghcr.io/erddap/erddap:v2.31.3
+        command:
+          - /bin/sh
+          - -c
+          - cp /erddap-config/setup/setup.xml /erddap-config/datasets/datasets.xml /usr/local/tomcat/content/erddap/
+        volumeMounts:
+        - name: erddap-storage
+          mountPath: /usr/local/tomcat/content/erddap
+          subPath: config
+        - name: setup-xml
+          mountPath: /erddap-config/setup
+          readOnly: true
+        - name: datasets-xml
+          mountPath: /erddap-config/datasets
+          readOnly: true
       containers:
       - name: erddap
-        image: ghcr.io/erddap/erddap:v2.30.0
+        image: ghcr.io/erddap/erddap:v2.31.3
         imagePullPolicy: "Always"
         ports:
         - name: http
@@ -120,6 +137,12 @@ spec:
       - name: erddap-storage
         persistentVolumeClaim:
           claimName: erddap-pvc
+      - name: setup-xml
+        configMap: 
+          name: setup-xml
+      - name: datasets-xml
+        configMap:
+          name: datasets-xml
 ```
 -  **TZ** : ٹامکاٹ سرور کے لیے ٹائمز سیٹ کرتا ہے اور ERDDAP™ لاگس.
 

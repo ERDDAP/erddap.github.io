@@ -357,9 +357,9 @@ bigParentDirectory の親ディレクトリから bigParentDirectory を作成�
      
 ### erddap をインストールします。 戦争ファイル{#install-the-erddapwar-file} 
 
-4. Linux、Mac、Windows、_ダウンロード [erddap.warの](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war) __ に `tomcat/webappsの使い方` : : :
+4. Linux、Mac、Windows、_ダウンロード [erddap.warの](https://github.com/ERDDAP/erddap/releases/download/v2.31.4/ERDDAP-2.31.4.war) __ に `tomcat/webappsの使い方` : : :
 
-__バージョン2.31.1、719,561,982バイト、MD5=2F6D2B2992B3233CB918B80629A09853、日付 2026-09-03___ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+__Version 2.31.4、718,218,131バイト、MD5=9DFBF6B6FA58F6A29254E11C5BFB146E、日付 2026-12-06___
 
 .war ファイルは高解像度の海岸線、境界線、および関連するデータがマップを作成する必要があるため大きいです。
 
@@ -377,6 +377,7 @@ __バージョン2.31.1、719,561,982バイト、MD5=2F6D2B2992B3233CB918B80629A
    *  [2.28.1の](https://github.com/ERDDAP/erddap/releases/download/v2.28.1/erddap.war)   (622,676,238 バイト、MD5=48b4226045f950c8a8d69ef9521b9bc9、日付 2025-09-05) 
    *  [2.29.0](https://github.com/ERDDAP/erddap/releases/download/v2.29.0/erddap.war)   (706,788,135バイト、MD5=A5ED0DCC8D46CA27640FFEB8CE4A8560、日付 2025-12-15) 
    *  [2.30.0の](https://github.com/ERDDAP/erddap/releases/download/v2.30.0/ERDDAP-2.30.0.war)   (706,939,121 バイト、MD5=CDC4B3D82A20B33A6623B85312F6DC21、日付 2026-04-06) 
+   *  [2019年12月12日](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war)   (719,561,982バイト、MD5=2F6D2B2992B3233CB918B80629A09853、日付 2026-09-03) 
 
 ### プロキシの設定 (展開固有の)  {#proxy} 
 

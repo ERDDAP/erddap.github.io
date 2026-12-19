@@ -38,10 +38,10 @@ spec:
 展開マニフェストは、 ERDDAP™ ポッド自体。 erddap/erddap Docker の公式イメージを長期サポートで使用することをお勧めします。
 
 :::インフォメーション
-2026年5月現在 [v2.30.0の](https://github.com/erddap/erddap/pkgs/container/erddap/779906687?tag=v2.30.0) 最新バージョンでした。 セキュリティの脆弱性を保ちつつ、時折再採用することが賢明です。
+2026年11月現在 [v2.31.3の](https://github.com/erddap/erddap/pkgs/container/erddap) 最新バージョンでした。 セキュリティの脆弱性を保ちつつ、時折再採用することが賢明です。
 :::
 
-この設定では、タイムゾーンの設定を処理するために重要な環境変数を注入し、Tomcat がストレージボリュームの正しい読み書き権限を持っていることを確認し、 ERDDAP™ Kubernetes Ingressの背後にあるURLを適切にルートする方法。 私達はまたポリ塩化ビニールをに取付けます `/erddapデータ`   (デフォルト `bigParentディレクトリ` ) 注入するために datasets.xml と setup.xml に `/usr/local/tomcat/content/erddap/ja/ja/ja/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html` お問い合わせ
+この設定では、タイムゾーンの設定を処理するために重要な環境変数を注入し、Tomcat がストレージボリュームの正しい読み書き権限を持っていることを確認し、 ERDDAP™ Kubernetes Ingressの背後にあるURLを適切にルートする方法。 私達はまたポリ塩化ビニールをに取付けます `/erddapデータ`   (デフォルト `bigParentディレクトリ` ) お問い合わせ v2.31以降、画像のエントリーポイントが実行される `クラウン -R` お問い合わせ `/usr/local/tomcat/content/erddap/ja/ja/ja/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html/html` そして、失敗時に終了します。そのため、読み込み専用のConfigMaps ( `セットアップ。xml` , ` datasets.xml ` ) 直接取付けることができません。 代わりに、 `コピーコンフィグ` init コンテナは ConfigMap を下にマウントします。 `/erddap の設定` 両方のファイルをコピーする `コンテンツ/erddap` 前のボリューム ERDDAP コンテナが始まります。
 
 名前付きファイルを作成する `デプロイメント.yaml` : : :
 
@@ -60,9 +60,26 @@ spec:
       labels:
         app: erddap
     spec:
+      initContainers:
+      - name: copy-config
+        image: ghcr.io/erddap/erddap:v2.31.3
+        command:
+          - /bin/sh
+          - -c
+          - cp /erddap-config/setup/setup.xml /erddap-config/datasets/datasets.xml /usr/local/tomcat/content/erddap/
+        volumeMounts:
+        - name: erddap-storage
+          mountPath: /usr/local/tomcat/content/erddap
+          subPath: config
+        - name: setup-xml
+          mountPath: /erddap-config/setup
+          readOnly: true
+        - name: datasets-xml
+          mountPath: /erddap-config/datasets
+          readOnly: true
       containers:
       - name: erddap
-        image: ghcr.io/erddap/erddap:v2.30.0
+        image: ghcr.io/erddap/erddap:v2.31.3
         imagePullPolicy: "Always"
         ports:
         - name: http
@@ -120,6 +137,12 @@ spec:
       - name: erddap-storage
         persistentVolumeClaim:
           claimName: erddap-pvc
+      - name: setup-xml
+        configMap: 
+          name: setup-xml
+      - name: datasets-xml
+        configMap:
+          name: datasets-xml
 ```
 -  **ツイート** : : : Tomcat サーバーのタイムゾーンを設定します。 ERDDAP™ ログイン
 

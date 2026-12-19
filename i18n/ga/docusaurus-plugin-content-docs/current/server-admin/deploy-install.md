@@ -357,9 +357,9 @@ Is smaoineamh maith a fhíorú go bhfuil an toradh go maith XML trí ghreamú an
      
 ### Suiteáil an erddap. comhad cogadh{#install-the-erddapwar-file} 
 
-4. Ar Linux, Mac, agus Windows, __download [erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war) _ isteach `riachtanais uisce: measartha` :
+4. Ar Linux, Mac, agus Windows, __download [erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.4/ERDDAP-2.31.4.war) _ isteach `riachtanais uisce: measartha` :
 
-__Version 2.31.1, 719,561,982 beart, MD5 = 2F6D2B2992B3233CB918B80629A09853, dátaithe Clár na dToghthóirí
+__Version 2.31.4, 718,218,131 beart, MD5 = 9DFB6FA58F6A29254E11C5BF146E, dátaithe 2026-12
 
 Is é an comhad .war mór toisc go bhfuil sé chósta réiteach ard, teorainn, agus sonraí ingearchló is gá chun léarscáileanna a chruthú.
 
@@ -377,6 +377,7 @@ Tá roinnt leaganacha roimhe seo ar fáil freisin.
    *  [2.28.1](https://github.com/ERDDAP/erddap/releases/download/v2.28.1/erddap.war)   (622,676,238 beart, MD5 = 48b4226045f950c8d69ef9521b9bc9, dar dáta 2025-09-05) 
    *  [2.2.0](https://github.com/ERDDAP/erddap/releases/download/v2.29.0/erddap.war)   (706,788,135 beart, MD5 = A5ED0DCC8D46CA27640FFEB8CE4A8560, dar dáta 2025-12-15) 
    *  [2.3.](https://github.com/ERDDAP/erddap/releases/download/v2.30.0/ERDDAP-2.30.0.war)   (706,939,121 beart, MD5 = CDC4B3D82A20B33A6623B85312F6DC21, dar dáta 2026-04-06) 
+   *  [2.3.1.](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war)   (719,561,982 beart, MD5 = 2F6D2B2992B3233CB918B80629A09853, dátaithe 2026-09-03) 
 
 ### Cumraigh seachfhreastalaí (internet)  {#proxy} 
 

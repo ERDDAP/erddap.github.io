@@ -357,9 +357,9 @@ es ist eine gute Idee, zu überprüfen, ob das Ergebnis gut gebildet XML ist, in
      
 ### Installieren Sie das Erddap. Kriegsakte{#install-the-erddapwar-file} 
 
-4. Auf Linux, Mac und Windows, __download [Erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war) Ich bin in der Lage. `tomcat/webapps` :
+4. Auf Linux, Mac und Windows, __download [Erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.4/ERDDAP-2.31.4.war) Ich bin in der Lage. `tomcat/webapps` :
 
-__ 2.3Version1.1, 719.561,982 Bytes, MD5=2F6D2B2992B3233CB918B80629A09853, datiert 2026-09-03___
+__ 2.3Version1.4, 718,218,131 Bytes, MD5=9DFBF6B6FA58F6A29254E11C5BFB146E, datiert 2026-12-06__
 
 Die .war-Datei ist groß, weil sie hochauflösende Küste, Grenze und Höhendaten enthält, die benötigt werden, um Karten zu erstellen.
 
@@ -377,6 +377,7 @@ Einige vorherige Versionen sind ebenfalls verfügbar.
    *  [2.28.1](https://github.com/ERDDAP/erddap/releases/download/v2.28.1/erddap.war)   (622,676,238 Bytes, MD5=48b4226045f950c8a8d69ef9521b9bc9, datiert 2025-09-05) 
    *  [2.29.0](https://github.com/ERDDAP/erddap/releases/download/v2.29.0/erddap.war)   (706,788,135 Bytes, MD5=A5ED0DCC8D46CA27640FFEB8CE4A8560, datiert 2025-12-15) 
    *  [2.30.0](https://github.com/ERDDAP/erddap/releases/download/v2.30.0/ERDDAP-2.30.0.war)   (706,939,121 Bytes, MD5=CDC4B3D82A20B33A6623B85312F6DC21, datiert 2026-04-06) 
+   *  [ANHANG](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war)   (719.561,982 Bytes, MD5=2F6D2B2992B3233CB918B80629A09853, datiert 2026-09-03) 
 
 ### Proxy konfigurieren (spezifisch)  {#proxy} 
 

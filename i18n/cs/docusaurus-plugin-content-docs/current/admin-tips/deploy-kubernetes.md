@@ -38,10 +38,10 @@ spec:
 manifest nasazení řídí ERDDAP™ Pod sám. Doporučujeme použít oficiální erddap/erddap Docker obrázek s dlouhodobou podporou.
 
 :::Informace
-Od května 2026 [v2. 30. 0](https://github.com/erddap/erddap/pkgs/container/erddap/779906687?tag=v2.30.0) byla poslední verze. Je moudré občas se přemístit, aby se udržely bezpečnostní slabiny.
+Od listopadu 2026 [v2. 31, 3](https://github.com/erddap/erddap/pkgs/container/erddap) byla poslední verze. Je moudré občas se přemístit, aby se udržely bezpečnostní slabiny.
 :::
 
-V této konfiguraci vstřikujeme klíčové proměnné prostředí, abychom zvládli nastavení časového pásma, zajistíme, aby měl Tomcat správná oprávnění ke čtení/zapsání pro objem úložiště, a řekneme ERDDAP™ jak správně směrovat URL při sezení za Kubernetes Ingress. Také namontujeme PVC na `/erddapData`   (výchozí `velkýRodič rodičů` ) k aplikaci injekce datasets.xml a nastavení.xml do `/usr/local/tomcat/content/erddap` .
+V této konfiguraci vstřikujeme klíčové proměnné prostředí, abychom zvládli nastavení časového pásma, zajistíme, aby měl Tomcat správná oprávnění ke čtení/zapsání pro objem úložiště, a řekneme ERDDAP™ jak správně směrovat URL při sezení za Kubernetes Ingress. Také namontujeme PVC na `/erddapData`   (výchozí `velkýRodič rodičů` ) . Od v2.31 běží vstupní bod obrazu `Chown - R` na `/usr/local/tomcat/content/erddap` a výstupy při selhání, takže pouze čtení ConfigMaps ( `setup.xml` , ` datasets.xml ` ) nemůže být namontován přímo tam. Místo toho `copy-config` init kontejner připojí ConfigMaps pod `/erddap-config` a kopie obou souborů do `obsah/erddap` objem před ERDDAP Kontejner začíná.
 
 Vytvořit soubor s názvem `nasazení.yaml` :
 
@@ -60,9 +60,26 @@ spec:
       labels:
         app: erddap
     spec:
+      initContainers:
+      - name: copy-config
+        image: ghcr.io/erddap/erddap:v2.31.3
+        command:
+          - /bin/sh
+          - -c
+          - cp /erddap-config/setup/setup.xml /erddap-config/datasets/datasets.xml /usr/local/tomcat/content/erddap/
+        volumeMounts:
+        - name: erddap-storage
+          mountPath: /usr/local/tomcat/content/erddap
+          subPath: config
+        - name: setup-xml
+          mountPath: /erddap-config/setup
+          readOnly: true
+        - name: datasets-xml
+          mountPath: /erddap-config/datasets
+          readOnly: true
       containers:
       - name: erddap
-        image: ghcr.io/erddap/erddap:v2.30.0
+        image: ghcr.io/erddap/erddap:v2.31.3
         imagePullPolicy: "Always"
         ports:
         - name: http
@@ -120,6 +137,12 @@ spec:
       - name: erddap-storage
         persistentVolumeClaim:
           claimName: erddap-pvc
+      - name: setup-xml
+        configMap: 
+          name: setup-xml
+      - name: datasets-xml
+        configMap:
+          name: datasets-xml
 ```
 -  **TZ** : Nastavuje časové pásmo pro server Tomcat a ERDDAP™ záznamy.
 

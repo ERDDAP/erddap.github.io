@@ -38,10 +38,10 @@ spec:
 Η δήλωση ανάπτυξης διαχειρίζεται το ERDDAP™ Το ίδιο το σκάφος. Σας συνιστούμε να χρησιμοποιήσετε την επίσημη εικόνα erddap/erddap Docker με μακροπρόθεσμη υποστήριξη.
 
 :::Πληροφορίες
-Από τον Μάιο του 2026, [v2.30,00](https://github.com/erddap/erddap/pkgs/container/erddap/779906687?tag=v2.30.0) ήταν η τελευταία έκδοση. Είναι σοφό να επαναλειτουργούμε περιστασιακά για να συμβαδίζουμε με τα τρωτά σημεία ασφαλείας.
+Από τον Νοέμβριο του 2026, [v2.31.31.3](https://github.com/erddap/erddap/pkgs/container/erddap) ήταν η τελευταία έκδοση. Είναι σοφό να επαναλειτουργούμε περιστασιακά για να συμβαδίζουμε με τα τρωτά σημεία ασφαλείας.
 :::
 
-Σε αυτές τις ρυθμίσεις, εγχύουμε βασικές μεταβλητές περιβάλλοντος για να χειριστούμε τις ρυθμίσεις της ζώνης χρόνου, να διασφαλίσουμε ότι το Tomcat έχει τις σωστές άδειες ανάγνωσης/γραφής για τον όγκο αποθήκευσης, και να πούμε ERDDAP™ πώς να δρομολογήσει σωστά URLs όταν κάθεται πίσω από ένα Kubernetes Ingress. Επίσης τοποθετούμε το PVC σε `/erddapData`   (το προκαθορισμένο `bigParentΚατάλογος` ) να ενέσετε το datasets.xml και setup.xml σε `/usr/local/tomcat/content/erddap` .
+Σε αυτές τις ρυθμίσεις, εγχύουμε βασικές μεταβλητές περιβάλλοντος για να χειριστούμε τις ρυθμίσεις της ζώνης χρόνου, να διασφαλίσουμε ότι το Tomcat έχει τις σωστές άδειες ανάγνωσης/γραφής για τον όγκο αποθήκευσης, και να πούμε ERDDAP™ πώς να δρομολογήσει σωστά URLs όταν κάθεται πίσω από ένα Kubernetes Ingress. Επίσης τοποθετούμε το PVC σε `/erddapData`   (το προκαθορισμένο `bigParentΚατάλογος` ) . Από v2.11 το σημείο εισόδου της εικόνας τρέχει `τεμαχισμός -R` Εμπρός `/usr/local/tomcat/content/erddap` και εξόδους κατά την αποτυχία, έτσι ώστε μόνο ανάγνωσης ConfigMaps ( `setup.xml` , ` datasets.xml ` ) δεν μπορεί να τοποθετηθεί εκεί απευθείας. Αντίθετα, `Αντιγραφή ρυθμίσεων` Το εσωτερικό δοχείο τοποθετεί το ConfigMaps κάτω `/erddap-config` και αντιγράφει τα δύο αρχεία στο `περιεχόμενο/μερίδιο` όγκος πριν από την ERDDAP Το κοντέινερ ξεκινά.
 
 Δημιουργία ενός αρχείου με όνομα `Ανάπτυξη.yaml` :
 
@@ -60,9 +60,26 @@ spec:
       labels:
         app: erddap
     spec:
+      initContainers:
+      - name: copy-config
+        image: ghcr.io/erddap/erddap:v2.31.3
+        command:
+          - /bin/sh
+          - -c
+          - cp /erddap-config/setup/setup.xml /erddap-config/datasets/datasets.xml /usr/local/tomcat/content/erddap/
+        volumeMounts:
+        - name: erddap-storage
+          mountPath: /usr/local/tomcat/content/erddap
+          subPath: config
+        - name: setup-xml
+          mountPath: /erddap-config/setup
+          readOnly: true
+        - name: datasets-xml
+          mountPath: /erddap-config/datasets
+          readOnly: true
       containers:
       - name: erddap
-        image: ghcr.io/erddap/erddap:v2.30.0
+        image: ghcr.io/erddap/erddap:v2.31.3
         imagePullPolicy: "Always"
         ports:
         - name: http
@@ -120,6 +137,12 @@ spec:
       - name: erddap-storage
         persistentVolumeClaim:
           claimName: erddap-pvc
+      - name: setup-xml
+        configMap: 
+          name: setup-xml
+      - name: datasets-xml
+        configMap:
+          name: datasets-xml
 ```
 -  **ΤΖ** : Ορισμός της ζώνης ώρας για τον εξυπηρετητή Tomcat και ERDDAP™ Κορμοί.
 
