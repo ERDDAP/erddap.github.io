@@ -11,6 +11,10 @@
     "message": "หมอ",
     "description": "Navbar item with label Docs"
   },
+  "item.label.Changes": {
+    "message": "เปลี่ยน",
+    "description": "Navbar item with label Changes"
+  },
   "item.label.Governance": {
     "message": "การ ปกครอง",
     "description": "Navbar item with label Governance"

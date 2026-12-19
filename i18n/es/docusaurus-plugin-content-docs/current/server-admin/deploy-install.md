@@ -8,10 +8,10 @@ Cómo hacer la configuración inicial ERDDAP™ en su servidor
  ERDDAP™ puede ejecutarse en cualquier servidor que soporta Java y Tomcat (y otros servidores de aplicaciones como Jetty, pero no los apoyamos) .
  ERDDAP™ ha sido probado en Linux (incluido en el AWS de Amazon) , Mac y ordenadores Windows.
 
-*  **Docker** -- Proporcionamos [ ERDDAP™ en un contenedor Docker](https://hub.docker.com/r/erddap/erddap) 
+*  **Docker** - Proporcionamos [ ERDDAP™ en un contenedor Docker](https://hub.docker.com/r/erddap/erddap) 
 IOOS ahora ofrece un [Guía de inicio rápido ERDDAP™ en un contenedor Docker](https://ioos.github.io/erddap-gold-standard/index.html) .
 Es el estándar. ERDDAP™ instalación, en un contenedor Docker.
-A través de Docker Compongamos que proporcionamos maneras fáciles de establecer ssl y monitoreo, leer más [Documentación de Docker](https://github.com/ERDDAP/erddap/blob/main/DOCKER.md) .
+A través de Docker Compose proporcionamos maneras fáciles de configurar ssl y monitoreo, leer más [Documentación de Docker](https://github.com/ERDDAP/erddap/blob/main/DOCKER.md) .
 Si ya usas Docker, probablemente preferirás la versión Docker.
 Si usted está buscando para ejecutar en los servicios de la nube usted probablemente prefiere la versión Docker.
 *  **Amazon** -- Si usted está instalando ERDDAP™ en una instancia de Amazon Web Services EC2, ver esto [Amazon Web Services Overview](/docs/server-admin/additional-information#amazon) primero.
@@ -33,8 +33,8 @@ en particular, ERDDAP™ puede ser incapaz de borrar y/o renombrar archivos ráp
 Por razones de seguridad, es casi siempre mejor utilizar la última versión de Java 25.
 Por favor, descargar e instalar la última versión de
     [OpenJDK de Adoptium (Temurin) 25 (LTS) ](https://adoptium.net/temurin/releases/?version=25) .
-Para verificar la instalación, ejecutar `/javaJreBinDirectory/java -versión` Por ejemplo
-    `/usr/local/jdk-25.0.1+8/jre/bin/java -versión` .
+Para verificar la instalación, ejecutar `/javaJreBinDirectory/java -version` Por ejemplo
+    `/usr/local/jdk-25.0.1+8/jre/bin/java -version` .
 
     ERDDAP™ obras con Java de otras fuentes, pero recomendamos Adoptium porque es el principal, apoyado por la comunidad,
 gratis (como en cerveza y discurso) versión de Java 25 que ofrece soporte a largo plazo (actualizaciones gratuitas durante muchos años pasado la liberación inicial) .
@@ -44,8 +44,8 @@ Por razones de seguridad, por favor, actualice su ERDDAP 's versión de Java per
      
 ## Tomcat{#tomcat} 
 
-2.  [Configuración](#tomcat)   [Tomcat](https://tomcat.apache.org) . Tomcat es el más utilizado Java Servidor de aplicación,
-que es Java software que se encuentra entre los servicios de red del sistema operativo y Java software servidor como ERDDAP™ .
+2.  [Configuración](#tomcat)   [Tomcat](https://tomcat.apache.org) . Tomcat es el más utilizado Java Servidor de aplicaciones,
+que es Java software que se interpone entre los servicios de red del sistema operativo Java software servidor como ERDDAP™ .
 Es software libre y de código abierto (FOSS) .
 
 Puedes usar otro Java Application Server (por ejemplo, Jetty) , pero sólo probamos con y apoyamos a Tomcat.
@@ -54,7 +54,7 @@ Puedes usar otro Java Application Server (por ejemplo, Jetty) , pero sólo proba
 Por razones de seguridad, es casi siempre mejor utilizar la última versión de Tomcat 10 (no son aceptables) 
 que está diseñado para trabajar con Java 25 o más nuevo. A continuación, el directorio Tomcat se denominará `tomcat` .
 
-__Warning&#33; Si ya tienes un Tomcat ejecutando alguna otra aplicación web (especialmente THREDDS) , te recomendamos que instales ERDDAP™ dentro
+ Warning&#33; Si ya tienes un Tomcat ejecutando alguna otra aplicación web (especialmente THREDDS) , te recomendamos que instales ERDDAP™ dentro
       [un segundo Tomcat](/docs/server-admin/additional-information#second-tomcat) , porque ERDDAP™ necesita diferentes configuraciones de Tomcat
 y no debería tener que lidiar con otras aplicaciones para la memoria.
 
@@ -62,8 +62,8 @@ y no debería tener que lidiar con otras aplicaciones para la memoria.
 Recomendamos desempacarlo en `/usr/local` .
      * En un Mac, Tomcat probablemente ya está instalado en `/Library/Tomcat` , pero debe actualizarlo a la última versión de Tomcat 10.
 Si lo descargas, [descargar el "Core" "tar .gz " Distribución Tomcat](https://tomcat.apache.org/download-10.cgi) y desempacarlo `/Library/Tomcat` .
-     * En Windows, usted puede [descargar la distribución "Core" "zip" Tomcat](https://tomcat.apache.org/download-10.cgi) 
-        (que no se mete con el registro de Windows y que controla desde una línea de comando DOS) y deshacerlo en un directorio apropiado.
+     * En Windows, puede [descargar la distribución "Core" "zip" Tomcat](https://tomcat.apache.org/download-10.cgi) 
+        (que no se mete con el registro de Windows y que controla desde una línea de comandos DOS) y deshacerlo en un directorio apropiado.
         (Para el desarrollo, utilizamos la distribución "Core" "zip". Hacemos un `/programas` directorio y deshacerlo allí.) 
 O puede descargar la distribución "Core" "64-bit Windows zip", que incluye más características.
 Si la distribución es un instalador de Windows, probablemente pondrá a Tomcat, por ejemplo, `/ Archivos de programa /apache-tomcat-10.0.23` .
@@ -74,16 +74,16 @@ Si la distribución es un instalador de Windows, probablemente pondrá a Tomcat,
    (uno para `"Puente Connector"` y uno para `"Puente Conector"` ) .
    1.  (Recomendado) Aumentar el `conexión Timeout` valor del parámetro, quizás a 300000 (milisegundos, que es 5 minutos) .
    2.  (Recomendado) Añadir un nuevo parámetro: `relaxedQueryChars="[] | "` . Esto es opcional y ligeramente menos seguro,
-pero elimina la necesidad de que los usuarios codifican por ciento estos caracteres cuando se presentan en los parámetros de la URL de solicitud del usuario.
+pero elimina la necesidad de que los usuarios codifican por ciento estos caracteres cuando se presentan en los parámetros de la URL de solicitud de un usuario.
              
 ### content.xml{#contentxml} 
 
-* context.xml -- Caché de recursos - In `tomcat/conf/context.xml` , justo antes del ` </Context> ` etiqueta, cambiar la etiqueta Recursos
-   (o añadirlo si no está allí) para establecer el caché Parámetro MaxSize a 80000:
+* context.xml -- Recursos Cache - En `tomcat/conf/context.xml` , justo antes del ` </Context> ` etiqueta, cambiar la etiqueta Recursos
+   (o añadirlo si no está allí) para establecer el parámetro cacheMaxSize a 80000:
   ```
   <Resources cachingAllowed="true" cacheMaxSize="80000" />
   ```
-Esto evita numerosas advertencias en catalina. que todo comienza con
+Esto evita numerosas advertencias en catalina.out que todo comienza con
   ```
   WARNING [main] org.apache.catalina.webresources.Cache.getResource Unable to add the resource at [/WEB-INF/classes/...]
   ```
@@ -99,14 +99,14 @@ Esto evita numerosas advertencias en catalina. que todo comienza con
 
 ### Seguridad{#security} 
          
-* Recomendación de seguridad: See [estas instrucciones](https://tomcat.apache.org/tomcat-10.0-doc/security-howto.html) para aumentar la seguridad
+* Recomendación de seguridad: Véase [estas instrucciones](https://tomcat.apache.org/tomcat-10.0-doc/security-howto.html) para aumentar la seguridad
 su instalación de Tomcat, especialmente para servidores públicos.
          
 * Para público ERDDAP™ instalaciones en Linux y Macs, es mejor configurar Tomcat (el programa) como perteneciente al usuario `tomcat` 
    (un usuario separado con permisos limitados y que [no tiene contraseña](https://unix.stackexchange.com/questions/56765/creating-an-user-without-a-password) ) .
-Así, sólo el super usuario puede cambiar a actuar como usuario `tomcat` . Esto hace imposible que los hackers inicien sesión en su servidor como usuario `tomcat` .
+Así, sólo el super usuario puede cambiar a actuar como usuario `tomcat` Esto hace imposible que los hackers inicien sesión en su servidor como usuario `tomcat` .
 Y en cualquier caso, deberías hacerlo para que el `tomcat` usuario tiene permisos muy limitados en el sistema de archivos del servidor (read+write+ejecute privilegios
-para el `apache-tomcat` árbol del directorio y ` <bigParentDirectory> ` y privilegios sólo lectura para directorios con datos que ERDDAP™ necesita acceso a).
+para el `apache-tomcat` directorio árbol y ` <bigParentDirectory> ` y privilegios sólo lectura para directorios con datos que ERDDAP™ necesita acceso a).
   * Puedes crear el `tomcat` cuenta de usuario (que no tiene contraseña) utilizando el comando:
     ```
     sudo useradd tomcat -s /bin/bash -p '*'
@@ -120,7 +120,7 @@ para el `apache-tomcat` árbol del directorio y ` <bigParentDirectory> ` y privi
     ```
     exit
     ````
-    * Hacer la mayor parte del resto del Tomcat y ERDDAP™ Instrucciones de configuración como usuario `tomcat` . Más tarde, corre. `startup.sh` y `Cállate. #` scripts como usuario `tomcat` 
+    * Hacer la mayor parte del resto del Tomcat y ERDDAP™ Instrucciones de configuración como usuario `tomcat` . Después, corre `startup.sh` y `apagado.sh` scripts como usuario `tomcat` 
 para que Tomcat tenga permiso para escribir a sus archivos de registro.
     * Después de desempacar a Tomcat, del padre del `apache-tomcat` directorio:
       * Cambiar la propiedad del árbol del directorio apache-tomcat al usuario tomcat.
@@ -148,7 +148,7 @@ Establecer variables ambientales de Tomcat
 
 * En Linux y Macs:
 Crear un archivo `tomcat/bin/setenv.sh`   (o Red Hat Enterprise Linux \\[ RHEL \\] , edición `~tomcat/conf/tomcat10.conf` ) para establecer las variables ambientales de Tomcat.
-Este archivo será utilizado por `tomcat/bin/startup.sh` y `Cállate. #` . El archivo debe contener algo como:
+Este archivo será utilizado por `tomcat/bin/startup.sh` y `apagado.sh` . El archivo debe contener algo como:
   ```
   export JAVA_HOME=/usr/local/jdk-25.0.1+8
   export JAVA_OPTS='-server -Djava.awt.headless=true -Xmx1500M -Xms1500M'
@@ -156,8 +156,8 @@ Este archivo será utilizado por `tomcat/bin/startup.sh` y `Cállate. #` . El ar
   export CATALINA_HOME=/usr/local/apache-tomcat-10.0.23
   ```
    (pero sustituya los nombres de directorio de su computadora) .
-   (Si usted ha establecido previamente `JRE_HOME` Puedes quitar eso.) 
-En Macs, probablemente no necesites establecer `JAVA_HOME` .
+   (Si usted ha establecido previamente `JRE HOME` Puedes quitar eso.) 
+En Macs, probablemente no necesites establecer `JAVA HOME` .
 
 * En Windows:
 Crear un archivo `tomcat\bin\\setenv.bat` para establecer las variables ambientales de Tomcat.
@@ -171,20 +171,20 @@ El archivo debe contener algo como:
   ```
    (pero sustituya los nombres de directorio de su computadora) .
 Si esto es sólo para las pruebas locales, eliminar "-servidor".
-   (Si usted ha establecido previamente `JRE_HOME` Puedes quitar eso.) 
+   (Si usted ha establecido previamente `JRE HOME` Puedes quitar eso.) 
 
-El `-Xmx` y `-Xms` la configuración de memoria es importante porque ERDDAP™ funciona mejor con más memoria.
+El `-Xmx` y `-Xms` configuración de memoria son importantes porque ERDDAP™ funciona mejor con más memoria.
 Siempre listo `-Xms` al mismo valor que `-Xmx` .
 
 * Para 32 bits Sistemas operativos y 32 bits Java :
 64 bits Java es mucho mejor que 32 bits Java , pero 32 bits Java funcionará mientras el servidor no esté ocupado.
-Cuanto más memoria física en el servidor mejor: 4+ GB es realmente bueno, 2 GB está bien, menos no se recomienda.
+Cuanto más memoria física en el servidor mejor: 4+ GB es muy buena, 2 GB está bien, menos no se recomienda.
 Con 32 bits Java , incluso con abundante memoria física, Tomcat y Java no funcionará si intentas establecer `-Xmx` mucho por encima de 1500M (1200M en algunas computadoras) .
 Si su servidor tiene menos de 2 GB de memoria, reduzca el `-Xmx` valor (en 'M'egaBytes) a 1/2 de la memoria física del ordenador.
 
 * Para 64 bits Sistemas operativos y 64 bits Java :
 64 bits Java sólo funcionará en un sistema operativo de 64 bits.
-  * Con Java 8, tienes que añadir `-d64` al Tomcat `CATALINA_OPTS` parámetro in `setenv.bat` .
+  * Con Java 8, tienes que añadir `-d64` al Tomcat `CATALINA OPTS` parámetro in `setenv.bat` .
   * Con Java 21, eliges 64 bits Java cuando descargar una versión de Java marcado "64 bit".
 
 Con 64 bits Java , Tomcat Java puede utilizar muy alto `-Xmx` y `-Xms` Ajustes. Cuanto más memoria física en el servidor mejor.
@@ -197,10 +197,10 @@ o en el `bigParentDirectory/logs/ [log.txt](/docs/server-admin/additional-inform
 * In ERDDAP™ 's [log.txt](/docs/server-admin/additional-information#log) archivo, verá muchos "GC (Asignación) " mensajes.
 Esto generalmente no es un problema. Es un mensaje frecuente de un funcionamiento normal Java diciendo que acaba de terminar una basura menor
 colección porque se quedó sin espacio en Eden (la sección del Java salto para objetos muy jóvenes) . Normalmente el mensaje te muestra
-   `la memoriaUseAntes de usar` . Si esos dos números están unidos, significa que la colección de basura no fue productiva.
+   `la memoriaUseAntes de usar` Si esos dos números están unidos, significa que la colección de basura no fue productiva.
 El mensaje es sólo un signo de problemas si es muy frecuente (cada segundo) , no productivo, y los números son grandes y no crecen,
 que en conjunto indican que Java necesita más memoria, está luchando para liberar la memoria, y es incapaz de liberar la memoria.
-Esto puede suceder durante un tiempo estresante, y luego desaparecer. Pero si persiste, eso es un signo de problemas.
+Esto puede ocurrir durante un tiempo estresante, y luego desaparecer. Pero si persiste, eso es un signo de problemas.
 * Si lo ves `java.lang.OutOfMemoryError` S in ERDDAP™ 's [log.txt](/docs/server-admin/additional-information#log) archivo,
 ver [OutOfMemoryError](/docs/server-admin/additional-information#outofmemoryerror) para consejos sobre cómo diagnosticar y resolver los problemas.
          
@@ -227,7 +227,7 @@ y descifrar los archivos de fuentes a un directorio temporal.
 
   * En Linux:
     * Para Linux Adoptium Java distribuciones, ver [estas instrucciones](https://blog.adoptopenjdk.net/2021/01/prerequisites-for-font-support-in-adoptopenjdk/) .
-    * Con otros Java distribuciones: Como `tomcat` usuario, copiar los archivos de fuente en `$JAVA_HOME/lib/fonts` Así que... Java puede encontrar las fuentes.
+    * Con otros Java distribuciones: Como `tomcat` usuario, copiar los archivos de fuente en `$JAVA HOME/lib/fonts` Así que... Java puede encontrar las fuentes.
 Recuerde: si/cuando más tarde se actualiza a una versión más nueva de Java , necesita reinstalar estas fuentes.
   * En Macs: para cada archivo de fuentes, haga doble clic en él y luego haga clic en Instalar Fuente.
   * En Windows 7 y 10: en Windows Explorer, seleccione todos los archivos de fuente. Clic derecho. Haga clic en Instalar.
@@ -244,7 +244,7 @@ Recuerde: si/cuando más tarde se actualiza a una versión más nueva de Java , 
 Tenga en cuenta que por defecto, su Tomcat sólo es accesible por usted. No es accesible públicamente.
   * Windows localhost:
     * Haga clic derecho en el icono Tomcat en la bandeja del sistema, y seleccione "Iniciar servicio".
-    * Ver [ http://127.0.0.1:8080/ ](http://127.0.0.1:8080/) , o quizás [ http://localhost:8080/ ](http://localhost:8080/) , en su navegador. Tenga en cuenta que por defecto, su Tomcat sólo es accesible por usted. No es accesible públicamente.
+    * Vista [ http://127.0.0.1:8080/ ](http://127.0.0.1:8080/) , o quizás [ http://localhost:8080/ ](http://localhost:8080/) , en su navegador. Tenga en cuenta que por defecto, su Tomcat sólo es accesible por usted. No es accesible públicamente.
 
 Deberías ver la página "Felicitaciones" de Tomcat.
 
@@ -280,15 +280,7 @@ Esto es común cuando se está estableciendo ERDDAP™ .
 En Linux, Mac y Windows, descargar [erddapContent .zip ](https://github.com/ERDDAP/erddapContent/releases/download/content1.0.1/erddapContent.zip) 
 y deshacerlo en `tomcat` directorio, creación `tomcat/content/erddap` .
 
-__Version 1.0.1, 20683 bytes, MD5=98a8099e7e674da59fe35e9c96efa7b5, fecha 2025-06-02_
-
-Algunas versiones anteriores también están disponibles:
-
-    *  [2.17](https://github.com/ERDDAP/erddap/releases/download/v2.17/erddapContent.zip)   (19,792 bytes, MD5=8F892616BAEEF2DF0F4BB036DCB4AD7C, fechada 2022-02-16) 
-    *  [2.18](https://github.com/ERDDAP/erddap/releases/download/v2.18/erddapContent.zip)   (19,792 bytes, MD5=8F892616BAEEF2DF0F4BB036DCB4AD7C, fechada 2022-02-16) 
-    *  [2.21](https://github.com/ERDDAP/erddap/releases/download/v2.21/erddapContent.zip)   (19,810 bytes, MD5=1E26F62E7A06191EE68C40B9A29362, de fecha 2022-10-09) 
-    *  [2.22](https://github.com/ERDDAP/erddap/releases/download/v2.22/erddapContent.zip)   (19,810 bytes, MD5=1E26F62E7A06191EE68C40B9A29362, de fecha 2022-12-08) 
-    *  [2.23](https://github.com/ERDDAP/erddap/releases/download/v2.23/erddapContent.zip)   (19,810 bytes, MD5=1E26F62E7A06191EE68C40B9A29362, de fecha 2023-02-27) 
+ Version 1.0.1, 20683 bytes, MD5=98a8099e7e674da59fe35e9c96efa7b5, fecha 2025-06-02 
 
 #### Otros directorios{#other-directory} 
 
@@ -332,7 +324,7 @@ dentro ERDDAP™ archivos de registro y archivos con información sobre conjunto
 ### Medio ambiente{#environment-variables} 
 
 Empezando con ERDDAP™ v2.13, ERDDAP™ los administradores pueden anular cualquier valor en setup.xml especificando una variable entorno
-llamado ` ERDDAP _valueName` antes de correr ERDDAP™ . Por ejemplo, uso ` ERDDAP _baseUrl` anula el ` <baseUrl> ` valor.
+llamado ` ERDDAP valueName` antes de correr ERDDAP™ . Por ejemplo, uso ` ERDDAP baseUrl` anula el ` <baseUrl> ` valor.
 Esto puede ser útil cuando se implementa ERDDAP™ con un contenedor como Docker, como puede poner la configuración estándar en setup.xml
 y luego suministrar ajustes especiales a través de variables ambientales. Si usted suministra información secreta a ERDDAP™ a través de este método,
 Asegúrese de comprobar que la información permanecerá secreta. ERDDAP™ sólo lee variables ambientales una vez por startup,
@@ -341,7 +333,7 @@ Espera. ERDDAP™ se inicia, luego desactiva las variables ambientales.
 
 ###  datasets.xml  {#datasetsxml} 
 
-* Lea los comentarios en [ **Trabajando con el datasets.xml Archivo** ](/docs/server-admin/datasets) . Luego, después de que llegues ERDDAP™ corriendo
+* Lea los comentarios en [ **Trabajando con el datasets.xml Archivo** ](/docs/server-admin/datasets) . Después de que llegues ERDDAP™ corriendo
 por primera vez (generalmente con sólo los conjuntos de datos predeterminados) , modificará el XML en `tomcat/content/erddap/ datasets.xml ` 
 para especificar todos los conjuntos de datos que desea ERDDAP™ para servir. Aquí es donde pasarás la mayor parte de tu tiempo
 mientras se establece ERDDAP™ y más tarde manteniendo su ERDDAP™ .
@@ -353,31 +345,17 @@ Puedes ver un ejemplo. [ datasets.xml en GitHub](https://github.com/ERDDAP/erdda
 Cambios en `erddap2.css` sólo tomar efecto cuando ERDDAP™ se reinicia y a menudo también requieren que el usuario despeje los archivos en caché del navegador.
      
  ERDDAP™ no funcionará correctamente si la configuración.xml o datasets.xml El archivo no es un archivo XML bien formado. Entonces, después de editar estos archivos,
-es una buena idea verificar que el resultado es XML bien formado al pegar el texto XML en un chequeador XML como [xmlvalidación](https://www.xmlvalidation.com/) .
+es una buena idea verificar que el resultado es XML bien formado al pegar el texto XML en un verificador XML como [xmlvalidación](https://www.xmlvalidation.com/) .
      
-### Instala el erddap. archivo de guerra{#install-the-erddapwar-file} 
+### Instala el archivo erddap.war{#install-the-erddapwar-file} 
 
-4. En Linux, Mac y Windows, __download [Erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.4/ERDDAP-2.31.4.war) Adentro. `tomcat/webapps` :
+4. En Linux, Mac y Windows,   download [Erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.5/ERDDAP-2.31.5.war) Adentro. `tomcat/webapps` :
 
-__Version 2.31.4, 718,218,131 bytes, MD5=9DFBF6B6FA58F6A29254E11C5BFB146E, dated 2026-12-06__
+ Version 2.31.5, 720,290,032 bytes, SHA256=a4b70f8084ac099d2b0fa4bacb9ccef28b21dd35af8495b6075981adffbd2af4, dated 2026-12-18  
 
 El archivo .war es grande porque contiene datos de alta resolución de costa, frontera y elevación necesarios para crear mapas.
 
-Algunas versiones anteriores también están disponibles.
-
-   *  [2.17](https://github.com/ERDDAP/erddap/releases/download/v2.17/erddap.war)   (551,068,245 bytes, MD5=5FEA912B5D42E50EAB9591F773EA848D, fechada 2022-02-16) 
-   *  [2.18](https://github.com/ERDDAP/erddap/releases/download/v2.18/erddap.war)   (551,069,844 bytes, MD5=461325E97E7577EC671DD50246CCFB8B, dated 2022-02-23) 
-   *  [2.21](https://github.com/ERDDAP/erddap/releases/download/v2.21/erddap.war)   (568,644,411 bytes, MD5=F2CFF805893146E932E498FDDBD519B6, de fecha 2022-10-09) 
-   *  [2.22](https://github.com/ERDDAP/erddap/releases/download/v2.22/erddap.war)   (567,742,765 bytes, MD5=2B33354F633294213AE2AFDDCF4DA6D0, de fecha 2022-12-08) 
-   *  [2.23](https://github.com/ERDDAP/erddap/releases/download/v2.23/erddap.war)   (572,124,953 bytes, MD5=D843A043C506725EBD6F8EFDCCA8FD5F, dated 2023-03-03) 
-   *  [2.24](https://github.com/ERDDAP/erddap/releases/download/v2.24/erddap.war)   (568,748,187 bytes, MD5=970fbee172e28b0b8a07756eecbc898e, dated 2024-06-07) 
-   *  [2.25](https://github.com/ERDDAP/erddap/releases/download/v2.25.1/erddap.war)   (592,292,039 bytes, MD5=652AFC9D1421F00B5F789DA2C4732D4C, dated 2024-11-07) 
-   *  [2.26](https://github.com/ERDDAP/erddap/releases/download/v2.26.0/erddap.war)   (607,404,032 bytes, MD5=99a725108b37708e5420986c16a119, de fecha 2025-03-31) 
-   *  [2.27.0](https://github.com/ERDDAP/erddap/releases/download/v2.27.0/erddap.war)   (620,554,403 bytes, MD5=3b2086c659eee4145ca2dff447bf4ef7, de fecha 2025-06-11) 
-   *  [2.28.1](https://github.com/ERDDAP/erddap/releases/download/v2.28.1/erddap.war)   (622,676,238 bytes, MD5=48b4226045f950c8a8d69ef9521b9bc9, de fecha 2025-09-05) 
-   *  [2.29.0](https://github.com/ERDDAP/erddap/releases/download/v2.29.0/erddap.war)   (706,788,135 bytes, MD5=A5ED0DCC8D46CA27640FFEB8CE4A8560, dated 2025-12-15) 
-   *  [2.30.0](https://github.com/ERDDAP/erddap/releases/download/v2.30.0/ERDDAP-2.30.0.war)   (706,939,121 bytes, MD5=CDC4B3D82A20B33A6623B85312F6DC21, dated 2026-04-06) 
-   *  [2.31.1](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war)   (719,561,982 bytes, MD5=2F6D2B2992B3233CB918B80629A09853, de fecha 2026-09-03) 
+versiones anteriores están disponibles en [GitHub Releases page](https://github.com/ERDDAP/erddap/releases) .
 
 ### Configure proxy (despliegue específico)  {#proxy} 
 
@@ -386,7 +364,7 @@ La terminación SSL/TLS a menudo se mantiene en la capa proxy del servidor web t
 
 #### Apache{#apache} 
 
-1. Garantizar que `mod_proxy` y `mod_proxy_ http ` están cargados:
+1. Asegurarse de que `mod proxy` y `mod proxy  http ` están cargados:
 
 ```
 LoadModule proxy_module modules/mod_proxy.so
@@ -405,7 +383,7 @@ LoadModule proxy_http_module modules/mod_proxy_http.so
 ```
 
 Si ERDDAP™ se sirve en un camino distinto a `/erddap` , también establecer el `X-Forwarded-Prefix` cabeza a la
-segmento de ruta _before_ `/erddap` . Esta configuración sería apropiada para un ERDDAP™ atendidos
+segmento de ruta  before  `/erddap` . Esta configuración sería apropiada para una ERDDAP™ atendidos
  `/subpath/erddap` :
 
 ```
@@ -427,7 +405,7 @@ proxy_set_header X-Forwarded-Proto $scheme;
 ```
 
 Si ERDDAP™ se sirve en un camino distinto a `/erddap` , también establecer el `X-Forwarded-Prefix` cabeza a la
-segmento de ruta _before_ `/erddap` . Esta configuración sería apropiada para un ERDDAP™ atendidos
+segmento de ruta  before  `/erddap` . Esta configuración sería apropiada para una ERDDAP™ atendidos
  `/subpath/erddap` :
 
 ```
@@ -435,7 +413,7 @@ proxy_set_header X-Forwarded-Prefix /subpath
 ```
 
 
-Para conseguir NGINX y ERDDAP™ trabajar correctamente https , usted necesita poner el siguiente snippet dentro del servidor Tomcat.xml ` <Host> ` bloque:
+Para conseguir NGINX y ERDDAP™ trabajar correctamente https , necesita poner el siguiente snippet dentro del servidor Tomcat.xml ` <Host> ` bloque:
 ```
 <Valve className="org.apache.catalina.valves.RemoteIpValve"
   remoteIpHeader="X-Forwarded-For"
@@ -450,8 +428,8 @@ Para conseguir NGINX y ERDDAP™ trabajar correctamente https , usted necesita p
 * Si Tomcat ya está corriendo, cierra Tomcat con (en Linux o Mac OS)   `tomcat/bin/shutdown.sh` 
 o (en Windows)   `tomcat\bin\\ shutdown.bat ` 
 
-En Linux, uso `ps -ef | Griep tomcat` antes y después `Cállate. #` para asegurarse de que el proceso de tomcat se ha detenido.
-El proceso debe ser enumerado antes de la apagación y eventualmente no aparece después de la apagada.
+En Linux, uso `ps -ef | Griep tomcat` antes y después `apagado.sh` para asegurarse de que el proceso de tomcat se haya detenido.
+El proceso debe ser listado antes de la apagada y eventualmente no aparece después de la apagada.
 Puede tomar un minuto o dos para ERDDAP™ para cerrar completamente. Sé paciente. O si parece que no se detendrá por sí solo, use:
    `matar a 9 <processID> ` 
 * Empieza con Tomcat (en Linux o Mac OS)   `tomcat/bin/startup.sh` o (en Windows)   `tomcat\bin\\startup.bat` 
@@ -470,7 +448,7 @@ Utilice un navegador para tratar de ver http://www.YourServer.org/erddap/status.
 en los archivos de registro de Tomcat ( `tomcat/logs/catalina.out` y otros archivos en ese directorio) .
 *    [Tú.](/docs/server-admin/additional-information#log) puede ver lo que viene ERDDAP , mensajes de diagnóstico de ERDDAP ,
 y mensajes de error ERDDAP , en el ERDDAP™   ` <bigParentDirectory> /logs/log.txt` archivo.
-* Tomcat no empieza ERDDAP™ hasta que Tomcat reciba una solicitud ERDDAP™ . Así que puedes ver en los archivos de registro de Tomcat si
+* Tomcat no empieza ERDDAP™ hasta que Tomcat reciba una solicitud ERDDAP™ . Para que pueda ver en los archivos de registro Tomcat
 comenzado ERDDAP™ o si hay un mensaje de error relacionado con ese intento.
 * Cuando ERDDAP™ comienza, renombra el viejo ERDDAP™ log.txt file ( `logArchivedAt <CurrentTime> .txt` ) y crea un nuevo archivo log.txt.
 Así que si `log.txt` archivo es viejo, es una señal que ERDDAP™ no ha vuelto a empezar. ERDDAP™ escribe información de registro a un buffer
@@ -502,29 +480,29 @@ En el futuro, para cerrar (y reiniciar)   ERDDAP™ , ver [Cómo cerrar y reinic
 
 ## ¿Problemas?{#trouble} 
 
-Problemas para instalar Tomcat o ERDDAP™ ? Vea nuestro [sección sobre la obtención de apoyo adicional](/docs/intro#support) .
+Problemas para instalar Tomcat o ERDDAP™ ¿Ves nuestra [sección sobre la obtención de apoyo adicional](/docs/intro#support) .
 
 ## Notificación de Nuevas Versiones ERDDAP  {#email-notification-of-new-versions-of-erddap} 
 
 Si desea recibir un correo electrónico cuando una nueva versión de ERDDAP™ está disponible u otro importante ERDDAP™ anuncios,
-puedes unirte a ERDDAP™ lista de anuncios [Aquí.](https://groups.google.com/g/erddap-announce) . Esta lista promedio aproximadamente un email cada tres meses.
+puedes unirte a ERDDAP™ lista de anuncios [Aquí.](https://groups.google.com/g/erddap-announce) . Esta lista promedio aproximadamente un correo electrónico cada tres meses.
 
 ## Personalizar{#customize} 
 
 *  [Personalice su ERDDAP™ para destacar su organización (no NOAA   ERD ) .](#customize) 
-* Cambiar el banner que aparece en la parte superior de todos ERDDAP™ .html pages by editing ` <startBodyHtml5> ` etiqueta en tu ` datasets.xml ` archivo.
+* Cambiar el banner que aparece en la parte superior de todos ERDDAP™ .html pages by editing the ` <startBodyHtml5> ` etiqueta en tu ` datasets.xml ` archivo.
 (Si no hay uno, copiar el predeterminado de ERDDAP™ 's `tomcat/webapps/erddap/WEB-INF/classes/gov/noaa/pfel/erddap/util/messages.xml` archivo
 en ` datasets.xml ` y editarlo.) Por ejemplo, podría:
   * Usar una imagen diferente (i.e., el logotipo de su organización) .
   * Cambiar el color de fondo.
-  * Cambio ERDDAP™ "a tu organización" ERDDAP™ "
-  * Cambiar "Acceso más fácil a los datos científicos" a "Acceso más fácil a los datos de _YourOrganization_".
+  * Cambiar " ERDDAP™ "a tu organización" ERDDAP™ "
+  * Cambiar "Acceso más fácil a los datos científicos" a "Acceso más fácil a los datos de  YourOrganization ".
   * Cambiar los enlaces "Brought to you by" para ser enlaces a su organización y fuentes de financiación.
 * Cambiar la información en el lado izquierdo de la página de inicio editando ` <theShortDescriptionHtml> ` etiqueta en tu ` datasets.xml ` archivo.
 (Si no hay uno, copiar el predeterminado de ERDDAP™ 's `tomcat/webapps/erddap/WEB-INF/classes/gov/noaa/pfel/erddap/util/messages.xml` archivo
 en ` datasets.xml ` y editarlo.) Por ejemplo, podría:
   * Describa lo que hace su organización y/o grupo.
   * Describir qué tipo de datos este ERDDAP™ Sí.
-  * Para cambiar el icono que aparece en las pestañas del navegador, ponga el favicon de su organización. ico en `tomcat/content/erddap/images/` .
+  * Para cambiar el icono que aparece en las pestañas del navegador, ponga el favicon.ico de su organización en `tomcat/content/erddap/images/` .
 See https://en.wikipedia.org/wiki/Favicon.
  

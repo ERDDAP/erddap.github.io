@@ -11,6 +11,10 @@
     "message": "ڈاک",
     "description": "Navbar item with label Docs"
   },
+  "item.label.Changes": {
+    "message": "تبدیلیاں",
+    "description": "Navbar item with label Changes"
+  },
   "item.label.Governance": {
     "message": "گورننگ باڈی",
     "description": "Navbar item with label Governance"

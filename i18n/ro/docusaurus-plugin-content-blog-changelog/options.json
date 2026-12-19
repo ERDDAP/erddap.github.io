@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Note de lansare & modificări",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "ERDDAPnote de lansare și istoricul versiunii",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "Comunicate recente",
+    "description": "The label for the left sidebar"
+  }
+}

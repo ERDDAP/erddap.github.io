@@ -4,23 +4,27 @@
     "description": "The title in the navbar"
   },
   "logo.alt": {
-    "message": "NOAAlogout",
+    "message": "NOAAlogo",
     "description": "The alt text of navbar logo"
   },
   "item.label.Docs": {
-    "message": "Login",
+    "message": "Dokumen",
     "description": "Navbar item with label Docs"
   },
+  "item.label.Changes": {
+    "message": "Perubahan",
+    "description": "Navbar item with label Changes"
+  },
   "item.label.Governance": {
-    "message": "Login",
+    "message": "Pemerintahan",
     "description": "Navbar item with label Governance"
   },
   "item.label.Cloud": {
-    "message": "Login",
+    "message": "Cloud",
     "description": "Navbar item with label Cloud"
   },
   "item.label.GitHub": {
-    "message": "Login",
+    "message": "GitHub",
     "description": "Navbar item with label GitHub"
   }
 }

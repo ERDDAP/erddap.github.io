@@ -11,6 +11,10 @@
     "message": "Docs",
     "description": "Navbar item with label Docs"
   },
+  "item.label.Changes": {
+    "message": "Förändringar",
+    "description": "Navbar item with label Changes"
+  },
   "item.label.Governance": {
     "message": "Styrning",
     "description": "Navbar item with label Governance"

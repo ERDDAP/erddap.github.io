@@ -11,6 +11,10 @@
     "message": "ドキュメント",
     "description": "Navbar item with label Docs"
   },
+  "item.label.Changes": {
+    "message": "変更点",
+    "description": "Navbar item with label Changes"
+  },
   "item.label.Governance": {
     "message": "ガバナンス",
     "description": "Navbar item with label Governance"

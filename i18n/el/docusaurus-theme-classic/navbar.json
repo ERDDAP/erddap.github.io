@@ -11,6 +11,10 @@
     "message": "Γιατροί",
     "description": "Navbar item with label Docs"
   },
+  "item.label.Changes": {
+    "message": "Μεταβολές",
+    "description": "Navbar item with label Changes"
+  },
   "item.label.Governance": {
     "message": "Διακυβέρνηση",
     "description": "Navbar item with label Governance"

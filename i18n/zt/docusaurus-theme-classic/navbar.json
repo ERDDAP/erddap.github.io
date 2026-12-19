@@ -11,6 +11,10 @@
     "message": "文件",
     "description": "Navbar item with label Docs"
   },
+  "item.label.Changes": {
+    "message": "變更",
+    "description": "Navbar item with label Changes"
+  },
   "item.label.Governance": {
     "message": "治理",
     "description": "Navbar item with label Governance"

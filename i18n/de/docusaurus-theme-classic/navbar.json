@@ -8,11 +8,15 @@
     "description": "The alt text of navbar logo"
   },
   "item.label.Docs": {
-    "message": "Ärzte",
+    "message": "Docs",
     "description": "Navbar item with label Docs"
   },
+  "item.label.Changes": {
+    "message": "Änderungen",
+    "description": "Navbar item with label Changes"
+  },
   "item.label.Governance": {
-    "message": "Verwaltung",
+    "message": "Governance",
     "description": "Navbar item with label Governance"
   },
   "item.label.Cloud": {

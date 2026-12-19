@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Скачать Notes & Changes",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "ERDDAPЗаметки о выпуске и история версий",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "Последние выпуски",
+    "description": "The label for the left sidebar"
+  }
+}

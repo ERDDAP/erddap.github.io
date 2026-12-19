@@ -11,6 +11,10 @@
     "message": "Seirbhís do Chustaiméirí",
     "description": "Navbar item with label Docs"
   },
+  "item.label.Changes": {
+    "message": "Amharc ar gach eolas",
+    "description": "Navbar item with label Changes"
+  },
   "item.label.Governance": {
     "message": "Rialachas agus Rialachas",
     "description": "Navbar item with label Governance"

@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Випускають Примітки та зміни",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "ERDDAPісторія випуску нот і версія",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "Останні релізи",
+    "description": "The label for the left sidebar"
+  }
+}

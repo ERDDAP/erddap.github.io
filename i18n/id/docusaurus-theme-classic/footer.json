@@ -1,46 +1,46 @@
 {
   "link.title.Docs": {
-    "message": "Login",
+    "message": "Dokumen",
     "description": "The title of the footer links column with title=Docs in the footer"
   },
   "link.title.Community": {
-    "message": "Login",
+    "message": "Komunitas",
     "description": "The title of the footer links column with title=Community in the footer"
   },
   "link.title.Brought to you by": {
-    "message": "Kekeringan kepada Anda",
+    "message": "Brought to you by",
     "description": "The title of the footer links column with title=Brought to you by in the footer"
   },
   "link.item.label.Documentation": {
-    "message": "Sitemap",
+    "message": "Dokumentasi",
     "description": "The label of footer link with label=Documentation linking to /docs/intro"
   },
   "link.item.label.Contributing": {
-    "message": "Login",
+    "message": "Kontribusi",
     "description": "The label of footer link with label=Contributing linking to /docs/contributing"
   },
   "link.item.label.License": {
-    "message": "Login",
+    "message": "Lisensi",
     "description": "The label of footer link with label=License linking to license"
   },
   "link.item.label.Changes": {
-    "message": "Login",
+    "message": "Perubahan",
     "description": "The label of footer link with label=Changes linking to /changes"
   },
   "link.item.label.Cloud": {
-    "message": "Login",
+    "message": "Cloud",
     "description": "The label of footer link with label=Cloud linking to /cloud"
   },
   "link.item.label.Support/Contact": {
-    "message": "Sitemap",
+    "message": "Dukungan / Kontak",
     "description": "The label of footer link with label=Support/Contact linking to /docs/intro#support"
   },
   "link.item.label.Governance": {
-    "message": "Login",
+    "message": "Pemerintahan",
     "description": "The label of footer link with label=Governance linking to /governance"
   },
   "link.item.label.Technical Board": {
-    "message": "Dewan Teknis",
+    "message": "Papan Teknis",
     "description": "The label of footer link with label=Technical Board linking to /technical-board"
   },
   "link.item.label.ERDDAP™ User Group": {
@@ -48,19 +48,19 @@
     "description": "The label of footer link with label=ERDDAP™ User Group linking to https://groups.google.com/g/erddap"
   },
   "link.item.label.ERDDAP™ Announce": {
-    "message": "ERDDAP™Sitemap",
+    "message": "ERDDAP™Umumkan",
     "description": "The label of footer link with label=ERDDAP™ Announce linking to https://groups.google.com/g/erddap-announce"
   },
   "link.item.label.GitHub": {
-    "message": "Login",
+    "message": "GitHub",
     "description": "The label of footer link with label=GitHub linking to https://github.com/ERDDAP/erddap/"
   },
   "link.item.label.Credits": {
-    "message": "Login",
+    "message": "Kredit",
     "description": "The label of footer link with label=Credits linking to /credits"
   },
   "link.item.label.Acknowledgements": {
-    "message": "Login",
+    "message": "Konfirmasi",
     "description": "The label of footer link with label=Acknowledgements linking to /acknowledgements"
   },
   "link.item.label.NOAA": {
@@ -80,7 +80,7 @@
     "description": "The label of footer link with label=ERD linking to https://www.fisheries.noaa.gov/about/environmental-research-division-southwest-fisheries-science-center"
   },
   "copyright": {
-    "message": "ERDDAP™Versi 2.31.1. Artikel © 2026ERDDAP™Sitemap Dibangun dengan Docusaurus.",
+    "message": "ERDDAP™, Versi 2.31.5 Hak Cipta © 2026ERDDAP™Dibangun dengan Dokusaurus.",
     "description": "The footer copyright"
   }
 }

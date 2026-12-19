@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Notas de lanzamiento &quot; Cambios",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "ERDDAPNotas de lanzamiento e historia de la versión",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "Comunicados recientes",
+    "description": "The label for the left sidebar"
+  }
+}

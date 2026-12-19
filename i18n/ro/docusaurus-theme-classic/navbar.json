@@ -11,6 +11,10 @@
     "message": "Docuri",
     "description": "Navbar item with label Docs"
   },
+  "item.label.Changes": {
+    "message": "Modificări",
+    "description": "Navbar item with label Changes"
+  },
   "item.label.Governance": {
     "message": "Guvernanță",
     "description": "Navbar item with label Governance"

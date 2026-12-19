@@ -1,60 +1,60 @@
 ---
 sidebar_position: 2
 ---
-# Päivitys
-Miten päivittää olemassa oleva ERDDAP™ Sinun palvelijasi
+# Päivitä
+Miten tehdä päivitys olemassa olevasta ERDDAP™ Palvelimen
 
-## Muutoksia{#changes} 
-1. Tee muutoksista listattu [Muutoksia](/changes) osiossa ”Asiat” ERDDAP™ Hallitsijoiden on tiedettävä ja tehtävä kaikki ERDDAP™ versioita käyttämästäsi versiosta.
+## Muutokset{#changes} 
+1. Tee listatut muutokset [Muutokset](/changes) jaksossa "Asiat ERDDAP™ Hallintovirkamiesten täytyy tietää ja tehdä" kaikkien ERDDAP™ versioita, koska versio käytät.
      
 ##  Java  {#java} 
-2. Jos päivität ERDDAP™ 2.18 tai uudempi, sinun on vaihdettava Java 25 25 (tai uudempaa) Tomcat 10:stä. Katso säännölliset ERDDAP™ Asennusohjeet [ Java ](/docs/server-admin/deploy-install#java) ja [Tomca](/docs/server-admin/deploy-install#tomcat) . Sinun täytyy myös kopioida _tomcat_/content/erddap Hakemisto vanhasta Tomcat-asennuksesta uuteen Tomcat-asennukseen.
+2. Jos olet päivittämässä ERDDAP™ versio 2.18 tai alla, sinun täytyy vaihtaa Java 25 (tai uudempi) ja siihen liittyvä Tomcat 10. Katso ERDDAP™ asennusohjeet [ Java ](/docs/server-admin/deploy-install#java) sekä [Tomcat](/docs/server-admin/deploy-install#tomcat) Sinun täytyy myös kopioida oman _tomcat_/content/erddap vanhasta Tomcat-installaatiosta uuteen Tomcat-installaatioosi.
 
-## Download Download{#download} 
-3. Download Download [Erddap.sota](https://github.com/ERDDAP/erddap/releases/download/v2.31.4/ERDDAP-2.31.4.war) Sisään `Tomcat/webapps` .
-     (versio 2.31.4, 718 218 131 tavua, MD5=9DFF6B6FA58F6A29254E11C5BFB146E, päivätty 2026-12-06) 
+## Lataa{#download} 
+3. Lataa [erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.5/ERDDAP-2.31.5.war)  `tomcat/webaps` .
+     (versio 2.31.5, 720,290,032 tavua, SHA256=a4b70f8084ac099d2b0fa4baccb9ccef28b21dd35af8495b6075981adffbd2af4, päivätty 2026-12-18) 
      
-## Viestit.xml{#messagesxml} 
+## viestit.xml{#messagesxml} 
 4. 
-    * Yhteinen: Jos päivität ERDDAP™ versio 1.46 (tai yläpuolella) Käytät vain vakioviestejä, asennetaan uusi standardiviestit.xml automaattisesti. (.class-tiedostojen joukossa erddapin kautta. sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota) .
+    * Yleinen: Jos olet päivittämässä ERDDAP™ versio 1.46 (tai yli) ja käytät vain standardiviestejä, uusia standardiviestejä.xml asennetaan automaattisesti (joukossa . luokan tiedostoja kautta erddap.war) .
          
-    * Harvinainen: Jos päivität ERDDAP™ versio 1.44 (tai alapuolella) ,
-Poista vanhat viestit.xml-tiedostot:
-         _tomcat_/content/erddap Viestit.xml.
-Uusi standardi viestit.xml asennetaan automaattisesti (.class-tiedostojen joukossa erddapin kautta. sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota) .
+    * Harvinainen: ERDDAP™ versio 1.44 (tai alla) ,
+Sinun täytyy poistaa vanhat viestit.xml-tiedosto:
+         _tomcat_/content/erddap /viestit.xml .
+Uudet vakioviestit.xml asennetaan automaattisesti (joukossa . luokan tiedostoja kautta erddap.war) .
          
-    * Harvinainen: Jos teet aina muutoksia tavallisiin viesteihin.xml-tiedostoon (paikallaan) ,
-Sinun on tehtävä nämä muutokset uuteen viestiin.xml-tiedostoon (joka on
-WEB INF/luokat/gov/noaa/pfel/erddap/util/viestejä.xml, kun Tomcat masentaa erdap.war-sotaa.
+    * Harvinainen: Jos teet aina muutoksia standardiviestejä.xml-tiedosto (käytössä) ,
+sinun täytyy tehdä nämä muutokset uusiin viesteihin.xml tiedosto (joka on
+WEB-INF/luokat/gov/noaa/pfel/erddap/util/messages.xml erddap.warin jälkeen Tomcat puristaa.
          
-    * Harvinainen: Jos ylläpidät mukautettuja viestejä.xml-tiedostoa _tomcat_/content/erddap /
-Sinun täytyy selvittää (Diffin kautta) Mitä muutoksia on tehty oletusviesteissä.xml (joka on uudessa erdapissa) sotaa kuin
-WEB-INF/luokat/gov/noaa/pfel/erddap/util/viestit.xml) ja muokata mukautettuja viestejä.xml-tiedostoa vastaavasti.
+    * Harvinainen: Jos ylläpitää mukautettuja viestejä.xml tiedosto _tomcat_/content/erddap /
+Sinun täytyy selvittää. (diff:n kautta) mitä muutoksia on tehty oletusviesteihin.xml (jotka ovat uudessa erddap.war
+WEB-INF/classes/gov/noaa/pfel/erddap/util/messages.xml) ja muokata mukautettuja viestejä.xml tiedosto vastaavasti.
          
-## Asentaminen{#install} 
+## Asenna{#install} 
 5. Asenna uusi ERDDAP™ Tomcatissa:
-**** Älä käytä Tomcat Manageria. Ennemmin tai myöhemmin tulee mieleen PermGen. On parempi lopettaa ja aloittaa Tomcat.
-Korvaa viittaukset _tomcat_ alla olevaan Tomcat-hakemistoon tietokoneellasi.
+Älä käytä Tomcat Manageria. Ennemmin tai myöhemmin on PermGen muistiongelmia. On parempi sulkea ja käynnistää Tomcat.
+\\* Korvaa alla olevat viittaukset  tomcat -hakemistoon tietokoneellasi.
      
-### Linux ja Macit{#linux-and-macs} 
-1. Shutdown Tomcat: Käytä komentoriviä: _tomcat_/bin/shutdown.sh
-Käytä ps -ef | Tomcat nähdä, onko prosessi pysäytetty. (Se voi kestää minuutin tai kaksi.) 
-2. Poista masentunut ERDDAP™ Asennus: _tomcat_/webapps, Käytä
-rf erddap
-3. Poista vanha erdap. _tomcat_/webapps, käytä rm erddap. sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota
-4. Kopioi uusi erdap. Sotatiedosto väliaikaisesta hakemistosta _tomcat_/webappsiin
-5. Käynnistä Tomcat ja ERDDAP Käytä _tomcat_/bin/startup.sh
-6. Näkymä ERDDAP™ Selaimessasi tarkistaa, että uudelleenkäynnistys onnistui.
-     (Usein sinun täytyy kokeilla muutaman kerran ja odottaa minuuttia ennen kuin näet. ERDDAP™ .)   
+### Linux ja Macs{#linux-and-macs} 
+1. Sammuta Tomcat: Käytä komentoriviltä:  tomcat /bin/shutdown.sh
+Ja käytä ps-ef | grep tomcat, jotta nähdään, onko prosessi pysäytetty. (Siihen voi mennä hetki.) 
+2. Poista puristettu ERDDAP™ asennus: In  tomcat /webaps, use
+rm-rf erddap
+3. Poista vanha erddap.war-tiedosto: In  tomcat /webaps, käytä rm erddap.war
+4. Kopioi uusi erddap.war-tiedosto tilapäisestä kansiosta  tomcat /webappsiin
+5. Käynnistä Tomcat ja ERDDAP : use  tomcat /bin/startup.sh
+6. Näytä ERDDAP™ selaimessasi tarkistaaksesi, että uudelleenkäynnistys onnistui.
+     (Usein sinun täytyy yrittää muutaman kerran ja odota hetki ennen kuin näet ERDDAP™ .)   
              
-### Windows Windows{#windows} 
-1. Shutdown Tomcat: Komentorivistä, käytä:_tomcatbin. shutdown.bat 
-2. Poista masentunut ERDDAP™ Asennus: _tomcat_/webapps, Käytä
+### Ikkunat{#windows} 
+1. Sammuta Tomcat: Käytä komentoriviltä:  tomcat \\bin\\\ shutdown.bat 
+2. Poista puristettu ERDDAP™ asennus: In  tomcat /webaps, use
 del/S/Q erddap
-3. Poista vanha erdap. War tiedostot: _tomcatwebapps, käytä del erddap. sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota sota
-4. Kopioi uusi erdap. sotatiedosto tilapäisestä hakemistosta _tomcatwebappsiin
-5. Käynnistä Tomcat ja ERDDAP Käytä _tomcatbin_startup.
-6. Näkymä ERDDAP™ Selaimessasi tarkistaa, että uudelleenkäynnistys onnistui.
-     (Usein sinun täytyy kokeilla muutaman kerran ja odottaa minuuttia ennen kuin näet. ERDDAP™ .) 
+3. Poista vanha erddap.war-tiedosto: In  tomcat \\webapps, use del erddap.war
+4. Kopioi uusi erddap.war-tiedosto tilapäisestä kansiosta  tomcat \\webappsiin
+5. Käynnistä Tomcat ja ERDDAP Käytä  tomcat \\bin\\startup.bat
+6. Näytä ERDDAP™ selaimessasi tarkistaaksesi, että uudelleenkäynnistys onnistui.
+     (Usein sinun täytyy yrittää muutaman kerran ja odota hetki ennen kuin näet ERDDAP™ .) 
 
-vaikeuksia päivittää ERDDAP ?? Katso meidän [Lisätuen saaminen](/docs/intro#support) .
+Päivitysongelmat ERDDAP Näettekö meidät? [jakso lisätuen saamisesta](/docs/intro#support) .

@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Σημειώσεις & αλλαγές έκδοσης",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "ERDDAPσημειώσεις έκδοσης και ιστορικό έκδοσης",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "Πρόσφατες κυκλοφορίες",
+    "description": "The label for the left sidebar"
+  }
+}

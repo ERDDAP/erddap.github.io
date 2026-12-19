@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Utgivelsesnotater og endringer",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "ERDDAPfrigi notater og versjonshistorie",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "Nylige utgivelser",
+    "description": "The label for the left sidebar"
+  }
+}

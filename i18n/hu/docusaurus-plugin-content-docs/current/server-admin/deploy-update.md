@@ -1,60 +1,60 @@
 ---
 sidebar_position: 2
 ---
-# frissítés
-Hogyan készítsünk egy meglévő frissítést ERDDAP™ A szervered
+# Frissítés
+Hogyan lehet frissíteni egy meglévő ERDDAP™ A kiszolgáló
 
-## változások{#changes} 
-1. Készítse el a felsorolt változásokat [változások](/changes) a „Things” című szakaszban ERDDAP™ Az adminisztrátoroknak tudniuk kell és meg kell tenniük az egészet ERDDAP™ verziók az Ön által használt verzió óta.
+## Változások{#changes} 
+1. A felsorolt módosítások [Változások](/changes) "Dolgok ERDDAP™ Administrators Need to know and Do "az összes ERDDAP™ verziók óta a verzió használt.
      
 ##  Java  {#java} 
-2. Ha frissülsz ERDDAP™ 2.18 vagy alul, át kell váltani Java 25. (vagy újabb) a kapcsolódó Tomcat 10. Lásd a rendszert ERDDAP™ telepítési utasítások [ Java ](/docs/server-admin/deploy-install#java) és [Tomcat](/docs/server-admin/deploy-install#tomcat) ... Meg kell másolnia is _tomcat_/content/erddap könyvtár a régi Tomcat telepítés az új Tomcat telepítés.
+2. Ha Ön frissíti a ERDDAP™ 2.18-as verzió vagy az alábbi, át kell váltanod Java 25 (vagy újabb) és a kapcsolódó Tomcat 10. Lásd a reguláris ERDDAP™ telepítési utasítások: [ Java ](/docs/server-admin/deploy-install#java) és [Gyáva macska](/docs/server-admin/deploy-install#tomcat) . Akkor is kell másolni a _tomcat_/content/erddap könyvtár a régi Tomcat telepítés az új Tomcat telepítés.
 
 ## Letöltés{#download} 
-3. Letöltés [erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.4/ERDDAP-2.31.4.war) Belépés `Tomcat/webapps` ...
-     (2.31.4, 718.218.131 bytes, MD5=9DFBF6B6FA58F6A29254E11C5BFB146E, 2026-12-06) 
+3. Letöltés [Erddap. War](https://github.com/ERDDAP/erddap/releases/download/v2.31.5/ERDDAP-2.31.5.war) - Nem. `tomcat / webalkalmazás` .
+     (2.31.5, 720,290,032 bájt, SHA256 = a4b70f8084ac099d2b0fa4bacb9ccef28b21dd35af8495b6075981adffbd2af4, 2026- 12- 18) 
      
-## üzenetek.xml{#messagesxml} 
+## messages.xml{#messagesxml} 
 4. 
-    * Gyakori: Ha frissülsz ERDDAP™ verzió 1.46 (vagy felette) és csak a szabványos üzeneteket használja, az új szabványos üzeneteket.xml automatikusan telepítik (a .class fájlok között az erddapon keresztül. háború) ...
+    * Gyakori: Ha Ön frissíti a ERDDAP™ változat (vagy magasabb) és csak használja a standard üzenetek, az új standard üzenet.xml lesz telepítve automatikusan (a .class fájlok között az erddap.war keresztül) .
          
-    * Ritka: Ha frissülsz ERDDAP™ verzió 1.44 (vagy alább) ,
-Törölje a régi üzeneteket.xml fájlt:
-         _tomcat_/content/erddap /messages.xml .
-Az új szabványos üzeneteket.xml automatikusan telepítik (a .class fájlok között az erddapon keresztül. háború) ...
+    * Ritka: ERDDAP™ változat (vagy alatta) ,
+Törölje a régi üzenetet.
+         _tomcat_/content/erddap / üzenet.xml.
+Az új standard üzenet.xml lesz telepítve automatikusan (a .class fájlok között az erddap.war keresztül) .
          
-    * Ritka: Ha mindig módosítja a szabványos üzeneteket.xml fájl (helyén) ,
-meg kell tennie ezeket a változásokat az új üzenetek.xml fájlba (ami az
-WEB-INF / osztályok / gov/noaa/pfel/erddap/util/messages.xml, miután az erddap.war depressziós Tomcat.
+    * Ritka: Ha mindig változtatsz a standard üzenetfájlon (a helyén) ,
+meg kell tennie ezeket a változtatásokat az új messages.xml fájl (ami
+WEB- INF / osztályok / gov / noaa / pfel / erddap / util / messages.xml után erddap.war is decompressed by Tomcat).
          
-    * Ritka: Ha fenntart egy egyedi üzeneteket.xml fájlt _tomcat_/content/erddap /,
-Ki kell találnod (keresztül diff) milyen változások történtek az alapértelmezett üzenetek.xml (ami az új erddap. háború, mint
-WEB-INF/classes/gov/noaa/pfel/erddap/util/messages.xml), és ennek megfelelően módosítja a szokásos üzeneteket.xml fájlt.
+    * Ritka: Ha egy egyedi üzenetet tart. _tomcat_/content/erddap /
+Ki kell találnod valamit. (diff) milyen változások történtek az alapértelmezett üzenetekben.xml (amelyek az új erddap.war, mint
+WEB- INF / class / gov / noaa / pfel / erddap / util / messages.xml) és ennek megfelelően módosítsa az egyedi messages.xml fájlt.
          
-## Beállítás{#install} 
-5. Telepítse az újat ERDDAP™ Tomcatban:
-\\* Ne használja a Tomcat Managert. Előbb vagy utóbb PermGen memória problémák lesznek. Jobb, ha ténylegesen leállítjuk és elindítjuk a Tomcat-ot.
-\\* Helyettesítse az alábbi _tomcat_-t a tényleges Tomcat könyvtárral a számítógépén.
+## Telepítés{#install} 
+5. Telepítse az új ERDDAP™ in Tomcat:
+Ne használd a Tomcat Managert. Előbb vagy utóbb lesznek PermGen memória problémák. Jobb, ha kikapcsoljuk és elkezdjük Tomcat-ot.
+\\ * Utalás a _ tomcat _ lenti könyvtárra az aktuális Tomcat könyvtárra a számítógépen.
      
-### Linux és Macska{#linux-and-macs} 
-1. Shutdown Tomcat: Egy parancssorból használd: _tomcat_/bin/shutdown.sh
-Használjon ps -ef | grep tomcat látni, ha/ha a folyamat leállt. (Lehet, hogy egy-két percet vesz igénybe.) 
-2. Távolítsa el a depressziót ERDDAP™ telepítés: _tomcat_/webapps, használat
-rm -rf erddap
-3. Törölje a régi erddap. háborús fájl: In _tomcat_/webapps, használja rm erddap. háború
-4. Másolja az új erddapot. háborús fájl az ideiglenes könyvtárból _tomcat_/webapps
-5. Indítsa újra Tomcat és ERDDAP Használat _tomcat_/bin/startup.sh
-6. Megtekintés ERDDAP™ a böngészőben ellenőrizze, hogy az újraindítás sikeres volt.
-     (Gyakran meg kell próbálnia néhányszor, és várjon egy percet, mielőtt látja ERDDAP™ ...)   
+### Linux és Macs{#linux-and-macs} 
+1. Shutdown Tomcat: Egy parancssorból: _ tomcat _ / bin / shutdow.sh
+És használja a p-f | grep tomcat látni, ha / amikor a folyamat leállt. (Eltarthat egy-két percig.) 
+2. Távolítsa el a dekompressziót ERDDAP™ installáció: In _ tomcat _ / webapps, használat
+rm - rf erddap
+3. Törölje a régi erddap.war fájlt: In _ tomcat _ / webapps, használja rm erddap.war
+4. Másold le az új erddap.war fájlt az ideiglenes könyvtárból a _ tomcat _ / webalkalmazásokra
+5. Visszaállítás Tomcat és ERDDAP : use _ tomcat _ / bin / startupsh
+6. Nézet ERDDAP™ a böngészőben, hogy ellenőrizze, hogy az újraindítás sikerült.
+     (Gyakran, meg kell próbálni egy párszor, és várjon egy percet, mielőtt meglátja ERDDAP™ .)   
              
-### Windows Windows{#windows} 
-1. Shutdown Tomcat: Egy parancssorból használjuk: _tomcat_bin\\ shutdown.bat 
-2. Távolítsa el a depressziót ERDDAP™ telepítés: _tomcat_/webapps, használat
-del /S/Q erddap
-3. Törölje a régi erddap. háborús fájl: A _tomcat_ \\ webapps, használja del erddap. háború
-4. Másolja az új erddapot. háborús fájl az ideiglenes könyvtárból _tomcat_\'webapps-be
-5. Indítsa újra Tomcat és ERDDAP Használat _tomcat_\bin\\startup.bat
-6. Megtekintés ERDDAP™ a böngészőben ellenőrizze, hogy az újraindítás sikeres volt.
-     (Gyakran meg kell próbálnia néhányszor, és várjon egy percet, mielőtt látja ERDDAP™ ...) 
+### Windows{#windows} 
+1. Shutdown Tomcat: Egy parancssorból: _ tomcat _\\ bin\\ shutdown.bat 
+2. Távolítsa el a dekompressziót ERDDAP™ installáció: In _ tomcat _ / webapps, használat
+del / S / Q erddap
+3. Törölje a régi erddap.war fájlt: In _ tomcat _\\ webapps, használja del erddap.war
+4. Másolja le az új erddap .war fájlt az ideiglenes könyvtárból a _ tomcat _\\ webapps könyvtárba
+5. Visszaállítás Tomcat és ERDDAP : use _ tomcat _\\ bin\\ startup.bat
+6. Nézet ERDDAP™ a böngészőben, hogy ellenőrizze, hogy az újraindítás sikerült.
+     (Gyakran, meg kell próbálni egy párszor, és várjon egy percet, mielőtt meglátja ERDDAP™ .) 
 
-Troubles frissítés ERDDAP ? Lásd: [rész további támogatás megszerzéséről](/docs/intro#support) ...
+Problémák frissítése ERDDAP # See our [szakasz a kiegészítő támogatás megszerzéséről](/docs/intro#support) .

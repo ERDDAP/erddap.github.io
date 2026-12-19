@@ -8,53 +8,53 @@ Hur man gör en uppdatering av en befintlig ERDDAP™ på din server
 1. Gör ändringarna som anges i [Förändringar](/changes) i avsnittet med titeln "Things ERDDAP™ Administratörer behöver veta och göra för alla ERDDAP™ versioner sedan den version du använde.
      
 ##  Java  {#java} 
-2. Om du uppgraderar från ERDDAP™ version 2.18 eller nedan måste du byta till Java 25 25 25 25 (eller nyare) och tillhörande Tomcat 10. Se regelbunden ERDDAP™ installationsanvisningar för [ Java ](/docs/server-admin/deploy-install#java) och [Tomcat](/docs/server-admin/deploy-install#tomcat) . Du måste också kopiera din _tomcat_/content/erddap Katalog från din gamla Tomcat installation till din nya Tomcat installation.
+2. Om du uppgraderar från ERDDAP™ version 2.18 eller nedan måste du byta till Java 25 25 25 25 (eller nyare) och tillhörande Tomcat 10. Se regelbunden ERDDAP™ installationsanvisningar för [ Java ](/docs/server-admin/deploy-install#java) och [Tomcat](/docs/server-admin/deploy-install#tomcat) Du måste också kopiera din _tomcat_/content/erddap Katalog från din gamla Tomcat installation till din nya Tomcat installation.
 
 ## Ladda ner{#download} 
-3. Ladda ner [Erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.4/ERDDAP-2.31.4.war) __ in `Tomcat/webapps` .
-     (version 2.31.4, 718.218.131 byte, MD5=9DFBF6B6FA58F6A29254E11C5BFB146E, daterad 2026-12-06) 
+3. Ladda ner [Erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.5/ERDDAP-2.31.5.war)   in `Tomcat/webapps` .
+     (version 2.31.5, 720,290,032 byte, SHA256 = a4b70f8084ac099d2b0fa4bacb9ccef28b21dd35af8495b6075981adffbd2af4, daterad 2026-12-18) 
      
 ## meddelanden.xml{#messagesxml} 
 4. 
-    * Vanligt: Om du uppgraderar från ERDDAP™ version 1.46 (eller ovanför) och du använder bara standardmeddelanden, den nya standardmeddelanden.xml installeras automatiskt (bland .class filer via erddap. krig) .
+    * Vanligt: Om du uppgraderar från ERDDAP™ version 1.46 (eller ovanför) och du använder bara standardmeddelanden, den nya standardmeddelanden.xml installeras automatiskt (bland .class filer via erddap.war) .
          
     * Sällsynta: Om du uppgraderar från ERDDAP™ version 1.44 (eller under) ,
 Du måste ta bort den gamla meddelanden.xml-filen:
          _tomcat_/content/erddap /messages.xml.
-De nya standardmeddelandena.xml installeras automatiskt (bland .class filer via erddap. krig) .
+De nya standardmeddelandena.xml installeras automatiskt (bland .class filer via erddap.war) .
          
     * Sällsynta: Om du alltid gör ändringar i standardmeddelandena.xml-filen (På plats) ,
 Du måste göra dessa ändringar i den nya meddelanden.xml-filen (som är
 WEB-INF/classes/gov/noaa/pfel/erddap/util/messages.xml efter erddap.war dekomprimeras av Tomcat).
          
-    * Sällsynta: Om du upprätthåller en anpassad messages.xml-fil i _tomcat_/content/erddap /,
-Du måste räkna ut (via diff) Vilka ändringar har gjorts till standardmeddelandena.xml (som finns i den nya erddap. krig som
+    * Sällsynta: Om du upprätthåller en anpassad meddelanden.xml-fil i _tomcat_/content/erddap /,
+Du måste räkna ut (via diff) Vilka ändringar har gjorts till standardmeddelandena.xml (som finns i den nya erddap.war som
 WEB-INF/classes/gov/noaa/pfel/erddap/util/messages.xml) och ändra din anpassade meddelanden.xml-fil därefter.
          
 ## Installera{#install} 
 5. Installera den nya ERDDAP™ I Tomcat:
-\\**** \\******************************************************************************************************************************************************************************************************************************************************** Använd inte Tomcat Manager. Förr eller senare kommer det att finnas PermGen minnesproblem. Det är bättre att faktiskt stänga och starta Tomcat.
-Ersätt referenser till _tomcat_ nedan med den faktiska Tomcat-katalogen på din dator.
+Använd inte Tomcat Manager. Förr eller senare kommer det att finnas PermGen minnesproblem. Det är bättre att faktiskt stänga och starta Tomcat.
+Ersätt referenser till  tomcat  nedan med den faktiska Tomcat-katalogen på din dator.
      
 ### Linux och Macs{#linux-and-macs} 
-1. Avstängning Tomcat: Från en kommandorad, använd: _tomcat_/bin/shutdown.sh
+1. Shutdown Tomcat: Från en kommandorad, använd:  tomcat /bin/shutdown.sh
 Använd ps -ef | grep tomcat för att se om/när processen har stoppats. (Det kan ta en minut eller två.) 
-2. Ta bort dekomprimerad ERDDAP™ installation: I _tomcat_/webapps, använd
+2. Ta bort dekomprimerad ERDDAP™ installation: I  tomcat /webapps, använd
 RM -rf Erddap
-3. Ta bort den gamla erddap. Krigsfil: I _tomcat_/webbapps, använd rm erddap. krig
-4. Kopiera den nya erddap. krigsfil från den tillfälliga katalogen till _tomcat_/webapps
-5. Restart Tomcat och ERDDAP Använd _tomcat_/bin/startup.sh
+3. Ta bort den gamla erddap.war-filen: I  tomcat /webapps, använd rm erddap.war
+4. Kopiera den nya erddap.war-filen från den tillfälliga katalogen till  tomcat /webapps
+5. Restart Tomcat och ERDDAP Använd  tomcat /bin/startup.sh
 6. Utsikt ERDDAP™ i din webbläsare för att kontrollera att omstarten lyckades.
      (Ofta måste du prova några gånger och vänta en minut innan du ser ERDDAP™ .)   
              
 ### Windows Windows{#windows} 
-1. Avstängning Tomcat: Från en kommandorad, använd: _tomcat_\bin\\ shutdown.bat 
-2. Ta bort dekomprimerad ERDDAP™ installation: I _tomcat_/webapps, använd
+1. Shutdown Tomcat: Från en kommandorad, använd:  tomcat \bin\\ shutdown.bat 
+2. Ta bort dekomprimerad ERDDAP™ installation: I  tomcat /webapps, använd
 Del /S/Q Erddap
-3. Ta bort den gamla erddap. Krigsfil: I _tomcat_\\webapps, använd del erddap. krig
-4. Kopiera den nya erddap. Krigsfil från den tillfälliga katalogen till _tomcat_\\webapps
-5. Restart Tomcat och ERDDAP Använd _tomcat_\bin\\startup.bat
+3. Ta bort den gamla erddap.war-filen: I  tomcat \\webapps, använd del erddap.war
+4. Kopiera den nya erddap.war-filen från den tillfälliga katalogen till  tomcat \\webapps
+5. Restart Tomcat och ERDDAP Använd  tomcat \bin\\startup.bat
 6. Utsikt ERDDAP™ i din webbläsare för att kontrollera att omstarten lyckades.
      (Ofta måste du prova några gånger och vänta en minut innan du ser ERDDAP™ .) 
 
-Problem med att uppdatera ERDDAP ?? Se vår [sektion om att få ytterligare stöd](/docs/intro#support) .
+Problem med att uppdatera ERDDAP Se vår [sektion om att få ytterligare stöd](/docs/intro#support) .

@@ -8,8 +8,12 @@
     "description": "The alt text of navbar logo"
   },
   "item.label.Docs": {
-    "message": "Doktoři",
+    "message": "Dokumenty",
     "description": "Navbar item with label Docs"
+  },
+  "item.label.Changes": {
+    "message": "Změny",
+    "description": "Navbar item with label Changes"
   },
   "item.label.Governance": {
     "message": "Správa",
