@@ -205,6 +205,23 @@ jobs:
                   "docusaurus.config.ts copyright version",
               )
               config_path.write_text(text, encoding="utf-8")
+
+          # 5. Update latest version on main index page (src/pages/index.md or docs/index.md)
+          index_path = next(
+              (p for p in [Path("src/pages/index.md"), Path("docs/index.md")] if p.exists()),
+              None,
+          )
+          if index_path is None:
+              raise RuntimeError("Could not find index.md in src/pages/ or docs/")
+
+          text = index_path.read_text(encoding="utf-8")
+          text = replace_once(
+              text,
+              r"\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?, see the \[changes documentation\]\(/changes(?:#version-[0-9]+|/v[^)]+)\) and \[download it\]\(https://github\.com/ERDDAP/erddap/releases/tag/v[^)]+\)\.",
+              lambda m: f"{version}, see the [changes documentation](/changes/v{version}) and [download it](https://github.com/ERDDAP/erddap/releases/tag/v{version}).",
+              f"{index_path} latest version line",
+          )
+          index_path.write_text(text, encoding="utf-8")
           EOF
 
           rm -f release.json
@@ -231,5 +248,6 @@ jobs:
             - [ ] Review/edit release notes in `changelog/`
             - [ ] Verify version, byte size, and SHA256 in `docs/server-admin/deploy-install.md` and `docs/server-admin/deploy-update.md`
             - [ ] Confirm copyright/version string in `docusaurus.config.ts` and `i18n/en/*.json`
+            - [ ] Confirm latest version, changelog link, and download link in `index.md`
 
             Once merged to `main`, `translate-docs.yml` will automatically translate only the modified files.
