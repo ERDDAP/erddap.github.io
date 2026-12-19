@@ -121,21 +121,18 @@ jobs:
           fi
           rm -f changed-files.txt
 
-      - name: Commit and push updated translations
-        run: |
-          set -euo pipefail
-          rm -f changed-files.txt
+      - name: Create Pull Request with updated translations
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with:
+          token: ${{ github.token }}
+          branch: i18n/auto-translations
+          delete-branch: true
+          labels: |
+            documentation
+            i18n
+          commit-message: "docs(i18n): update translations for modified files"
+          title: "docs(i18n): update automated translations"
+          body: |
+            Automated Argos Translate updates for modified documentation files.
 
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git add i18n/
-          if ! git diff --cached --quiet; then
-            git diff --cached --stat
-            git commit -m "docs(i18n): update translations for modified files"
-            git fetch origin main
-            git rebase origin/main
-            git push origin HEAD:main
-          else
-            echo "No translation changes to commit."
-          fi
+            Once merged to `main`, `deploy-docs.yml` will run automatically (or you can trigger it manually).
