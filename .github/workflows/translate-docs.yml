@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       files:
-        description: 'Optional file paths (one per line). Leave blank to translate all.'
+        description: 'Optional space- or comma-separated file paths. Leave blank to translate all.'
         required: false
         default: ''
         type: string
@@ -83,7 +83,7 @@ jobs:
                   exit 1
                 fi
                 printf '%s\n' "$path" >> changed-files.txt
-              done <<< "$INPUT_FILES"
+              done < <(printf '%s\n' "$INPUT_FILES" | tr ', ' '\n')
             fi
           else
             git diff \
