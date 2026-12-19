@@ -1,6 +1,6 @@
 {
   "link.title.Docs": {
-    "message": "Ärzte",
+    "message": "Docs",
     "description": "The title of the footer links column with title=Docs in the footer"
   },
   "link.title.Community": {
@@ -8,7 +8,7 @@
     "description": "The title of the footer links column with title=Community in the footer"
   },
   "link.title.Brought to you by": {
-    "message": "Von mir aus.",
+    "message": "Brought to you von",
     "description": "The title of the footer links column with title=Brought to you by in the footer"
   },
   "link.item.label.Documentation": {
@@ -32,19 +32,19 @@
     "description": "The label of footer link with label=Cloud linking to /cloud"
   },
   "link.item.label.Support/Contact": {
-    "message": "Unterstützung/Kontakt",
+    "message": "Support/Kontakt",
     "description": "The label of footer link with label=Support/Contact linking to /docs/intro#support"
   },
   "link.item.label.Governance": {
-    "message": "Verwaltung",
+    "message": "Governance",
     "description": "The label of footer link with label=Governance linking to /governance"
   },
   "link.item.label.Technical Board": {
-    "message": "Technischer Leiter",
+    "message": "Technischer Ausschuss",
     "description": "The label of footer link with label=Technical Board linking to /technical-board"
   },
   "link.item.label.ERDDAP™ User Group": {
-    "message": "ERDDAP™Benutzergruppe",
+    "message": "ERDDAP™Nutzergruppe",
     "description": "The label of footer link with label=ERDDAP™ User Group linking to https://groups.google.com/g/erddap"
   },
   "link.item.label.ERDDAP™ Announce": {
@@ -60,7 +60,7 @@
     "description": "The label of footer link with label=Credits linking to /credits"
   },
   "link.item.label.Acknowledgements": {
-    "message": "Anerkennung",
+    "message": "Bestätigungen",
     "description": "The label of footer link with label=Acknowledgements linking to /acknowledgements"
   },
   "link.item.label.NOAA": {
@@ -80,7 +80,7 @@
     "description": "The label of footer link with label=ERD linking to https://www.fisheries.noaa.gov/about/environmental-research-division-southwest-fisheries-science-center"
   },
   "copyright": {
-    "message": "ERDDAP™, Version 2.31.1. Copyright © 2026ERDDAP™. Erbaut mit Docusaurus.",
+    "message": "ERDDAP™, Version 2.31.5. Copyright © 2026ERDDAP™Gebaut mit Docusaurus.",
     "description": "The footer copyright"
   }
 }

@@ -1,6 +1,6 @@
 {
   "link.title.Docs": {
-    "message": "Docs",
+    "message": "Dokumentumok",
     "description": "The title of the footer links column with title=Docs in the footer"
   },
   "link.title.Community": {
@@ -8,7 +8,7 @@
     "description": "The title of the footer links column with title=Community in the footer"
   },
   "link.title.Brought to you by": {
-    "message": "Brought neked",
+    "message": "Hozta neked",
     "description": "The title of the footer links column with title=Brought to you by in the footer"
   },
   "link.item.label.Documentation": {
@@ -20,31 +20,31 @@
     "description": "The label of footer link with label=Contributing linking to /docs/contributing"
   },
   "link.item.label.License": {
-    "message": "Engedély",
+    "message": "Jogosítvány",
     "description": "The label of footer link with label=License linking to license"
   },
   "link.item.label.Changes": {
-    "message": "változások",
+    "message": "Változások",
     "description": "The label of footer link with label=Changes linking to /changes"
   },
   "link.item.label.Cloud": {
-    "message": "felhő",
+    "message": "Felhő",
     "description": "The label of footer link with label=Cloud linking to /cloud"
   },
   "link.item.label.Support/Contact": {
-    "message": "Támogatás/Contact",
+    "message": "Támogatás / Kapcsolat",
     "description": "The label of footer link with label=Support/Contact linking to /docs/intro#support"
   },
   "link.item.label.Governance": {
-    "message": "Kormányzás",
+    "message": "Irányítás",
     "description": "The label of footer link with label=Governance linking to /governance"
   },
   "link.item.label.Technical Board": {
-    "message": "Műszaki Testület",
+    "message": "Technikai tanács",
     "description": "The label of footer link with label=Technical Board linking to /technical-board"
   },
   "link.item.label.ERDDAP™ User Group": {
-    "message": "ERDDAP™Felhasználói csoport",
+    "message": "ERDDAP™Felhasználócsoport",
     "description": "The label of footer link with label=ERDDAP™ User Group linking to https://groups.google.com/g/erddap"
   },
   "link.item.label.ERDDAP™ Announce": {
@@ -60,7 +60,7 @@
     "description": "The label of footer link with label=Credits linking to /credits"
   },
   "link.item.label.Acknowledgements": {
-    "message": "elismerések",
+    "message": "Elismerések",
     "description": "The label of footer link with label=Acknowledgements linking to /acknowledgements"
   },
   "link.item.label.NOAA": {
@@ -80,7 +80,7 @@
     "description": "The label of footer link with label=ERD linking to https://www.fisheries.noaa.gov/about/environmental-research-division-southwest-fisheries-science-center"
   },
   "copyright": {
-    "message": "ERDDAP™, Version 2.31.1. Szerzői jog © 2026ERDDAP™... Építsen Docusaurus.",
+    "message": "ERDDAP™Copyright © 2026ERDDAP™Docusaurus-szal épült.",
     "description": "The footer copyright"
   }
 }

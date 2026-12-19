@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "ปล่อยบันทึกย่อและเปลี่ยนแปลง",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "ERDDAPปล่อยบันทึกย่อและประวัติรุ่น",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "เผยแพร่เมื่อเร็ว ๆ นี้",
+    "description": "The label for the left sidebar"
+  }
+}

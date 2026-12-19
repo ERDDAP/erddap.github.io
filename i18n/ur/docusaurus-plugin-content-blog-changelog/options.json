@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "تبدیلیاں",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "ERDDAPنوٹس اور ورژن کی تاریخ ریلیز",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "حالیہ رہائی",
+    "description": "The label for the left sidebar"
+  }
+}

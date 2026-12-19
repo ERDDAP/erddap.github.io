@@ -4,12 +4,16 @@
     "description": "The title in the navbar"
   },
   "logo.alt": {
-    "message": "NOAAlogotipo do logotipo",
+    "message": "NOAAlogótipo",
     "description": "The alt text of navbar logo"
   },
   "item.label.Docs": {
     "message": "Docs",
     "description": "Navbar item with label Docs"
+  },
+  "item.label.Changes": {
+    "message": "Alterações",
+    "description": "Navbar item with label Changes"
   },
   "item.label.Governance": {
     "message": "Governação",

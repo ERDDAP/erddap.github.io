@@ -11,12 +11,16 @@
     "message": "Docs",
     "description": "Navbar item with label Docs"
   },
+  "item.label.Changes": {
+    "message": "Değişiklikler Değişiklikler Değişiklikler",
+    "description": "Navbar item with label Changes"
+  },
   "item.label.Governance": {
     "message": "Yönetim Yönetimi",
     "description": "Navbar item with label Governance"
   },
   "item.label.Cloud": {
-    "message": "Bulut Bulut Bulut",
+    "message": "Bulut Bulut",
     "description": "Navbar item with label Cloud"
   },
   "item.label.GitHub": {

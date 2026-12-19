@@ -8,15 +8,19 @@
     "description": "The alt text of navbar logo"
   },
   "item.label.Docs": {
-    "message": "Docs",
+    "message": "Dokumentumok",
     "description": "Navbar item with label Docs"
   },
+  "item.label.Changes": {
+    "message": "Változások",
+    "description": "Navbar item with label Changes"
+  },
   "item.label.Governance": {
-    "message": "Kormányzás",
+    "message": "Irányítás",
     "description": "Navbar item with label Governance"
   },
   "item.label.Cloud": {
-    "message": "felhő",
+    "message": "Felhő",
     "description": "Navbar item with label Cloud"
   },
   "item.label.GitHub": {

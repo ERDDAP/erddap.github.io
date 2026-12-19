@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Megjegyzés és módosítások",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "ERDDAPkiadás jegyzetek és verzióelőzmények",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "A legutóbbi kiadások",
+    "description": "The label for the left sidebar"
+  }
+}

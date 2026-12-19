@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Vydání poznámek a změn",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "ERDDAPvydání poznámek a historie verzí",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "Nedávné zprávy",
+    "description": "The label for the left sidebar"
+  }
+}

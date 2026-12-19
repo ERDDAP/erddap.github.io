@@ -4,12 +4,16 @@
     "description": "The title in the navbar"
   },
   "logo.alt": {
-    "message": "NOAAlogo",
+    "message": "NOAAtunnus",
     "description": "The alt text of navbar logo"
   },
   "item.label.Docs": {
-    "message": "Docs",
+    "message": "Lääkärit",
     "description": "Navbar item with label Docs"
+  },
+  "item.label.Changes": {
+    "message": "Muutokset",
+    "description": "Navbar item with label Changes"
   },
   "item.label.Governance": {
     "message": "Hallinto",

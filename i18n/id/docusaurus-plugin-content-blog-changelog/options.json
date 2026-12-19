@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Rilis Catatan & Perubahan",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "ERDDAPrilis catatan dan riwayat versi",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "Perbaikan Terkini",
+    "description": "The label for the left sidebar"
+  }
+}

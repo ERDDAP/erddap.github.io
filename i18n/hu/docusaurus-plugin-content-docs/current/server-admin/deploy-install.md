@@ -2,398 +2,376 @@
 sidebar_position: 1
 ---
 
-# Beállítás
-Hogyan kell csinálni a kezdeti beállítást ERDDAP™ A szervered
+# Telepítés
+Hogyan kell elvégezni a kezdeti beállítás a ERDDAP™ A kiszolgáló
 
- ERDDAP™ futhat bármely olyan szerveren, amely támogatja Java Tomcat (más alkalmazásszerverek, mint a Jetty, de nem támogatjuk őket) ...
- ERDDAP™ tesztelték a Linuxot (beleértve az Amazon AWS-t) Mac és Windows számítógépek.
+ ERDDAP™ bármilyen támogató kiszolgálón futhat Java és Tomcat (és más alkalmazás szerverek, mint a Jetty, de nem támogatjuk őket) .
+ ERDDAP™ letesztelték Linuxon (az Amazon AWS-én is) Mac és Windows számítógépek.
 
-*  **Docker** - Biztosítunk [ ERDDAP™ egy Docker konténerben](https://hub.docker.com/r/erddap/erddap) 
-IOOS most kínál egy [Gyors indítási útmutató ERDDAP™ egy Docker Container](https://ioos.github.io/erddap-gold-standard/index.html) ...
-Ez a szabvány ERDDAP™ telepítés egy Docker konténerben.
-Docker Könnyű módszereket biztosítunk a ssl és a monitorozás létrehozásához, többet olvasunk ki [Docker dokumentáció](https://github.com/ERDDAP/erddap/blob/main/DOCKER.md) ...
+*  **Docker** - Mi biztosítjuk [ ERDDAP™ Dobozkonténerben](https://hub.docker.com/r/erddap/erddap) 
+és IOOS most kínál [Gyorsindító útmutató ERDDAP™ Dokkoló konténerben](https://ioos.github.io/erddap-gold-standard/index.html) .
+Ez a szabvány. ERDDAP™ beépítés, dokkoló konténerbe.
+A Docker Compose-on keresztül könnyű módokat biztosítunk az SSL és a monitoring felállítására, többet olvashatunk ki [Dokkoló dokumentáció](https://github.com/ERDDAP/erddap/blob/main/DOCKER.md) .
 Ha már használja Docker, akkor valószínűleg inkább a Docker verzió.
-Ha felhőszolgáltatásokat szeretne futtatni, valószínűleg inkább a Docker verziót fogja előnyben részesíteni.
-*  **Amazon** - Ha telepíti ERDDAP™ az Amazon Web Services EC2 esetben lásd ezt [Amazon Web Services áttekintés](/docs/server-admin/additional-information#amazon) először.
-*  **Linux és Macska** - ERDDAP™ nagyszerűen működik a Linux és a Mac számítógépeken. Lásd az alábbi utasításokat.
-*  **Windows Windows** - A Windows jó a teszteléshez ERDDAP™ és személyes használatra (lásd az alábbi utasításokat) ,
-de nem javasoljuk, hogy használja a nyilvánosság számára ERDDAP™ telepítések. Running ERDDAP™ Windows-on problémák merülhetnek fel:
-nevezetesen, ERDDAP™ Lehet, hogy nem tudja törölni és / vagy renesz fájlokat gyorsan. Ez valószínűleg a víruskereső szoftver miatt van
-   (pl. McAfee és Norton) amely ellenőrzi a vírusok fájljait. Ha belefutsz erre a problémára
-(amelyet hibaüzenetek láthat a [Log.txt](/docs/server-admin/additional-information#log) fájl, mint
-"Lehetetlen törölni..."), a víruskereső szoftver beállításainak megváltoztatása részben enyhítheti a problémát. Vagy inkább egy Linux vagy Mac szerver használata.
+Ha felhőalapú szolgáltatásokat szeretne igénybe venni, valószínűleg a Docker verziót fogja előnyben részesíteni.
+*  **Amazon** -- Ha Ön telepít ERDDAP™ az Amazon Web Services EC2 esetről, lásd ezt: [Amazon Web Services Overview](/docs/server-admin/additional-information#amazon) Először.
+*  **Linux és Macs** -- ERDDAP™ Jól működik Linux és Mac számítógépeken. Lásd az alábbi utasításokat.
+*  **Windows** -- Az ablakok rendben vannak ERDDAP™ és személyes használatra (lásd az alábbi utasításokat) ,
+De mi nem javasoljuk, hogy nyilvánosan használjuk. ERDDAP™ Bevetések. Futtatás ERDDAP™ Windows lehet problémák:
+különösen, ERDDAP™ nem lehet gyorsan törölni és / vagy átnevezni a fájlokat. Ez valószínűleg az antivírus szoftver miatt van.
+   (például, a McAfee és Norton) ami a vírusokra vonatkozó fájlokat ellenőrzi. Ha belefutsz ebbe a problémába
+(amely látható hibaüzenetek a [log.txt](/docs/server-admin/additional-information#log) fájl, mint
+"Nem sikerült törölni"...), a vírusellenes szoftver beállításainak módosítása részben enyhítheti a problémát. Vagy inkább Linux vagy Mac szerver.
 
  **A szabvány ERDDAP™ telepítési utasítások Linux, Macs és Windows számítógépek:** 
 
-0. Győződjön meg róla, hogy minden függőséget telepítenek. A nem Windows gépeken (Linux és Mac) csh.
+0. Győződjön meg róla, hogy a függések vannak telepítve. Nem-Windows gépeken (Linux és Mac) Css-re van szükséged.
 
 ##  Java  {#java} 
 
-1.  [Mert ERDDAP™ v2.29.0+, létrehozva Java 25.](#java) 
-Biztonsági okokból szinte mindig a legjobb, ha a legújabb verziót használja Java 25.
-Kérjük, töltse le és telepítse a legújabb verziót
-    [Adoptium OpenJDK (Temurin) 25. (LTS) ](https://adoptium.net/temurin/releases/?version=25) ...
-A telepítés ellenőrzése, futás `/javaJreBinDirectory/java - Verzió` Például
-    `/usr/local/jdk-25.0.1+8/jre/bin/java - Verzió` ...
+1.  [A ERDDAP™ v2.29.0 +, beállítás Java 25.](#java) 
+Biztonsági okokból, szinte mindig a legjobb, hogy a legújabb változata Java 25.
+Kérjük, töltse le és telepítse a legújabb verzióját
+    [Adoptium 's OpenJDK (Temurin) 25 (LTS) ](https://adoptium.net/temurin/releases/?version=25) .
+A létesítmény ellenőrzése érdekében fusson `/ javaJreBinDirectory / java -verzió` például
+    `/ usr / local / jdk- 25.0.1 + 8 / jre / bin / java -version` .
 
-    ERDDAP™ munkával Java más forrásokból, de javasoljuk az Adoptiumot, mert ez a fő, közösségi támogatott,
-szabad (mint a sör és a beszéd) verzió Java 25, amely hosszú távú támogatást kínál (ingyenes frissítések sok éven át a kezdeti kiadás) ...
-Biztonsági okokból, kérjük, frissítse a ERDDAP "A verzió Java rendszeresen, mint új verziók Java 25 elérhetővé válik az Adoptiumtól.
+    ERDDAP™ a Java más forrásokból, de ajánljuk Adoptium, mert ez a fő, közösség által támogatott,
+ingyenes (mint a sör és a beszéd) változat Java 25, amely hosszú távú támogatást nyújt (ingyenes frissítések sok évvel az első kiadás után) .
+Biztonsági okokból kérjük, frissítse a ERDDAP a Java rendszeres időközönként, mint új verziók Java 25 db Adoptium-ból válik elérhetővé.
 
-    ERDDAP™ tesztelték és széles körben használták 25, nem pedig más verziókat. Különböző okokból nem tesztelünk, és nem támogatunk más verziókat Java ...
+    ERDDAP™ 25-tel tesztelték és használták, nem más változattal. Különböző okok miatt, nem teszteljük és nem támogatjuk más verziók Java .
      
-## Tomcat{#tomcat} 
+## Gyáva macska{#tomcat} 
 
-2.  [Beállítás](#tomcat)   [Tomcat](https://tomcat.apache.org) ... Tomcat a legszélesebb körben használt Java Application Server,
-ami Java olyan szoftver, amely az operációs rendszer hálózati szolgáltatásai és Java szerver szoftver, mint például ERDDAP™ ...
-Ez ingyenes és nyílt forráskódú szoftver (FOSS) ...
+2.  [Felszerelés](#tomcat)   [Gyáva macska](https://tomcat.apache.org) . Tomcat a legszélesebb körben használt Java Alkalmazási kiszolgáló,
+amely Java az operációs rendszer hálózati szolgáltatásai között álló szoftver és Java szerver szoftver, mint ERDDAP™ .
+Ez a szabad és nyílt forráskódú szoftver (FOSS) .
 
-Használhat másikat Java Application Server (pl. Jetty) De csak teszteljük és támogatjuk a Tomcatot.
+Használhatsz még egyet. Java Alkalmazási kiszolgáló (például, Jetty) De csak Tomcat-tal tesztelünk és támogatjuk.
 
-   * Tomcat letöltése és kicsomagolása a szerverén vagy a PC-n.
-Biztonsági okokból szinte mindig a legjobb, ha a Tomcat 10 legújabb verzióját használja (a 9. és az alábbi verzió nem elfogadható) 
-amelynek célja, hogy együtt dolgozzon Java 25 vagy újabb. Az alábbiakban a Tomcat könyvtárat úgy fogják említeni, mint `Tomcat` ...
+   * Töltse le a Tomcat-ot és csomagolja ki a szerverére vagy a számítógépére.
+Biztonsági okokból, ez szinte mindig a legjobb, hogy a legújabb változata Tomcat 10 (változat nem elfogadható) 
+amelyet arra terveztek, hogy Java 25 vagy újabb. Az alábbiakban a Tomcat könyvtár hivatkoznak a `Nincs magyar neve` .
 
-__Warning&#33;__ Ha már van egy Tomcat fut más webes alkalmazás (különösen a THREDDS) Javasoljuk, hogy telepítse ERDDAP™ benne
-      [egy második Tomcat](/docs/server-admin/additional-information#second-tomcat) mert ERDDAP™ különböző Tomcat beállításokra van szüksége
-és nem kell más memóriaalkalmazásokkal folytatni.
+Figyelem&#33; Ha már van egy Tomcat futó más webes alkalmazás (Különösen a THREDDS) , javasoljuk, hogy telepítse ERDDAP™ in
+      [egy második Tomcat](/docs/server-admin/additional-information#second-tomcat) , mert ERDDAP™ szüksége van különböző Tomcat beállítások
+És nem kellene más memóriaalkalmazásokkal küzdenie.
 
-     * Linuxon, [Töltse le a "Core" "tar .gz Tomcat elosztás](https://tomcat.apache.org/download-10.cgi) és kicsomagolja.
-Javasoljuk, hogy csomagolja be `/usr/local` ...
-     * Egy Mac-en a Tomcat valószínűleg már telepítve van `/ Könyvtár / Tomcat` De frissítenie kell a Tomcat 10 legújabb verziójára.
-Ha letölti, [Töltse le a "Core" "tar .gz Tomcat elosztás](https://tomcat.apache.org/download-10.cgi) és kicsomagolja `/ Könyvtár / Tomcat` ...
-     * Windows-on, akkor lehet [letölteni a "Core" "zip" Tomcat elosztást](https://tomcat.apache.org/download-10.cgi) 
-        (amely nem zavarja a Windows-nyilvántartást, és amelyet egy DOS parancssorból irányít) és egy megfelelő könyvtárba csomagolja.
-        (A fejlesztéshez használjuk a "Core" "zip" elosztást. Készítünk `/programok` rendező és kicsomagolja ott.) 
-Vagy letöltheti a "Core" "64 bites Windows zip" elosztást, amely több funkciót tartalmaz.
-Ha a disztribúció Windows-berendezés, akkor valószínűleg a Tomcat-ot fogja bevezetni, például, `/Program Files/apache-tomcat-10.0.23` ...
+     * A Linux-on [a "Core" tar letöltése .gz "Tomcat disztribúció](https://tomcat.apache.org/download-10.cgi) és kicsomagolja.
+Javasoljuk, hogy csomagolják ki. `/ usr / local` .
+     * Egy Mac, Tomcat valószínűleg már telepített `/ Könyvtár / Tomcat` , de frissíteni kell a legújabb változata Tomcat 10.
+Ha letöltöd, [a "Core" tar letöltése .gz "Tomcat disztribúció](https://tomcat.apache.org/download-10.cgi) és kipakolni. `/ Könyvtár / Tomcat` .
+     * A Windows, akkor [Töltse le a "Core" "zip" Tomcat disztribúciót](https://tomcat.apache.org/download-10.cgi) 
+        (ami nem zavarja a Windows regisztert, és amit egy DOS parancssorból irányítunk) és kipakolni egy megfelelő könyvtárba.
+        (A fejlesztéshez a "Core" "zip" disztribúciót használjuk. Csinálunk egy `/ programok` Könyvtár és csomagold ki.) 
+Vagy letöltheti a "Core" "64- bit Windows zip" disztribúciót, amely több funkciót tartalmaz.
+Ha a disztribúció egy Windows telepítő, akkor valószínűleg a Tomcat, például, `/ Program fájlok / apache- tomcat- 10.0.23` .
              
 ### szerver.xml{#serverxml} 
 
-*  [szerver.xml](#serverxml) - A `tomcat/conf/server.xml` fájl, van két változás, hogy meg kell tennie az egyes két ` <Connector> ` Tagok
-   (Egy `&lt;Connector port="8080"` és egy `&lt;Conector port="8443"` ) ...
-   1.  (Ajánlott) Növelje a `kapcsolat Időzítés` paraméterérték, talán 300000 (milliseconds, ami 5 perc) ...
-   2.  (Ajánlott) Adjon hozzá egy új paramétert: `relaxálóQueryChars="[] | "..."` ... Ez opcionális és kissé kevésbé biztonságos,
-de eltávolítja a felhasználók szükségességét, hogy százalékban kódolja ezeket a karaktereket, amikor a felhasználó kérésére URL paramétereiben fordulnak elő.
+*  [szerver.xml](#serverxml) - A `tomcat / conf / server.xml` file, van két változtatás, hogy meg kell tennie mind a két ` <Connector> ` Címkék
+   (egy: `&lt; Connector port = "8080"` és egy: `&lt; Conector port = "8443"` ) .
+   1.  (Ajánlott) A `kapcsolat Időpont` paraméter érték, talán 300000 (milliszekundum, ami 5 perc.) .
+   2.  (Ajánlott) Új paraméter hozzáadása: `relaxedQueryChars = "[] | "` . Ez opcionális és kissé kevésbé biztonságos,
+de eltávolítja annak szükségességét, hogy a felhasználók titkosítsák ezeket a karaktereket, amikor a paraméterekben a felhasználó kérésének URL.
              
-### tartalom.xml{#contentxml} 
+### content.xml{#contentxml} 
 
-* kontextus.xml - Resources Cache - In `tomcat/conf/context.xml` Jobb, mielőtt ` </Context> ` tag, változtassa meg az erőforrások címkéjét
-   (vagy add hozzá, ha már nincs ott) beállítani a cache MaxSize paraméter 80000:
+* context.xml -- Forrástár - In `tomcat / conf / context.xml` , közvetlenül a ` </Context> ` tag, a Források címke módosítása
+   (vagy add hozzá, ha még nincs ott.) a CacheMaxSize paraméter 80000-re állítása:
   ```
   <Resources cachingAllowed="true" cacheMaxSize="80000" />
   ```
-Ez számos figyelmeztetést elkerül a katalinában. ki, hogy minden kezdődik
+Ez elkerüli számos figyelmeztetés catalina.out, hogy minden kezdődik
   ```
   WARNING [main] org.apache.catalina.webresources.Cache.getResource Unable to add the resource at [/WEB-INF/classes/...]
   ```
          
-### Apache Timeout{#apache-timeout} 
+### Apache időszámítás{#apache-timeout} 
 
-* A Linux számítógépeken változtassa meg az Apache-idő beállításokat, hogy az időigényes felhasználói kérések ne ütközzenek
-   (ami gyakran úgy tűnik, mint egy "Proxy" vagy "Bad Gateway" hiba) ... Mint a gyökérfelhasználó:
-  * Módosítsa az Apache ` http d.conf` fájl (általában `/etc/ http d/conf/` ) :
-    * Változtassa meg a meglévő ` <Timeout> ` beállítás (vagy adjon hozzá egyet a fájl végén) 3600-ig (másodpercek) Az alapértelmezett 60 vagy 120 másodperc helyett.
-    * Változtassa meg a meglévő ` <ProxyTimeout> ` beállítás (vagy adjon hozzá egyet a fájl végén) 3600-ig (másodpercek) Az alapértelmezett 60 vagy 120 másodperc helyett.
-  * Restart Apache: `/usr/sbin/apachectl - k kegyes`   (de néha más könyvtárban van) ...
+* Linux számítógépeken változtasd meg az Apache időkimaradási beállításokat, hogy az időigényes felhasználói kérések ne időzhessenek
+   ("Proxy" vagy "Bad Gateway" hibával) . Mint a root felhasználó:
+  * Az Apache módosítása ` http d.conf` fájl (általában `/ stb. / http d / conf /` ) :
+    * A meglévő változtatás ` <Timeout> ` beállítás (vagy adjon hozzá egyet a fájl végén) 3600-3600 (másodperc) 60 vagy 120 másodperc helyett.
+    * A meglévő változtatás ` <ProxyTimeout> ` beállítás (vagy adjon hozzá egyet a fájl végén) 3600-3600 (másodperc) 60 vagy 120 másodperc helyett.
+  * Apache újraindítása: `/ usr / sbin / apachectl -k kecses`   (de néha egy másik könyvtárban van.) .
 
-### biztonság{#security} 
+### Biztonság{#security} 
          
-* Biztonsági ajánlás: Lásd [Ezek az utasítások](https://tomcat.apache.org/tomcat-10.0-doc/security-howto.html) a biztonság növelése
-a Tomcat telepítése, különösen a nyilvános szerverek számára.
+* Biztonsági ajánlás: lásd: [Ezek az utasítások](https://tomcat.apache.org/tomcat-10.0-doc/security-howto.html) a
+a Tomcat telepítés, különösen a nyilvános szerverek.
          
-* A nyilvánosság számára ERDDAP™ telepítések Linux és Macs, a legjobb, hogy hozzon létre Tomcat (a program) a felhasználóhoz tartozás `Tomcat` 
-   (egy külön felhasználó korlátozott engedélyekkel, és amely [nincs jelszó](https://unix.stackexchange.com/questions/56765/creating-an-user-without-a-password) ) ...
-Így csak a szuper felhasználó válthat arra, hogy felhasználóként cselekedjen `Tomcat` ... Ez lehetetlenné teszi a hackerek számára, hogy bejelentkezzenek a szerverre, mint felhasználó `Tomcat` ...
-És mindenesetre meg kell tennie, hogy a `Tomcat` A felhasználónak nagyon korlátozott engedélyei vannak a szerver fájlrendszerén (read+write+execute kiváltságok
-Mert `Apache-tomcat` rendező fa és ` <bigParentDirectory> ` és kizárólag kiváltságok a könyvtárak számára olyan adatokkal, amelyek ERDDAP™ hozzáférést igényel).
-  * Létrehozhatja a `Tomcat` felhasználói fiók (amelynek nincs jelszava) a parancs használatával:
+* a nyilvánosság számára ERDDAP™ installációk Linux és Macs, a legjobb, ha a Tomcat (a program) felhasználóként `Nincs magyar neve` 
+   (korlátozott jogosultsággal rendelkező, külön felhasználó, amely [nincs jelszava](https://unix.stackexchange.com/questions/56765/creating-an-user-without-a-password) ) .
+Így csak a szuper felhasználó válthat arra, hogy a felhasználó `Nincs magyar neve` . Ez lehetetlenné teszi a hackerek, hogy bejelentkezzen a szerver, mint a felhasználó `Nincs magyar neve` .
+És mindenesetre, meg kell tenni, hogy a `Nincs magyar neve` a felhasználó nagyon korlátozott jogosultságokkal rendelkezik a szerver fájlrendszerén (lead + write + equipment jogosultságokat
+a következő szövegrész: `apache- tomcat` könyvtárfa és ` <bigParentDirectory> ` és csak olvasási jogosultságokat könyvtárak adatok ERDDAP™ hozzáférést igényel).
+  * Létrehozhatod a `Nincs magyar neve` felhasználói fiók (amelynek nincs jelszava) a parancs használatával:
     ```
     sudo useradd tomcat -s /bin/bash -p '*'
     ```
-  * A felhasználóként dolgozhat `Tomcat` a parancs használatával
+  * Átválthatsz arra, hogy felhasználóként dolgozz. `Nincs magyar neve` a parancs használatával
     ```
     sudo su - tomcat
     ```
-     (Azt fogja kérni, hogy a szuperfelhasználó jelszava engedélyt, hogy ezt.) 
-    * Megállíthatja a munkát felhasználói tomcatként a parancs használatával
+     (Kérni fogja a superuser jelszót, hogy engedélyezze ezt.) 
+    * A parancs használatával befejezheti a felhasználói tocat munkát
     ```
     exit
     ````
-    * Tedd a Tomcat többi részét, és ERDDAP™ beállítási utasítások felhasználóként `Tomcat` ... Később futtassa a `startup.sh` és `leállítás. Árnyék` Szövegek felhasználóként `Tomcat` 
-hogy a Tomcat engedélyt kapjon a naplófájljainak írására.
-    * Tomcat kicsomagolása után, a szülőtől `Apache-tomcat` Rendező:
-      * Változtassa meg az apache-tomcat könyvtár tulajdonosát a tomcat felhasználó számára.
+    * A legtöbb a Tomcat és ERDDAP™ beállítási utasítások felhasználóként `Nincs magyar neve` Később, futtasd a `startupsh` és `shutdow.sh` Szkriptek felhasználóként `Nincs magyar neve` 
+Így Tomcat jogosult írni a naplójába.
+    * Miután kipakolta Tomcat, a szülő a `apache- tomcat` könyvtár:
+      * Az apache- tomcat könyvtárfa tulajdonosának megváltoztatása a tomcat felhasználóra.
         ```
         chown -R tomcat apache-tomcat-10.0.23
         ```
-         (de helyettesítse a tomcat könyvtárának tényleges nevét) ...
-      * Változtassa meg a "csoport" tomcat, a felhasználónév, vagy a neve egy kis csoport, amely magában foglalja a tomcat és az összes adminisztrátorok Tomcat / ERDDAP :
+         (de helyettesítse a valódi nevét a tomcat könyvtár) .
+      * Változtassa meg a "csoport", hogy a tomcat, a felhasználóneved, vagy a nevét egy kis csoport, amely magában foglalja tomcat és az összes adminisztrátor Tomcat / ERDDAP :
         ```
         chgrp -R yourUserName apache-tomcat-10.0.23
         ```
-      * Változtassa meg az engedélyeket, hogy a tomcat és a csoport olvassa, írja, végrehajtsa a kiváltságokat:
+      * Az engedélyek módosítása, hogy a Tomcat és a csoport olvasson, írjon, hajtson végre jogosultságokat:
         ```
         chmod -R ug+rwx apache-tomcat-10.0.23
         ```
-      * Távolítsa el a "másik" felhasználó engedélyeit az olvasáshoz, íráshoz vagy végrehajtáshoz:
+      * Távolítsa el "más" felhasználó jogosultságait olvasni, írni vagy végrehajtani:
         ```
         chmod -R o-rwx apache-tomcat-10.0.23
         ```
-Ez fontos, mert megakadályozza, hogy más felhasználók olvassák esetleg érzékeny információkat ERDDAP™ beállítás fájlok.
+Ez azért fontos, mert megakadályozza, hogy más felhasználók esetleg érzékeny információkat olvassanak ERDDAP™ beállítási fájlok.
 
-### Memory{#memory} 
+### Memória{#memory} 
 
-Állítsa be Tomcat környezeti változóit
+A Tomcat környezeti változóinak beállítása
 
-* Linuxon és Mac-en:
-Készítsen fájlt `Tomcat/bin/setenv.sh`   (vagy a Red Hat Enterprise Linuxban \\[ RHEL \\] szerkesztés `Tomcat/conf/tomcat10.conf` ) a Tomcat környezeti változóinak beállítása.
-Ezt a fájlt használjuk `Tomcat/bin/startup.sh` és `leállítás. Árnyék` ... A fájlnak tartalmaznia kell valamit:
+* A Linux és a Macs:
+Fájl létrehozása `unit description in lists`   (vagy Red Hat Enterprise Linux \\[ RHEL \\] , szerkesztés `~ tomcat / conf / tomcat10.conf` ) Tomcat környezeti változóinak beállítása.
+Ezt a fájlt fogja használni `unit description in lists` és `shutdow.sh` . A fájl tartalmaz valami olyasmit:
   ```
   export JAVA_HOME=/usr/local/jdk-25.0.1+8
   export JAVA_OPTS='-server -Djava.awt.headless=true -Xmx1500M -Xms1500M'
   export TOMCAT_HOME=/usr/local/apache-tomcat-10.0.23
   export CATALINA_HOME=/usr/local/apache-tomcat-10.0.23
   ```
-   (de helyettesítse a könyvtár neveit a számítógépről) ...
-   (Ha korábban `JRE_HOME` Ezt eltávolíthatja.) 
-Macskákon valószínűleg nem kell beállítani `JAVA_HOME` ...
+   (de helyettesítse a könyvtárneveket a számítógépéről) .
+   (Ha korábban beállított `JRE _ HOME` Azt leveheted.) 
+A Macs, valószínűleg nem kell beállítani `JAVA _ HOME` .
 
-* Windows:
-Készítsen fájlt `Tomcat\bin\\setenv.bat` a Tomcat környezeti változóinak beállítása.
-Ezt a fájlt használjuk `Tomcat\bin\\startup.bat` és ` shutdown.bat ` ...
-A fájlnak tartalmaznia kell valamit:
+* A Windows-on:
+Fájl létrehozása `tomcat\\ bin\\ setenv.bat` Tomcat környezeti változóinak beállítása.
+Ezt a fájlt fogja használni `tomcat\\ bin\\ startup.bat` és ` shutdown.bat ` .
+A fájlnak valami ilyesmit kell tartalmaznia:
   ```
   SET "JAVA_HOME=\\someDirectory\\jdk-25.0.1+8"
   SET "JAVA_OPTS=-server -Xmx1500M -Xms1500M"
   SET "TOMCAT_HOME=\\Program Files\\apache-tomcat-10.0.23"
   SET "CATALINA_HOME=\\Program Files\\apache-tomcat-10.0.23"
   ```
-   (de helyettesítse a könyvtár neveit a számítógépről) ...
-Ha ez csak a helyi tesztek, távolítsa el a "szervert".
-   (Ha korábban `JRE_HOME` Ezt eltávolíthatja.) 
+   (de helyettesítse a könyvtárneveket a számítógépéről) .
+Ha ez csak helyi tesztelés, távolítsa el a "-server".
+   (Ha korábban beállított `JRE _ HOME` Azt leveheted.) 
 
-A `-Xmx` és `-Xms` a memória beállításai fontosak, mert ERDDAP™ jobban működik több memóriával.
-Mindig beállítás `-Xms` ugyanazzal az értékkel, mint `-Xmx` ...
+A `- Xmx` és `- Xms` a memória beállításai fontosak, mert ERDDAP™ Több memóriával jobban működik.
+Mindig be van állítva `- Xms` ugyanakkora értékre, mint `- Xmx` .
 
-* 32 bites operációs rendszer és 32 bit Java :
-64 bit Java sokkal jobb, mint 32 bit Java 32 bit Java addig fog működni, amíg a szerver nem igazán elfoglalt.
-Minél több fizikai memória a szerverben jobb: 4+ GB nagyon jó, 2 GB rendben van, kevésbé ajánlott.
-32 bit Java Még bőséges fizikai memóriával, Tomcattal és Java Nem fog futni, ha megpróbálja beállítani `-Xmx` sokkal több, mint 1500M (1200M néhány számítógépen) ...
-Ha a szerver kevesebb, mint 2 GB memória, csökkenti a `-Xmx` érték (M'egaBytes) a számítógép fizikai memóriájának 1/2.
+* 32 bites operációs rendszerek és 32 bites Java :
+64 bit Java sokkal jobb, mint 32 bit Java , de 32 bit Java működni fog, amíg a szerver nem igazán elfoglalt.
+Minél több fizikai memória a szerver annál jobb: 4 + GB igazán jó, 2 GB rendben van, kevesebb nem ajánlott.
+32 bittel Java , még bőséges fizikai memória, Tomcat és Java nem fut, ha megpróbál beállítani `- Xmx` sokkal több mint 1500M (1200M egyes számítógépeken) .
+Ha a szerver kevesebb, mint 2GB memória, csökkentse a `- Xmx` érték (in 'M' egaBytes) a számítógép fizikai memóriájának 1 / 2-éig.
 
-* 64 bites operációs rendszer és 64 bit Java :
-64 bit Java csak egy 64 bites operációs rendszeren fog működni.
-  * Ezzel Java 8, hozzá kell adnia `-d64` a Tomcat `CATALINA_OPTS` paraméter `setenv.bat` ...
-  * Ezzel Java 21, 64 bitet választasz Java ha letölt egy verziót Java jelzett "64 bit".
+* 64 bites operációs rendszerek és 64 bites Java :
+64 bit Java csak 64 bites operációs rendszeren működik.
+  * A Java 8, hozzá kell adni `- d64` A Tomcat `CATALINA _ OPTS` paraméter `setenv.bat` .
+  * A Java 21, te választasz 64 bitet. Java amikor letöltöd a Java 64 bites.
 
-64 bit Java Tomcat és Java Használhat nagyon magas `-Xmx` és `-Xms` beállítások. Minél több fizikai memória a szerverben jobb.
-Egyszerű javaslatként: javasoljuk, hogy állítsa be `-Xmx` és `-Xms` a (M'egaBytes) 1/2 (vagy kevesebb) a számítógép fizikai memóriája.
-Láthatja, hogy Tomcat, Java és ERDDAP™ valóban 64 bites módban fut, ha "harcot" keresünk ERDDAP Daily jelentés e-mail
-vagy a `bigParentDirectory/logs/ [Log.txt](/docs/server-admin/additional-information#log) ` fájl ( `bigParentDirectory[szerkesztés]` meg van határozva [setup.xml](#setupxml) ) ...
+64 bittel Java , Tomcat és Java lehet használni nagyon magas `- Xmx` és `- Xms` beállítások. Minél több fizikai memória van a szerveren, annál jobb.
+Egyszerű javaslatként: azt javasoljuk, hogy állítsa be a `- Xmx` és `- Xms` - (in 'M' egaBytes) 1 / 2 (vagy kevesebb) a számítógép fizikai memóriájáról.
+Láthatod, ha Tomcat, Java , és ERDDAP™ valóban fut 64 bit módban keres "bit", ERDDAP 'Napi jelentés e-mail
+vagy `bigParentDirectory / logs / [log.txt](/docs/server-admin/additional-information#log) ` fájl ( `bigParentDirectory` meg van határozva: [szetup.xml](#setupxml) ) .
 
-#### Garbage Collection{#garbage-collection} 
+#### Szemétgyűjtemény{#garbage-collection} 
 
-* Inkább ERDDAP™ A [Log.txt](/docs/server-admin/additional-information#log) fájl, látni fogja sok "GC (Elosztási hiba) Üzenetek.
-Ez általában nem probléma. Ez egy gyakori üzenet egy normális működésből Java azt mondta, hogy csak befejezte a kis szemetet
-gyűjtemény, mert kifutott a szobából Edenben (a szakasz a Java nagyon fiatal objektumokért) ... Általában az üzenet megmutatja neked
-   `memóriaUseBefore-&gt; memóriaUseAfter` ... Ha ez a két szám közel van egymáshoz, az azt jelenti, hogy a szemétgyűjtemény nem produktív.
-Az üzenet csak a baj jele, ha nagyon gyakori (néhány másodpercenként) nem termelő, és a számok nagyok és nem növekszik,
-ami együtt jelzi, hogy Java Több memóriára van szükség, küzd a memória felszabadítására, és képtelen felszabadítani a memóriát.
-Ez stresszes idő alatt megtörténhet, majd elmész. De ha továbbra is fennáll, ez a baj jele.
-* Ha látod `java.lang.OutOfMemoryError` S. ERDDAP™ A [Log.txt](/docs/server-admin/additional-information#log) fájl,
-lásd: [OutOfMemoryError](/docs/server-admin/additional-information#outofmemoryerror) tippek a problémák diagnosztizálására és megoldására.
+* In ERDDAP™ s [log.txt](/docs/server-admin/additional-information#log) file, sok "GC (Kiosztási hiba) "üzenetek.
+Ez általában nem probléma. Ez egy gyakori üzenet egy normálisan működő Java Azt mondta, hogy most végzett egy kis szeméttel.
+Gyűjtemény, mert elfogyott a hely Edenben (cikk) Java halom nagyon fiatal tárgyak) Általában az üzenet megmutatja
+   `memoryUseBefore- &gt; memoryUseAfter` Ha ez a két szám közel van egymáshoz, az azt jelenti, hogy a szemétgyűjtemény nem volt eredményes.
+Az üzenet csak a baj jele, ha nagyon gyakori. (másodpercenként) , nem produktív, és a számok nagy, és nem növekszik,
+amelyek együttesen jelzik, hogy Java szüksége van több memória, küzd, hogy felszabadítsa memória, és nem képes felszabadítani memória.
+Ez történhet egy stresszes időszakban, aztán menj el. De ha ez így marad, az a baj jele.
+* Ha látod `java.lang.OutOfMemoryError` sz ERDDAP™ s [log.txt](/docs/server-admin/additional-information#log) fájl,
+lásd [OutOfMemoryError](/docs/server-admin/additional-information#outofmemoryerror) tippeket, hogyan diagnosztizálják és megoldani a problémákat.
          
-### Engedélyek{#permissions} 
+### Jogosultságok{#permissions} 
 
-*  [A Linuxon és a Mac-eken megváltoztatja az engedélyeket](#permissions) minden `*.sh` fájlok `Tomcat/bin/` végrehajtható a tulajdonos:
+*  [A Linux és Macs, változtatni a jogosultságokat](#permissions) minden `* .sh` fájlok `Feketegyökér / kuka /` a tulajdonos által végrehajtható:
   ```
   chmod +x *.sh
   ```
 
-### Fonts{#fonts} 
+### Betűtípusok{#fonts} 
 
-*  [Fonts for images:](#fonts) Erősen előnyben részesítjük a szabad [DejaVu betűk](https://dejavu-fonts.github.io/) a másik Java betűk.
-Ezeket a betűtípusokat erősen ajánlott, de nem szükséges.
+*  [A képek betűtípusai:](#fonts) Erősen szeretjük a szabad [DejaVu betűtípusok](https://dejavu-fonts.github.io/) a másik Java betűtípusok.
+Ezek a betűtípusok használata erősen ajánlott, de nem szükséges.
 
-Ha úgy dönt, hogy nem használja a DejaVu betűtípusokat, meg kell változtatnia a betűtípust Családi beállítás beállítás a setup.xml-ben ` <fontFamily> SansSerif </fontFamily> ` ,
-amely mindennel elérhető Java elosztás. Ha beállítás ` <fontFamily> ` egy olyan betűtípus neve, amely nem áll rendelkezésre, ERDDAP™ Nem tölt
-és kinyomtatja a rendelkezésre álló betűk listáját a `Log.txt` fájl. Használnia kell az egyik ilyen betűtípust.
+Ha úgy dönt, hogy nem használja a DejaVu betűtípusok, meg kell változtatni a fontFamily beállítás setup.xml ` <fontFamily> SansSerif </fontFamily> ` ,
+amely elérhető az összes Java disztribúciók. Ha beállít ` <fontFamily> ` egy nem elérhető betűtípus nevére, ERDDAP™ nem tölt
+és kinyomtat egy listát a rendelkezésre álló betűtípusok a `log.txt` akta. Használnod kell az egyik betűtípust.
 
-Ha úgy dönt, hogy használja a DejaVu betűk, kérjük, győződjön meg róla, hogy ` <fontFamily> ` beállítás a setup.xml ` <fontFamily> DejaVu Sans </fontFamily> ` ...
+Ha úgy dönt, hogy használja a DejaVu betűtípusok, kérjük, győződjön meg arról, hogy a ` <fontFamily> ` beállítás setup.xml-ben ` <fontFamily> DejaVu Sans </fontFamily> ` .
 
-A DejaVu betűk telepítéséhez kérjük, töltse le [DejaVuFonts .zip ](/DejaVuFonts.zip)   (5,522,795 bytes, MD5=33E1E61FAB06A547851ED308B4FEF42) 
-és zip a betűtípus fájlokat egy ideiglenes könyvtárba.
+A DejaVu betűtípusok telepítéséhez kérjük, töltse le [DejaVuFonts .zip ](/DejaVuFonts.zip)   (5,522,795 bájt, MD5 = 33E1E61FAB06A547851ED308B4FFEF42) 
+és húzza ki a betűtípus fájlokat egy ideiglenes könyvtárba.
 
-  * Linuxon:
-    * Linux Adoptium Java elosztás, lásd [Ezek az utasítások](https://blog.adoptopenjdk.net/2021/01/prerequisites-for-font-support-in-adoptopenjdk/) ...
-    * Másokkal Java elosztás: Mint a `Tomcat` felhasználó, másolja a betű fájlokat `JAVA_HOME/lib/fonts` így Java megtalálhatja a betűket.
-Ne feledje: ha később frissítesz egy újabb verzióra Java újra kell telepíteni ezeket a betűtípusokat.
-  * Macskákon: minden betűtípushoz kettős kattintson rá, majd kattintson az Install Fontra.
-  * Windows 7 és 10: a Windows Explorerben válassza ki az összes betűkészletet. Jobb kattintson. Kattintson az Installra.
-             
-### Tomcat teszt{#test-tomcat} 
-
-* Tesztelje meg a Tomcat telepítését.
   * Linux:
-    * Mint felhasználó "tomcat", futás `Tomcat/bin/startup.sh` ...
-    * Nézd meg az URL + ":8080/" böngésződben (pl.: [ http://coastwatch.pfeg.noaa.gov:8080/ ](http://coastwatch.pfeg.noaa.gov:8080/) ) ...
-  * Mac (Tomcat mint rendszer adminisztrátor felhasználó) :
-    * Run `Tomcat/bin/startup.sh` ...
-    * Nézd meg az URL + ":8080/" böngésződben (pl.: [ http://coastwatch.pfeg.noaa.gov:8080/ ](http://coastwatch.pfeg.noaa.gov:8080/) ) ...
-Ne feledje, hogy alapértelmezetten a Tomcat csak Ön számára hozzáférhető. Nem nyilvánosan hozzáférhető.
-  * Windows helyihost:
-    * Jobb kattintson a Tomcat ikonra a rendszer tálcájában, és válassza a "Start szolgáltatást".
-    * Megtekintés [ http://127.0.0.1:8080/ ](http://127.0.0.1:8080/) vagy talán [ http://localhost:8080/ ](http://localhost:8080/) , a böngészőben. Ne feledje, hogy alapértelmezetten a Tomcat csak Ön számára hozzáférhető. Nem nyilvánosan hozzáférhető.
+    * Linux Adoptium Java disztribúciók, lásd [Ezek az utasítások](https://blog.adoptopenjdk.net/2021/01/prerequisites-for-font-support-in-adoptopenjdk/) .
+    * Más Java felosztások: Mint a `Nincs magyar neve` felhasználó, másolja a betűtípus fájlokat `$JAVA _ HOME / lib / betűtípusok` így Java megtalálja a betűtípusokat.
+Ne feledje: ha / ha később frissíti egy újabb verziója Java , újra kell telepíteni ezeket a betűtípusokat.
+  * Macs: minden betűtípus fájl, kattintson duplán rá, majd kattintson Install Betűtípus.
+  * Windows 7 és 10: Windows Explorer, válassza ki az összes betűtípus fájlokat. Jobb klikk. Kattintson az Install gombra.
+             
+### Test Tomcat{#test-tomcat} 
 
-Látnia kell a Tomcat "Congratulálok" oldalát.
+* Tesztelje a Tomcat telepítés.
+  * Linux:
+    * A felhasználó "tomcat", fuss `unit description in lists` .
+    * Tekintse meg URL + ": 8080 /" a böngészőben (például: [ http://coastwatch.pfeg.noaa.gov:8080/ ](http://coastwatch.pfeg.noaa.gov:8080/) ) .
+  * Mac (fut tomcat, mint a rendszergazda felhasználó) :
+    * Futás&#33; `unit description in lists` .
+    * Tekintse meg URL + ": 8080 /" a böngészőben (például: [ http://coastwatch.pfeg.noaa.gov:8080/ ](http://coastwatch.pfeg.noaa.gov:8080/) ) .
+Megjegyzés, hogy alapértelmezés szerint, a Tomcat csak az Ön által elérhető. Nyilvánosan nem hozzáférhető.
+  * Windows localhost:
+    * Jobb klikk a Tomcat ikon a rendszer tálcán, és válassza "Start szolgáltatás".
+    * Nézet [ http://127.0.0.1:8080/ ](http://127.0.0.1:8080/) , vagy talán [ http://localhost:8080/ ](http://localhost:8080/) a böngésződben. Megjegyzés, hogy alapértelmezés szerint, a Tomcat csak az Ön által elérhető. Nyilvánosan nem hozzáférhető.
 
-Ha baj van, lásd a Tomcat logfájlt `tomcat/logs/catalina.out` ...
+Látnod kéne a Tomcat "Gratulálunk" oldalt.
 
-### Hiba a Tomcat telepítéssel?{#troubles-with-the-tomcat-installation} 
+Ha baj van, nézze meg a Tomcat naplófájlt `tomcat / log / catalina.out` .
 
-* Linuxon és Mac-en, ha nem éri el a Tomcatot vagy ERDDAP™   (vagy talán nem érheti el őket egy számítógépről a tűzfalán kívül) ,
-tesztelheti, ha a Tomcat a 8080-as portot hallgatja, ha beírja (mint gyökér) a szerver parancssorán:
+### Problémák a Tomcat telepítés?{#troubles-with-the-tomcat-installation} 
+
+* A Linux és Mac, ha nem tudja elérni Tomcat vagy ERDDAP™   (Vagy talán csak nem tudja elérni őket a tűzfalon kívüli számítógépből.) ,
+tesztelheti, ha Tomcat hallgat port 8080, gépeléssel (gyökér) a kiszolgáló parancssorában:
 
   ```
   netstat -tuplen | grep 8080
   ```
 
-Ez vissza kell térnie egy sorba valami hasonlóval:
+Ez egy mondatot ad vissza:
 
   ```
   tcp 0 0 :::8080 :::* LISTEN ## ##### ####/java
   ```
 
-   (ahol `#` Egyes számjegy) jelzi, hogy egy `java` folyamat (feltehetően Tomcat) "8080" port hallgat a "tcp" forgalomra.
-Ha nem került sor, ha a vonal visszatért jelentősen más, vagy ha két vagy több vonalat hoztak vissza, akkor problémát jelenthet a kikötőbeállításokkal.
+   (ahol `#` egy számjegy) a `Jáva` folyamat (Feltehetően Tomcat) "8080" -t hallgat a "tcp" forgalom miatt.
+Ha nem adtak vissza vonalakat, ha a visszaadott vonal jelentősen eltér, vagy ha két vagy több sort adtak vissza, akkor probléma lehet a port beállításaival.
 
-* Lásd a Tomcat log fájlt `tomcat/logs/catalina.out` ... Tomcat problémák és néhány ERDDAP™ Az induló problémák szinte mindig ott vannak.
-Ez gyakori, amikor először felállították ERDDAP™ ...
+* Lásd a Tomcat naplófájlt `tomcat / log / catalina.out` . Tomcat problémák és néhány ERDDAP™ Az indulási problémák szinte mindig jelzik.
+Ez gyakori, amikor az első beállítás ERDDAP™ .
 
-* Lásd: [Tomcat](https://tomcat.apache.org/) weboldal vagy keresse meg az internetet segítségért, de kérjük, ismerje meg a problémákat, amiket talált.
+* Lásd a [Gyáva macska](https://tomcat.apache.org/) website or search the web for help, but please know us the problems you had and the solutions you found.
 
-* Lásd: [rész további támogatás megszerzéséről](/docs/intro#support) ...
+* Lásd a [szakasz a kiegészítő támogatás megszerzéséről](/docs/intro#support) .
              
 ###  ERDDAP™ Tartalom{#erddap-content} 
-3.   [Állj fel `tomcat/content/erddap` konfigurációs fájlok.](#erddap-content) 
-Linux, Mac és Windows, letöltés [erddapContent .zip ](https://github.com/ERDDAP/erddapContent/releases/download/content1.0.1/erddapContent.zip) 
-és bezárja azt `Tomcat` rendező, létrehozás `tomcat/content/erddap` ...
+3.   [A `tomcat / tartalom / erddap` konfigurációs fájlok.](#erddap-content) 
+A Linux, Mac és Windows, letöltés [erddapTartalom .zip ](https://github.com/ERDDAP/erddapContent/releases/download/content1.0.1/erddapContent.zip) 
+és húzza ki a zip a `Nincs magyar neve` könyvtár létrehozása `tomcat / tartalom / erddap` .
 
-__Version 1.0.1, 20683 byte, MD5=98a8099e7e674da59fe35e9c96efa7b5, 2025-06-02_
+_ _ Version 1.0.1, 20683 bytes, MD5 = 98a8099e7e674da59fe35e9c96e7b5, dated 2025- 06- 02 _ _
 
-Néhány korábbi verzió is elérhető:
+#### Más könyvtár{#other-directory} 
 
-    *  [2.17](https://github.com/ERDDAP/erddap/releases/download/v2.17/erddapContent.zip)   (19,792 bytes, MD5=8F892616BAEEF2DF0F4BB036DCB4AD7C, 2022-02-16) 
-    *  [2.18](https://github.com/ERDDAP/erddap/releases/download/v2.18/erddapContent.zip)   (19,792 bytes, MD5=8F892616BAEEF2DF0F4BB036DCB4AD7C, 2022-02-16) 
-    *  [2.21.](https://github.com/ERDDAP/erddap/releases/download/v2.21/erddapContent.zip)   (19 810 byte, MD5=1E26F62E7A06191EE6868C40B9A29362, 2022-10-09) 
-    *  [2.22](https://github.com/ERDDAP/erddap/releases/download/v2.22/erddapContent.zip)   (19 810 byte, MD5=1E26F62E7A06191EE6868C40B9A29362, 2022-12-08) 
-    *  [2.23](https://github.com/ERDDAP/erddap/releases/download/v2.23/erddapContent.zip)   (19 810 byte, MD5=1E26F62E7A06191EE6868C40B9A29362, 2023-02-27) 
+Red Hat Enterprise Linux (RHEL) vagy egyéb esetekben, amikor nem lehet módosítani a Tomcat könyvtár, vagy ahol szeretné / szükség
+a ERDDAP™ tartalomjegyzék más helyen valamilyen más okból (például, ha a Jetty helyett Tomcat) ,
+unzip `erddapTartalom .zip ` a kívánt könyvtárba (amelyhez csak `Nincs magyar neve` a felhasználónak hozzáférése van) és állítsa be a ` erddapContentDirectory ` rendszertulajdon
+ (pl. ` erddapContentDirectory  =~tomcat/content/erddap ` ) így ERDDAP™ megtalálja ezt az új tartalomjegyzéket.
 
-#### Egyéb könyvtár{#other-directory} 
+### szetup.xml{#setupxml} 
 
-A Red Hat Enterprise Linux (RHEL) vagy más helyzetekben, ahol nem lehet módosítani a Tomcat könyvtárat, vagy ahol akarja / szükséges
-tegyük fel ERDDAP™ tartalom könyvtár egy másik helyen valamilyen más okból (Például, ha a Jetty-t használja a Tomcat helyett) ,
-Zip `erddapContent .zip ` a kívánt könyvtárba (amely csak `Tomcat` felhasználó hozzáféréssel rendelkezik) és állítsa be ` erddapContentDirectory ` Rendszertulajdon
- (pl. ` erddapContentDirectory  =~tomcat/content/erddap ` ) így ERDDAP™ megtalálhatja ezt az új tartalomjegyzéket.
+*  [Olvassa el a hozzászólásokat: `tomcat / content / erddap / setup.xml` ](#setupxml) és elvégzi a kért változtatásokat. setup.xml a fájl az összes beállítással, amely meghatározza, hogyan ERDDAP™ Viselkedik.
 
-### setup.xml{#setupxml} 
-
-*  [Olvassa el a megjegyzéseket `tomcat/content/erddap/setup.xml` ](#setupxml) és a kért változásokat. setup.xml a fájl az összes olyan beállítással, amely meghatározza, hogy a ERDDAP™ viselkedik.
-
-Az eredeti beállításhoz legalább megváltoztathatja ezeket a beállításokat:
+A kezdeti beállításhoz legalább ezeket a beállításokat meg kell változtatnia:
       *  ` <bigParentDirectory> ` 
       *  ` <emailEverythingTo> ` 
       *  ` <baseUrl> ` 
       *  ` <email...> ` beállítások
       *  ` <admin...> ` beállítások
-      *  ` <baseHttpsUrl> `   (Amikor létrehoztál https ) 
+      *  ` <baseHttpsUrl> `   (Amikor beállítasz https ) 
 
-Amikor létrehozod a bigParentDirectory-t, a BigParentDirectory szülői könyvtárából:
+Amikor létrehozod a bigParentDirectory-t, a BigParentDirectory szülőkönyvtárából:
 
-    * Készítsd el `Tomcat` felhasználó a tulajdonos a `bigParentDirectory[szerkesztés]` :
+    * Csináld&#33; `Nincs magyar neve` felhasználó a tulajdonos a `bigParentDirectory` :
       ```
       chown -R tomcat bigParentDirectory
       ```
-    * Változtassa meg a "csoport" tomcat, a felhasználónév, vagy a neve egy kis csoport, amely magában foglalja a tomcat és az összes adminisztrátorok Tomcat / ERDDAP :
+    * Változtassa meg a "csoport", hogy a tomcat, a felhasználóneved, vagy a nevét egy kis csoport, amely magában foglalja tomcat és az összes adminisztrátor Tomcat / ERDDAP :
       ```
       chgrp -R yourUserName bigParentDirectory
       ```
-    * Változtassa meg az engedélyeket, hogy a tomcat és a csoport olvassa, írja, végrehajtsa a kiváltságokat:
+    * Az engedélyek módosítása, hogy a Tomcat és a csoport olvasson, írjon, hajtson végre jogosultságokat:
       ```
       chmod -R ug+rwx bigParentDirectory
       ```
-    * Távolítsa el a "másik" felhasználó engedélyeit az olvasáshoz, íráshoz vagy végrehajtáshoz. Ez fontos megelőzni az olvasást esetleg érzékeny információ
-benne ERDDAP™ naplófájlok és fájlok a magán adatkészletekről szóló információkkal.
+    * Távolítsa el az "egyéb" felhasználó jogosultságát az olvasásra, írásra vagy végrehajtásra. Ez fontos, hogy megakadályozza az olvasást esetleg érzékeny információk
+in ERDDAP™ log fájlok és fájlok információkat a privát adatkészletek.
       ```
       chmod -R o-rwx bigParentDirectory
       ```
 
-### Környezeti lehetőségek{#environment-variables} 
+### Környezetvédelmi változók{#environment-variables} 
 
-Kezdőlap ERDDAP™ v2.13, ERDDAP™ Az adminisztrátorok felülírhatnak bármilyen értéket a setup.xml-ben a környezet változó meghatározásával
-neve ` ERDDAP _valueName` futás ERDDAP™ ... Például használjon ` ERDDAP _baseUrl` felülírja ` <baseUrl> ` érték.
-Ez hasznos lehet a telepítés során ERDDAP™ konténerrel, mint a Docker, mivel standard beállításokat lehet beállítani a setup.xml-be
-majd speciális beállításokat kínál a környezeti változókon keresztül. Ha titkos információkat nyújt ERDDAP™ ezen módszeren keresztül,
-győződjön meg róla, hogy az információ titokban marad. ERDDAP™ csak a környezeti változókat olvassa el az induláskor,
-az indulás első második szakaszában, így az egyik módja annak, hogy ezt használja: a környezet változóit állítsa be, kezdje el ERDDAP ,
-Várjon ERDDAP™ Elkezdődik, majd beállítja a környezet változóit.
+Kezdve ERDDAP™ v2.13, ERDDAP™ Az adminisztrátorok felülbírálhatják a setup.xml értéket környezeti változó megadásával
+Név ` ERDDAP _ értéknév` futás előtt ERDDAP™ . Például, használat ` ERDDAP _ baseUrl` felülírja a ` <baseUrl> ` érték.
+Ez hasznos lehet, ha a telepítés ERDDAP™ egy konténer, mint a Docker, mivel lehet tenni standard beállításokat setup.xml
+majd speciális beállításokat biztosít környezeti változókkal. Ha titkos információkat szolgáltat ERDDAP™ e módszerrel,
+ellenőrizni kell, hogy az információ titokban marad-e. ERDDAP™ csak indításonként egyszer olvassa el a környezeti változókat,
+az első másodpercben a startup, így az egyik módja ennek: állítsa be a környezeti változók, indul ERDDAP ,
+Várj, amíg ERDDAP™ megkezdődött, majd kibontja a környezeti változókat.
 
 ###  datasets.xml  {#datasetsxml} 
 
-* Olvassa el a megjegyzéseket [ **Együttműködés datasets.xml File** ](/docs/server-admin/datasets) ... Később, miután megkapod ERDDAP™ futás
-első alkalommal (általában csak az alapértelmezett adatkészletekkel) Ön módosítja az XML-t `tomcat/content/erddap/ datasets.xml ` 
-megadni az összes adatkészletet, amit akarsz ERDDAP™ szolgálni. Ez az, ahol eltölti az idejétek tömegét
-beállítás közben ERDDAP™ később, miközben fenntartja a ERDDAP™ ...
+* Olvassa el a hozzászólásokat: [ **Együttműködés datasets.xml Fájl** ](/docs/server-admin/datasets) - Később, miután ERDDAP™ futó
+első alkalommal (általában csak az alapértelmezett adatok) , módosíthatja az XML in `tomcat / tartalom / erddap / datasets.xml ` 
+megadni az összes adatot, amit szeretne ERDDAP™ hogy szolgáljak. Itt fogod tölteni az időd nagy részét.
+a felállítás alatt ERDDAP™ és később, miközben a ERDDAP™ .
 
-Láthat egy példát [ datasets.xml GitHub](https://github.com/ERDDAP/erddap/blob/main/development/jetty/config/datasets.xml) ...
+Láthatsz egy példát. [ datasets.xml a GitHub-on](https://github.com/ERDDAP/erddap/blob/main/development/jetty/config/datasets.xml) .
      
-*  (Valószínűleg) Most vagy (kissé valószínűbb) a jövőben, ha szeretné módosítani az erddap CSS fájlt, másolat
-   `tomcat/content/erddap/images/erddapStart2.css` a `tomcat/content/erddap/images/erddap2.css` és aztán változtatni.
-Változások `erddap2.css` csak akkor léphet hatályba, ha ERDDAP™ újraindításra kerül, és gyakran megköveteli a felhasználótól, hogy törölje a böngésző csésze fájljait.
+*  (Nem valószínű) Most vagy (valamivel valószínűbb) a jövőben, ha módosítani szeretné az erddap CSS fájlt, másolja
+   `tomcat / content / erddap / images / erddapStart2.css` - `tomcat / content / erddap / images / erddap2.css` és aztán változtatunk rajta.
+Változások `erddap2.css` csak akkor lép hatályba, ha ERDDAP™ újraindul, és gyakran azt is megköveteli a felhasználótól, hogy törölje a böngésző tárolt fájljait.
      
- ERDDAP™ nem működik megfelelően, ha a setup.xml vagy datasets.xml A fájl nem egy jól kialakított XML fájl. Tehát, miután szerkesztette ezeket a fájlokat,
-jó ötlet, hogy ellenőrizze, hogy az eredmény jól formált XML az XML szöveg beillesztése egy XML ellenőrző, mint például [xmlvalidáció](https://www.xmlvalidation.com/) ...
+ ERDDAP™ nem működik megfelelően, ha a setup.xml vagy datasets.xml A fájl nem egy jól kialakított XML fájl. Szóval, miután átszerkesztetted ezeket a fájlokat,
+Ez egy jó ötlet, hogy ellenőrizze, hogy az eredmény jól alakult XML azáltal, hogy az XML szöveg egy XML ellenőrző, mint [xmlvalidation](https://www.xmlvalidation.com/) .
      
-### Telepítse az erddapot. háborús fájl{#install-the-erddapwar-file} 
+### Telepítsd az erddap.war fájlt{#install-the-erddapwar-file} 
 
-4. Linux, Mac és Windows, __download [erddap.war](https://github.com/ERDDAP/erddap/releases/download/v2.31.4/ERDDAP-2.31.4.war) Belépés `Tomcat/webapps` :
+4. On Linux, Mac, and Windows, _ _ letöltés [Erddap. War](https://github.com/ERDDAP/erddap/releases/download/v2.31.5/ERDDAP-2.31.5.war) - Nem. `tomcat / webalkalmazás` :
 
-__Version 2.31.4, 718.218.131 bytes, MD5=9DFBF6B6FA58F6A29254E11C5BFB146E, dátumozott 2026-12-06__
+_ _ Version 2.31.5, 720,290,032 bytes, SHA256 = a4b70f8084ac099d2b0fa4bacb9ccef28b21dd35af8495b6075981adffbd2af4, dated 2026- 12- 18 _ _ _
 
-A .war fájl nagy, mert magas állásfoglalási partvonalat, határt és emelési adatokat tartalmaz a térképek létrehozásához.
+A .war fájl nagy, mert tartalmaz nagy felbontású partvonal, határ, és magassági adatok szükségesek a térképek létrehozásához.
 
-Néhány korábbi verzió is elérhető.
+Előző verziók a [GitHub Kiadások oldal](https://github.com/ERDDAP/erddap/releases) .
 
-   *  [2.17](https://github.com/ERDDAP/erddap/releases/download/v2.17/erddap.war)   (551,068,245 bytes, MD5=5FEA912B5D42E50EAB9591F773EA848D, 2022-02-16) 
-   *  [2.18](https://github.com/ERDDAP/erddap/releases/download/v2.18/erddap.war)   (551,069,844 byte, MD5=461325E97E7577EC671D50246CCFB8B, 2022-02-23) 
-   *  [2.21.](https://github.com/ERDDAP/erddap/releases/download/v2.21/erddap.war)   (568,644,411 bytes, MD5=F2CF805893146E932E498FDBD519B6, 2022-10-09) 
-   *  [2.22](https://github.com/ERDDAP/erddap/releases/download/v2.22/erddap.war)   (567,742,765 bytes, MD5=2B33354F633294213AE2AFDDCF4DA6D0, 2022-12-08) 
-   *  [2.23](https://github.com/ERDDAP/erddap/releases/download/v2.23/erddap.war)   (572,124,953 bytes, MD5=D843A043C506725EBD6F8EFDCCA8FD5F, 2023-03-03) 
-   *  [2.24](https://github.com/ERDDAP/erddap/releases/download/v2.24/erddap.war)   (568,748,187 bytes, MD5=970fbee172e28b0b8a07756eecbc898e, 2024-06-07) 
-   *  [2.25](https://github.com/ERDDAP/erddap/releases/download/v2.25.1/erddap.war)   (592,292,039 byte, MD5=652AFC9D1421F00B5F789DA2C4732D4C, 2024-11-07) 
-   *  [2.26](https://github.com/ERDDAP/erddap/releases/download/v2.26.0/erddap.war)   (607,404,032 byte, MD5=99a725108b37708e5420986c16a119, 2025-03-31) 
-   *  [2.27.0](https://github.com/ERDDAP/erddap/releases/download/v2.27.0/erddap.war)   (620,554,403 bytes, MD5=3b2086c659ee4145ca2dff447bf4ef7, 2025-06-11) 
-   *  [2.28.1](https://github.com/ERDDAP/erddap/releases/download/v2.28.1/erddap.war)   (622,676,238 byte, MD5=48b4226045f950c8a8f9521b9bc9, 2025-09-05) 
-   *  [2.29.0](https://github.com/ERDDAP/erddap/releases/download/v2.29.0/erddap.war)   (706,788,135 bytes, MD5=A5ED0DCC8D46CA27640FFEB8CE4A8560, 2025-12-15) 
-   *  [2.30.0](https://github.com/ERDDAP/erddap/releases/download/v2.30.0/ERDDAP-2.30.0.war)   (706 939 121 byte, MD5=CDC4B3D82A20B33A6623B85312F6DC21, 2026-04-06) 
-   *  [2.31.1](https://github.com/ERDDAP/erddap/releases/download/v2.31.1/ERDDAP-2.31.1.war)   (719,561,982 byte, MD5=2F6D2B2992B3233CB918B80629A09853, 2026-09-03) 
+### A proxy beállítása (telepítési specifikus)  {#proxy} 
 
-### Configure proxy (speciális telepítés)  {#proxy} 
-
- ERDDAP™ jellemzően egy webszerver fordított proxy mögött van telepítve, amely lehetővé teszi, hogy szabványos HTTP portokon szolgáljon (80 és 443) ...
-Az SSL/TLS felmondást gyakran a webszerver proxy rétegben is megkötik. A specifikusok az egyes telepítések követelményeitől függnek.
+ ERDDAP™ jellemzően a webszerver fordított proxyja mögött telepítik, hogy azt a standard HTTP portokon lehessen kiszolgálni (80 és 443) .
+SSL / TLS terminál gyakran a webszerver proxy réteg is. A specifikációk az egyes telepítések követelményeitől függenek.
 
 #### Apache{#apache} 
 
-1. Győződjön meg róla `mod_proxy` és `mod_proxy_ http ` betöltve:
+1. Annak biztosítása, hogy `mod _ proxy` és `mod _ proxy _ http ` betöltve:
 
 ```
 LoadModule proxy_module modules/mod_proxy.so
 LoadModule proxy_http_module modules/mod_proxy_http.so
 ```
 
-2. A meglévő módosítás ` <VirtualHost> ` tag (ha van egy) , vagy adjon hozzá egyet a fájl végén:
+2. A meglévő ` <VirtualHost> ` tag (ha van) vagy a fájl végén adjon hozzá egyet:
 ```
 <VirtualHost *:80>
    ServerName YourDomain.org
@@ -404,19 +382,19 @@ LoadModule proxy_http_module modules/mod_proxy_http.so
 </VirtualHost>
 ```
 
-Ha ERDDAP™ más úton szolgálnak, mint `/erddap` is állítsa be `X-Forwarded Profix` fejléc a
-útszegmens _before_ `/erddap` ... Ez a beállítás megfelelő lenne egy ERDDAP™ szolgáljon
- `/Subpath/erddap` :
+Ha ERDDAP™ nem `/ erddap` , szintén be `X- Forwarded- Prefix` fejléc a
+Útvonal szegmens _ előtt _ `/ erddap` . Ez a beállítás lenne megfelelő egy ERDDAP™ kézbesítve:
+ `/ subpath / erddap` :
 
 ```
 RequestHeader set X-Forwarded-Prefix /subpath
 ```
 
-3. Ezután indítsa el az Apache-t: `/usr/sbin/apachectl - k kegyes`   (de néha más könyvtárban van) ...
+3. Akkor indítsa újra az Apache-t: `/ usr / sbin / apachectl -k kecses`   (de néha egy másik könyvtárban van.) .
          
 #### NGINX{#nginx} 
 
-A nginx konfigurációs fájlban állítsa be ezeket a fejléceket:
+Az nginx config fájlban állítsa be ezeket a fejléceket:
 ```
 proxy_set_header Host              $http_host;
 proxy_set_header X-Real-IP         $remote_addr;
@@ -426,16 +404,16 @@ proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
 proxy_set_header X-Forwarded-Proto $scheme;
 ```
 
-Ha ERDDAP™ más úton szolgálnak, mint `/erddap` is állítsa be `X-Forwarded Profix` fejléc a
-útszegmens _before_ `/erddap` ... Ez a beállítás megfelelő lenne egy ERDDAP™ szolgáljon
- `/Subpath/erddap` :
+Ha ERDDAP™ nem `/ erddap` , szintén be `X- Forwarded- Prefix` fejléc a
+Útvonal szegmens _ előtt _ `/ erddap` . Ez a beállítás lenne megfelelő egy ERDDAP™ kézbesítve:
+ `/ subpath / erddap` :
 
 ```
 proxy_set_header X-Forwarded-Prefix /subpath
 ```
 
 
-Annak érdekében, hogy NGINX és ERDDAP™ megfelelően működik https , meg kell tenni a következő snippet belül Tomcat szerver.xml ` <Host> ` blokk:
+Annak érdekében, hogy az NGINX és ERDDAP™ megfelelően működik https , meg kell tenni a következő snippet a Tomcat server.xml ` <Host> ` blokk:
 ```
 <Valve className="org.apache.catalina.valves.RemoteIpValve"
   remoteIpHeader="X-Forwarded-For"
@@ -443,88 +421,88 @@ Annak érdekében, hogy NGINX és ERDDAP™ megfelelően működik https , meg k
   protocolHeaderHttpsValue="https" />
 ```
      
-### Kezdőlap Tomcat{#start-tomcat} 
+### A Tomcat indítása{#start-tomcat} 
 
-*  (Nem ajánlom a Tomcat Web Application Manager használatát. Ha nem zárja le és indítsa el a Tomcatot, előbb vagy utóbb PermGen memóriaproblémái lesznek.) 
-*  (Linuxban vagy Mac OS-ban, ha létrehozott egy speciális felhasználót, hogy futtassa a Tomcat-ot, például tomcat-ot, ne felejtse el a következő lépéseket, mint a felhasználó.) 
-* Ha Tomcat már fut, zárja le Tomcat (Linux vagy Mac OS)   `Tomcat/bin/shutdown.sh` 
-vagy (Windows-ban)   `Tomcat\bin\\ shutdown.bat ` 
+*  (Nem ajánlom, hogy a Tomcat Webes Alkalmazási Menedzsert használd. Ha nem teljesen leáll és indul Tomcat, előbb vagy utóbb lesz PermGen memória problémák.) 
+*  (Linuxban vagy Mac OS-ban, ha létrehoztál egy speciális felhasználót a Tomcat futtatására, pl., tomcat, ne feledd megtenni a következő lépéseket, mint a felhasználó.) 
+* Ha Tomcat már fut, állítsa le Tomcat (Linux vagy Mac OS)   `unit description in lists` 
+vagy (Windows)   `tomcat\\ bin\\ shutdown.bat ` 
 
-Linuxon, használja `ps -ef | grep tomcat` előtte és utána `leállítás. Árnyék` annak biztosítása érdekében, hogy a tomcat folyamat leálljon.
-A folyamatot a leállítás előtt kell felsorolni, és végül nem szerepel a leállítás után.
-Lehet, hogy egy-két percet vesz igénybe ERDDAP™ teljesen leállni. Légy türelmes&#33; Vagy ha úgy néz ki, mintha nem hagyja abba a sajátját, használja:
-   `gyilkosság -9 <processID> ` 
-* Start Tomcat (Linux vagy Mac OS)   `Tomcat/bin/startup.sh` vagy (Windows-ban)   `Tomcat\bin\\startup.bat` 
+Linux, használat `ps-ef | grep tomcat` előtt és után `shutdow.sh` hogy megbizonyosodjon arról, hogy a macskafolyamat leállt.
+A folyamatot a leállítás előtt kell felsorolni, és végül a leállítás után nem.
+Eltarthat egy-két percig. ERDDAP™ hogy teljesen bezárják. Légy türelmes. Vagy ha úgy tűnik, nem áll meg magától, használd:
+   `kill -9 <processID> ` 
+* Kezdje Tomcat (Linux vagy Mac OS)   `unit description in lists` vagy (Windows)   `tomcat\\ bin\\ startup.bat` 
 
-## Az ERDDAP™ futás?{#is-erddap-running} 
+## Is ERDDAP™ Futni?{#is-erddap-running} 
 
-Használjon egy böngészőt, hogy megpróbálja megtekinteni http://www.YourServer.org/erddap/status.html.
+A böngésző segítségével próbálja megtekinteni http://www.YourServer.org/erddap/status.html.
  
- ERDDAP™ elkezdődik minden adatkészlet betöltése nélkül. Az adatkészleteket háttér szálba helyezik, így elérhetővé válik egy-egy.
+ ERDDAP™ Az adatok betöltése nélkül indul. Az adatbázisok háttérszálba vannak betöltve, így elérhetőkké válnak.
 
 ### Hibaelhárítás{#troubleshooting} 
 
-* Amikor egy felhasználó kérése érkezik, az Apache-ba megy (Linux és Mac OS számítógépeken) Aztán Tomcat, akkor ERDDAP™ ...
-* Láthatja, mi jön az Apache-hoz (és kapcsolódó hibák) az Apache log fájlokban.
-*    [Te vagy](/docs/server-admin/additional-information#tomcat-logs) Láthatja, mi jön Tomcat (és kapcsolódó hibák) 
-a Tomcat log fájlokban ( `tomcat/logs/catalina.out` más fájlok ebben a könyvtárban) ...
-*    [Te vagy](/docs/server-admin/additional-information#log) Látni, mi jön ERDDAP diagnosztikai üzenetek ERDDAP ,
-hibaüzenetek ERDDAP , a ERDDAP™   ` <bigParentDirectory> /log/log.txt` fájl.
-* Tomcat nem indul ERDDAP™ amíg Tomcat kérelmet kap ERDDAP™ ... Tehát a Tomcat logfájljaiban látható, ha
-kezdődött ERDDAP™ vagy ha van egy hibaüzenet, amely ehhez a kísérlethez kapcsolódik.
-* Mikor ERDDAP™ kezdődik, újranevezi a régit ERDDAP™ log.txt fájl ( `LogArchivedA <CurrentTime> .txt` ) és létrehoz egy új log.txt fájlt.
-Tehát, ha `Log.txt` fájl régi, ez egy jel, hogy ERDDAP™ Nem nemrégiben újraindult. ERDDAP™ logisztikai információt ír egy puffernek
-és csak rendszeresen írja a puffert a naplófájlhoz, de kényszerítheti ERDDAP™ írni a puffert a naplófájlba látogatva
-     ` /erddap/status.html ` ...
+* Ha egy felhasználó kéri, az Apache-ba megy. (a Linux és Mac OS számítógépeken) aztán Tomcat, akkor ERDDAP™ .
+* Látod, mi jön Apache-ba. (és kapcsolódó hibák) az Apache naplófájlokban.
+*    [Te&#33;](/docs/server-admin/additional-information#tomcat-logs) Látod mi jön Tomcat-ba (és kapcsolódó hibák) 
+a Tomcat naplófájlokban ( `tomcat / log / catalina.out` és egyéb fájlok abban a könyvtárban) .
+*    [Te&#33;](/docs/server-admin/additional-information#log) látni, hogy mi jön ERDDAP , diagnosztikai üzenetek ERDDAP ,
+és hibaüzenetek ERDDAP , a ERDDAP™   ` <bigParentDirectory> / naplók / log.txt` akta.
+* Tomcat nem indul ERDDAP™ amíg Tomcat nem kap egy kérelmet ERDDAP™ . Így láthatja a Tomcat naplófájlok, ha
+indítás ERDDAP™ vagy ha a kísérlethez hibaüzenet kapcsolódik.
+* Mikor ERDDAP™ start up, it renas the old ERDDAP™ log.txt fájl ( `logArchivedA <CurrentTime> .txt` ) és létrehoz egy új log.txt fájlt.
+Tehát, ha `log.txt` A fájl régi, ez egy jel, hogy ERDDAP™ nem kezdte újra. ERDDAP™ naplóadatokat ír egy pufferbe
+és csak írja a pufferet a naplófájl rendszeres, de lehet kényszeríteni ERDDAP™ a puffernek a naplófájlba történő írásához
+     ` /erddap/status.html ` .
 
-### Trouble: Régi verzió Java  {#trouble-old-version-of-java} 
+### Probléma: régi változata Java  {#trouble-old-version-of-java} 
 
-Ha egy verziót használ Java túl öreg ahhoz, hogy ERDDAP , ERDDAP™ Nem fog futni, és hibaüzenetet fog látni Tomcat logfájljában, mint
+Ha a Java Ez túl öreg ahhoz, hogy ERDDAP , ERDDAP™ nem fut, és látni fogsz egy hibaüzenetet Tomcat naplófájljában, mint
 
 ```
 Exception in thread "main" java.lang.UnsupportedClassVersionError:
 _some/class/name_: Unsupported major.minor version _someNumber_
 ```
 
-A megoldás az, hogy frissítsük a legújabb verzióját Java és győződjön meg róla, hogy a Tomcat használja.
+A megoldás az, hogy frissítse a legújabb változata a Java és győződjön meg róla, hogy Tomcat használja.
 
-### Hiba: Lassú indítás első alkalommal{#trouble-slow-startup-first-time} 
+### Probléma: az első lassú beállítás{#trouble-slow-startup-first-time} 
 
-A Tomcatnak sok munkát kell végeznie az első alkalommal, amikor egy olyan alkalmazást kell végeznie, mint ERDDAP™ kezdődnek; nevezetesen, ki kell csomagolnia `erddap.war` fájl
- (olyan, mint egy .zip fájl) ... Egyes szervereken az első kísérlet, hogy megtekintse ERDDAP™ Hátrányok (30 másodperc?) amíg ez a munka befejeződik.
-Más szervereken az első kísérlet azonnal kudarcot vall. De ha 30 másodpercet vársz, és próbálj újra, akkor sikerül, ha ERDDAP™ megfelelően telepítették.
+Tomcat kell csinálni egy csomó munkát az első alkalommal egy alkalmazás, mint ERDDAP™ megkezdődött, nevezetesen ki kell csomagolnia `Erddap. War` fájl
+ (ami olyan, mint a .zip fájl) . Egyes szervereken, az első kísérlet, hogy megtekintse ERDDAP™ standok (30 másodperc?) Amíg ez a munka be nem fejeződik.
+Más szervereken az első kísérlet azonnal megbukik. De ha vársz 30 másodpercet, és újra megpróbálod, sikerülni fog, ha ERDDAP™ helyesen szerelték fel.
 
-Nincs javítás erre. Ez egyszerűen így működik Tomcat. De csak akkor fordul elő, amikor telepít egy új verziót ERDDAP™ ...
+Erre nincs megoldás. Egyszerűen így működik a Tomcat. De ez csak akkor fordul elő az első alkalommal, miután telepít egy új változata ERDDAP™ .
 
-## Shut lefelé és újraindítva{#shut-down-and-restart} 
+## Kapcsold le és indítsd újra.{#shut-down-and-restart} 
 
-A jövőben leállni (újraindítás)   ERDDAP™ lásd [Hogyan kell leülni és újraindítani Tomcatot ERDDAP ](/docs/server-admin/additional-information#shut-down-and-restart) ...
+A jövőben, hogy bezárják (és újraindítás)   ERDDAP™ Látod? [Hogyan lehet bezárni és visszaállítani Tomcat és ERDDAP ](/docs/server-admin/additional-information#shut-down-and-restart) .
 
-## Hiba?{#trouble} 
+## Baj van?{#trouble} 
 
-Tomcat vagy ERDDAP™ ? Lásd: [rész további támogatás megszerzéséről](/docs/intro#support) ...
+Problémák telepítése Tomcat vagy ERDDAP™ # See our [szakasz a kiegészítő támogatás megszerzéséről](/docs/intro#support) .
 
-## E-mail értesítés az új verziókról ERDDAP  {#email-notification-of-new-versions-of-erddap} 
+## Új verziók e-mail bejelentése ERDDAP  {#email-notification-of-new-versions-of-erddap} 
 
-Ha e-mailt szeretne kapni, amikor egy új változata ERDDAP™ elérhető vagy egyéb fontos ERDDAP™ bejelentések,
-csatlakozhatsz ERDDAP™ Bejelentési lista [itt](https://groups.google.com/g/erddap-announce) ... Ez a lista nagyjából egy e-mail három hónaponként.
+Ha szeretne kapni egy e-mailt, amikor egy új változata ERDDAP™ rendelkezésre áll vagy más fontos ERDDAP™ bejelentések,
+csatlakozhat a ERDDAP™ A bejelentések listája [Tessék.](https://groups.google.com/g/erddap-announce) . Ez a lista átlagosan egy e-mail háromhavonta.
 
-## Testreszabás{#customize} 
+## Egyéni{#customize} 
 
-*  [Testreszabja ERDDAP™ Kiemelni a szervezetet (nem NOAA   ERD ) ...](#customize) 
-* Változtassa meg a bannert, amely minden tetején megjelenik ERDDAP™ .html oldalak szerkesztésével ` <startBodyHtml5> ` címke ` datasets.xml ` fájl.
-(Ha nincs egy, másolja az alapértelmezettet ERDDAP™ A `tomcat/webapps/erddap/WEB-INF/classes/gov/noa/pfel/erddap/util/messages.xml` fájl
-a ` datasets.xml ` szerkeszteni.) Például:
-  * Használjon más képet (azaz a szervezet logója) ...
-  * Változtassa meg a háttér színét.
-  * Változás " ERDDAP™ "YourOrganization_'s ERDDAP™ "..."
-  * A "Könnyebb hozzáférés a tudományos adatokhoz" a "Könnyebb hozzáférés a _YourOrganization_ adataihoz".
-  * Változtassa meg a "Brought to you" linkeket, amelyek kapcsolódnak a szervezetéhez és finanszírozási forrásokhoz.
-* Változtassa meg az információt a honlap bal oldaláról a szerkesztés révén ` <theShortDescriptionHtml> ` címke ` datasets.xml ` fájl.
-(Ha nincs egy, másolja az alapértelmezettet ERDDAP™ A `tomcat/webapps/erddap/WEB-INF/classes/gov/noa/pfel/erddap/util/messages.xml` fájl
-a ` datasets.xml ` szerkeszteni.) Például:
-  * Írja le, mit csinál a szervezet és/vagy csoport.
-  * Írja le, hogy milyen adat ez ERDDAP™ van.
-  * Ahhoz, hogy megváltoztassa az ikont, amely megjelenik a böngésző lapokon, helyezze a szervezet tanácsát. ico in `tomcat/content/erddap/images/` ...
-Lásd https://en.wikipedia.org/wiki/Favicon.
+*  [Testreszabása ERDDAP™ hogy kiemelje a szervezet (nem NOAA   ERD ) .](#customize) 
+* Változtassa meg a zászlót, hogy megjelenik a tetején az összes ERDDAP™ html oldalak szerkesztésével ` <startBodyHtml5> ` Címke a ` datasets.xml ` akta.
+(Ha nincs, másolja az alapértelmezett ERDDAP™ s `tomcat / webapps / erddap / WEB- INF / class / gov / noaa / pfel / erddap / util / messages.xml` fájl
+be ` datasets.xml ` és szerkeszteni.) Például:
+  * Más kép használata (azaz a szervezet logója) .
+  * Változtasd meg a háttér színét.
+  * Változás " ERDDAP™ "to" _ YourOrganization _ 's ERDDAP™ "
+  * A tudományos adatokhoz való könnyebb hozzáférés módosítása a _ YourOrganization _ 'adataihoz való könnyebb hozzáférés felé.
+  * Változtassa meg a "által hozott" linkeket, hogy linkek a szervezet és a finanszírozási források.
+* A honlap bal oldalán található információk módosítása a ` <theShortDescriptionHtml> ` Címke a ` datasets.xml ` akta.
+(Ha nincs, másolja az alapértelmezett ERDDAP™ s `tomcat / webapps / erddap / WEB- INF / class / gov / noaa / pfel / erddap / util / messages.xml` fájl
+be ` datasets.xml ` és szerkeszteni.) Például:
+  * Írja le, mit csinál a szervezet és / vagy csoport.
+  * Írja le, milyen adatok ERDDAP™ Van.
+  * Ahhoz, hogy változtassa meg az ikon jelenik meg a böngésző fülek, tegye a szervezet favicon.ico `tomcat / content / erddap / images /` .
+Lásd: https://en.wikipedia.org/wiki/Favicon.
  

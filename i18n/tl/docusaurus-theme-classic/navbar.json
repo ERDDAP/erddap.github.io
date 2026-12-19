@@ -11,6 +11,10 @@
     "message": "Mga Doc",
     "description": "Navbar item with label Docs"
   },
+  "item.label.Changes": {
+    "message": "Mga pagbabago",
+    "description": "Navbar item with label Changes"
+  },
   "item.label.Governance": {
     "message": "Pagkahibang",
     "description": "Navbar item with label Governance"

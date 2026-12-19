@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "रिलीज नोट्स और परिवर्तन",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "ERDDAPरिलीज नोट्स और संस्करण इतिहास",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "हाल के रिलीज",
+    "description": "The label for the left sidebar"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Notities & wijzigingen vrijgeven",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "ERDDAPrelease notes en versiegeschiedenis",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "Recente releases",
+    "description": "The label for the left sidebar"
+  }
+}

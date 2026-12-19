@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "릴리즈 노트 & 변경",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "ERDDAP릴리스 노트 및 버전 역사",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "최근 출시",
+    "description": "The label for the left sidebar"
+  }
+}

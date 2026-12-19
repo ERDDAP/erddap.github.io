@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Plean Gníomhaíochta don Oideachas",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "ERDDAPnótaí a scaoileadh agus stair leagan",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "Nuacht agus Imeachtaí",
+    "description": "The label for the left sidebar"
+  }
+}

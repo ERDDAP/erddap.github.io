@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Mga Releksiyon at Pagbabago",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "ERDDAPinilabas ang mga nota at kasaysayan ng bersiyon",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "Mga Inilabas Kamakailan",
+    "description": "The label for the left sidebar"
+  }
+}

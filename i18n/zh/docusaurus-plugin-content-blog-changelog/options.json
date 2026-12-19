@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "释放注释更改( C)",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "ERDDAP发布注释和版本历史",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "最近发布的",
+    "description": "The label for the left sidebar"
+  }
+}

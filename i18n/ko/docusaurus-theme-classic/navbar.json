@@ -11,6 +11,10 @@
     "message": "사이트맵",
     "description": "Navbar item with label Docs"
   },
+  "item.label.Changes": {
+    "message": "기타",
+    "description": "Navbar item with label Changes"
+  },
   "item.label.Governance": {
     "message": "회사연혁",
     "description": "Navbar item with label Governance"

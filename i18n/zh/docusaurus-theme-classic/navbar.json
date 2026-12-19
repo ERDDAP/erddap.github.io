@@ -11,6 +11,10 @@
     "message": "文档",
     "description": "Navbar item with label Docs"
   },
+  "item.label.Changes": {
+    "message": "变动",
+    "description": "Navbar item with label Changes"
+  },
   "item.label.Governance": {
     "message": "施政",
     "description": "Navbar item with label Governance"

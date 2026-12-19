@@ -4,19 +4,23 @@
     "description": "The title in the navbar"
   },
   "logo.alt": {
-    "message": "NOAAlogo logo logo",
+    "message": "NOAAlogo",
     "description": "The alt text of navbar logo"
   },
   "item.label.Docs": {
     "message": "Docs",
     "description": "Navbar item with label Docs"
   },
+  "item.label.Changes": {
+    "message": "Ændringer",
+    "description": "Navbar item with label Changes"
+  },
   "item.label.Governance": {
-    "message": "Governance",
+    "message": "Styring",
     "description": "Navbar item with label Governance"
   },
   "item.label.Cloud": {
-    "message": "Cloud Cloud Cloud Cloud",
+    "message": "Cloud",
     "description": "Navbar item with label Cloud"
   },
   "item.label.GitHub": {

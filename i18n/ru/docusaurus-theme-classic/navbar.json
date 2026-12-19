@@ -11,6 +11,10 @@
     "message": "Докс",
     "description": "Navbar item with label Docs"
   },
+  "item.label.Changes": {
+    "message": "Изменения",
+    "description": "Navbar item with label Changes"
+  },
   "item.label.Governance": {
     "message": "Управление",
     "description": "Navbar item with label Governance"

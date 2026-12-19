@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "নোট মুছে ফেলা হবে (D)",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "ERDDAPনোট ও সংস্করণ",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "সাম্প্রতিক রিলিজ",
+    "description": "The label for the left sidebar"
+  }
+}
