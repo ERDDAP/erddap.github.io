@@ -51,7 +51,7 @@ jobs:
       - name: Install Argos Translate
         run: |
           set -euo pipefail
-          pip install argostranslate
+          pip install "torch<2.6" argostranslate
 
       - name: Determine and validate changed files
         id: changed
