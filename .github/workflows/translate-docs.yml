@@ -93,11 +93,12 @@ jobs:
               "$EVENT_BEFORE" \
               "$EVENT_AFTER" \
               -- \
-              'docs/**/*.md' \
-              'src/pages/**/*.md' \
-              'changelog/**/*.md' \
-              'i18n/en/**/*.json' \
-              > changed-files.txt
+              'docs/' \
+              'src/pages/' \
+              'changelog/' \
+              'i18n/en/' \
+              | grep -E '\.(md|json)$' \
+              > changed-files.txt || true
           fi
 
           if [[ -s changed-files.txt ]]; then
