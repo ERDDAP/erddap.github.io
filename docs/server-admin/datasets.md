@@ -945,6 +945,7 @@ The types of datasets fall into two categories. ([Why?](#why-just-two-basic-data
         *   [EDDTableFromColumnarAsciiFiles](#eddtablefromcolumnarasciifiles) aggregates data from tabular ASCII data files with fixed-width data columns.
         *   [EDDTableFromDapSequence](#eddtablefromdapsequence) handles tabular data from DAP sequence servers.
         *   [EDDTableFromDatabase](#eddtablefromdatabase) handles tabular data from one database table.
+        *   [EDDTableFromDuckDB](#eddtablefromduckdb) handles tabular data that DuckDB can read, e.g., Parquet, CSV, or JSON files, locally or in S3.
         *   [EDDTableFromEDDGrid](#eddtablefromeddgrid) lets you create an EDDTable dataset from an EDDGrid dataset.
         *   [EDDTableFromErddap](#eddfromerddap) handles tabular data from a remote ERDDAP.
         *   [EDDTableFromFileNames](#eddtablefromfilenames) creates a dataset from information about a group of files in the server's file system, but it doesn't serve data from within the files.
@@ -2592,6 +2593,85 @@ See [Tomcat DataSource information](https://tomcat.apache.org/tomcat-7.0-doc/jnd
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;See [Database DataTypes](#database-datatype).  
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For [database date and timestamp columns](#database-date-time-data), set dataType=double and  
 >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;units=seconds since 1970-01-01T00:00:00Z -->  
+>&nbsp;&nbsp;&lt;/dataset>  
+
+### EDDTableFromDuckDB {#eddtablefromduckdb}
+[**EDDTableFromDuckDB**](#eddtablefromduckdb) handles tabular data that [DuckDB](https://duckdb.org/) can read, e.g., one or more Parquet, CSV, or JSON files, locally or in an S3 bucket, including [hive-partitioned](https://duckdb.org/docs/stable/data/partitioning/hive_partitioning) collections of files.
+
+DuckDB runs inside ERDDAP™ (via the DuckDB Java library, which is included in ERDDAP™), so you don't need to install anything else. This class is a subclass of [EDDTableFromDatabase](#eddtablefromdatabase), so much of that information also applies here, e.g., about [&lt;dataType>s](#database-datatype) and [date and time data](#database-date-time-data).
+
+#### How EDDTableFromDuckDB Works {#how-eddtablefromduckdb-works}
+*   In &lt;source>, you specify a DuckDB table expression, i.e., anything that can follow FROM in a DuckDB SELECT statement, for example,  
+    `read_parquet('/data/myDataset/*.parquet', hive_partitioning = true)`  
+    or  
+    `read_csv('s3://my-bucket/myDataset/*.csv')`  
+    See DuckDB's documentation for [the file formats and options it supports](https://duckdb.org/docs/stable/data/overview).
+*   When the dataset is loaded, ERDDAP™ creates an in-memory DuckDB database for the dataset, runs the &lt;initSql> statements (if any), and creates a view of the &lt;source> called erddap\_source. It then checks that each [&lt;sourceName>](#sourcename) in the dataVariables is a column in the view. No data rows are read at this point.
+*   For each user request, ERDDAP™ converts the constraints to SQL (as for EDDTableFromDatabase) and sends the query to DuckDB, so DuckDB can use them to skip data it doesn't need to read (e.g., hive partitions and Parquet row groups that can't match), and only the matching rows are returned. Each request gets its own connection to the dataset's database, so requests are handled in parallel.
+*   When the dataset is reloaded or removed, ERDDAP™ closes the old database.
+
+#### &lt;initSql> {#initsql}
+&lt;initSql> holds a DuckDB SQL statement which ERDDAP™ runs when the dataset is loaded, before it creates the view of the &lt;source>. You can have 0 or more &lt;initSql> tags, and they are run in the order they appear. Common uses are:
+*   Setting options for reading files from S3, e.g.,  
+    `<initSql>SET s3_region = 'us-east-1'</initSql>`  
+    or creating a [DuckDB secret](https://duckdb.org/docs/stable/configuration/secrets_manager) with credentials for a private bucket. Note that anything you put in datasets.xml, including credentials, can be read by anyone who can read that file.
+*   [Limiting the memory and threads](#duckdb-memory-and-threads) that DuckDB uses for this dataset.
+*   Creating macros or tables that the &lt;source> uses.
+
+#### DuckDB Memory and Threads {#duckdb-memory-and-threads}
+*   By default, DuckDB lets each database use up to 80% of the computer's memory and all of its CPU cores. It only uses memory and threads when a query needs them: an idle database uses very little memory.
+*   Each EDDTableFromDuckDB dataset has its own database, and these limits apply separately to each one. DuckDB's memory is outside of Java's heap (-Xmx), so it is in addition to the memory you give to Java. If you have several large DuckDB datasets which may get large requests at the same time, consider setting lower limits for each dataset with &lt;initSql>, for example,  
+    `<initSql>SET memory_limit = '4GB'</initSql>`  
+    `<initSql>SET threads = 4</initSql>`  
+    If you set the memory limit too low, requests that need more memory (e.g., a large orderBy or distinct) may be slower or fail.
+*   When a query needs more memory than the limit, DuckDB writes temporary "spill" files to disk. ERDDAP™ puts these in a duckdb\_tmp\_\* directory in the dataset's cache directory (in *bigParentDirectory*/cache/). DuckDB creates the directory only when a query needs it and deletes it when the database is closed. If ERDDAP™ stops unexpectedly, an old duckdb\_tmp\_\* directory may be left behind; you can delete it when ERDDAP™ isn't running. To use a different location, use  
+    `<initSql>SET temp_directory = '/some/other/directory/'</initSql>`
+
+#### DuckDB Extensions and S3 {#duckdb-extensions-and-s3}
+*   To read files in S3 (or via http or https), DuckDB needs its httpfs extension. The first time a dataset reads from S3, DuckDB downloads the extension from the internet and installs it in its extension directory, which by default is ~/.duckdb/extensions/ in the home directory of the user that runs Tomcat.
+*   If the user that runs Tomcat doesn't have a home directory (as is often recommended for security), set the extension directory to a directory that user can write to, for example,  
+    `<initSql>SET extension_directory = '/erddapData/duckdbExtensions/'</initSql>`
+*   If your server can't reach the internet, install the extension yourself:
+    1.  On a computer with internet access, use DuckDB with the same version as the one in ERDDAP™ (see the duckdb\_jdbc .jar file in *tomcat*/webapps/erddap/WEB-INF/lib/) to run `INSTALL httpfs`. This puts the httpfs.duckdb\_extension file in *extensionDirectory*/v*version*/*platform*/ (e.g., v2.0.1/linux\_amd64/). The platform must match your server's.
+    2.  Copy that file to your server.
+    3.  Add &lt;initSql> tags which install and load it from that file:  
+        `<initSql>INSTALL '/erddapData/duckdbExtensions/httpfs.duckdb_extension'</initSql>`  
+        `<initSql>LOAD httpfs</initSql>`
+
+#### Java Native Access {#java-native-access}
+DuckDB is a native library. Recent versions of Java print a warning ("A restricted method in java.lang.System has been called") when it is loaded. The ERDDAP™ Docker image already avoids this. If you run ERDDAP™ in your own Tomcat, add  
+`--enable-native-access=ALL-UNNAMED`  
+to JAVA\_OPTS in *tomcat*/bin/setenv.sh .
+
+#### EDDTableFromDuckDB skeleton XML {#eddtablefromduckdb-skeleton-xml}
+>&nbsp;&nbsp;&lt;dataset type="EDDTableFromDuckDB" [datasetID](#datasetid)\="..." [active](#active)\="..." >  
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;source>...&lt;/source> &lt;!-- A DuckDB table expression, e.g.,  
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;read\_parquet('/data/myDataset/\*.parquet', hive\_partitioning = true).  
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;REQUIRED. -->  
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;initSql>](#initsql)...&lt;/initSql> &lt;!-- A DuckDB SQL statement to run when  
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the dataset is loaded, before the view of the source is created.  
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 or more. -->  
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;orderBy>...&lt;/orderBy>  &lt;!-- A comma-separated list of  
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[sourceName](#sourcename)s to be used in an ORDER BY clause, as for  
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[EDDTableFromDatabase](#eddtablefromdatabase-skeleton-xml). Default = "".  OPTIONAL. -->  
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;sourceCanOrderBy>](#sourcecanorderby)no|partial|yes(default)&lt;/sourceCanOrderBy>  
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- 0 or 1 -->  
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;sourceCanDoDistinct>](#sourcecandodistinct)no|partial|yes(default)&lt;/sourceCanDoDistinct>  
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- 0 or 1 -->  
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;sourceNeedsExpandedFP\_EQ>](#sourceneedsexpandedfp_eq)true(default)|false&lt;/sourceNeedsExpandedFP\_EQ>  
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;accessibleTo>](#accessibleto)...&lt;/accessibleTo> &lt;!-- 0 or 1 -->  
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;graphsAccessibleTo>](#graphsaccessibleto)auto|public&lt;/graphsAccessibleTo> &lt;!-- 0 or 1 -->  
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;reloadEveryNMinutes>](#reloadeverynminutes)...&lt;/reloadEveryNMinutes> &lt;!-- 0 or 1 -->  
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;defaultDataQuery>](#defaultdataquery)...&lt;/defaultDataQuery> &lt;!-- 0 or 1 -->  
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;defaultGraphQuery>](#defaultgraphquery)...&lt;/defaultGraphQuery> &lt;!-- 0 or 1 -->  
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;addVariablesWhere>](#addvariableswhere)...&lt;/addVariablesWhere> &lt;!-- 0 or 1 -->  
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;fgdcFile>](#fgdcfile)...&lt;/fgdcFile> &lt;!-- 0 or 1 -->  
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;iso19115File>](#iso19115file)...&lt;/iso19115File> &lt;!-- 0 or 1 -->  
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;onChange>](#onchange)...&lt;/onChange> &lt;!-- 0 or more -->  
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;addAttributes>](#global-attributes)...&lt;/addAttributes> &lt;!-- 0 or 1 -->  
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;dataVariable>](#datavariable)...&lt;/dataVariable> &lt;!-- 1 or more.  
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Each dataVariable MUST include a [&lt;dataType>](#datatype) tag.  
+>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Each [&lt;sourceName>](#sourcename) must be a column in the source. -->  
 >&nbsp;&nbsp;&lt;/dataset>  
 
 ### EDDTableFromEDDGrid {#eddtablefromeddgrid}
