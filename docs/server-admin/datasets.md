@@ -2606,6 +2606,9 @@ DuckDB runs inside ERDDAP™ (via the DuckDB Java library, which is included in 
     or  
     `read_csv('s3://my-bucket/myDataset/*.csv')`  
     See DuckDB's documentation for [the file formats and options it supports](https://duckdb.org/docs/stable/data/overview).
+*   For a more complex source, put a whole SELECT query in parentheses in &lt;source>, for example,  
+    `(SELECT *, temperature * 1.8 + 32 AS temperature_f FROM read_parquet('/data/myDataset/*.parquet'))`  
+    Or create a view with [&lt;initSql>](#initsql) and put the view's name in &lt;source>.
 *   When the dataset is loaded, ERDDAP™ creates an in-memory DuckDB database for the dataset, runs the &lt;initSql> statements (if any), and creates a view of the &lt;source> called erddap\_source. It then checks that each [&lt;sourceName>](#sourcename) in the dataVariables is a column in the view. No data rows are read at this point.
 *   For each user request, ERDDAP™ converts the constraints to SQL (as for EDDTableFromDatabase) and sends the query to DuckDB, so DuckDB can use them to skip data it doesn't need to read (e.g., hive partitions and Parquet row groups that can't match), and only the matching rows are returned. Each request gets its own connection to the dataset's database, so requests are handled in parallel.
 *   When the dataset is reloaded or removed, ERDDAP™ closes the old database.
@@ -2616,7 +2619,11 @@ DuckDB runs inside ERDDAP™ (via the DuckDB Java library, which is included in 
     `<initSql>SET s3_region = 'us-east-1'</initSql>`  
     or creating a [DuckDB secret](https://duckdb.org/docs/stable/configuration/secrets_manager) with credentials for a private bucket. Note that anything you put in datasets.xml, including credentials, can be read by anyone who can read that file.
 *   [Limiting the memory and threads](#duckdb-memory-and-threads) that DuckDB uses for this dataset.
-*   Creating macros or tables that the &lt;source> uses.
+*   Creating views, macros, or tables that the &lt;source> uses. For example, these create a view, and the dataset uses it:  
+    `<initSql>CREATE VIEW my_view AS SELECT * FROM read_parquet('/data/myDataset/*.parquet') WHERE quality_flag = 1</initSql>`  
+    `<source>my_view</source>`  
+    ERDDAP™ then creates its own view of the &lt;source>, i.e., `CREATE VIEW erddap_source AS SELECT * FROM my_view`.
+*   [Installing and loading DuckDB extensions](#duckdb-extensions-and-s3).
 
 #### DuckDB Memory and Threads {#duckdb-memory-and-threads}
 *   By default, DuckDB lets each database use up to 80% of the computer's memory and all of its CPU cores. It only uses memory and threads when a query needs them: an idle database uses very little memory.
@@ -2630,7 +2637,12 @@ DuckDB runs inside ERDDAP™ (via the DuckDB Java library, which is included in 
 #### DuckDB Extensions and S3 {#duckdb-extensions-and-s3}
 *   To read files in S3 (or via http or https), DuckDB needs its httpfs extension. The first time a dataset reads from S3, DuckDB downloads the extension from the internet and installs it in its extension directory, which by default is ~/.duckdb/extensions/ in the home directory of the user that runs Tomcat.
 *   If the user that runs Tomcat doesn't have a home directory (as is often recommended for security), set the extension directory to a directory that user can write to, for example,  
-    `<initSql>SET extension_directory = '/erddapData/duckdbExtensions/'</initSql>`
+    `<initSql>SET extension_directory = '/erddapData/duckdbExtensions/'</initSql>`  
+    In the ERDDAP™ Docker image, Tomcat runs as an unprivileged user but HOME is still /root, so DuckDB can't install extensions in its default directory. Set extension\_directory as above (e.g., to a directory in /erddapData, so installed extensions are kept with the rest of ERDDAP™'s data).
+*   You can install and load other DuckDB extensions, including [community extensions](https://duckdb.org/community_extensions/), with &lt;initSql>, for example,  
+    `<initSql>INSTALL h3 FROM community</initSql>`  
+    `<initSql>LOAD h3</initSql>`  
+    The extensions are then available to the &lt;source> and to views that you create in &lt;initSql>.
 *   If your server can't reach the internet, install the extension yourself:
     1.  On a computer with internet access, use DuckDB with the same version as the one in ERDDAP™ (see the duckdb\_jdbc .jar file in *tomcat*/webapps/erddap/WEB-INF/lib/) to run `INSTALL httpfs`. This puts the httpfs.duckdb\_extension file in *extensionDirectory*/v*version*/*platform*/ (e.g., v2.0.1/linux\_amd64/). The platform must match your server's.
     2.  Copy that file to your server.
