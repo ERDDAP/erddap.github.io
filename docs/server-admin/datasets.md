@@ -2617,7 +2617,7 @@ DuckDB runs inside ERDDAP™ (via the DuckDB Java library, which is included in 
 &lt;initSql> holds a DuckDB SQL statement which ERDDAP™ runs when the dataset is loaded, before it creates the view of the &lt;source>. You can have 0 or more &lt;initSql> tags, and they are run in the order they appear. Common uses are:
 *   Setting options for reading files from S3, e.g.,  
     `<initSql>SET s3_region = 'us-east-1'</initSql>`  
-    or creating a [DuckDB secret](https://duckdb.org/docs/stable/configuration/secrets_manager) with credentials for a private bucket. Note that anything you put in datasets.xml, including credentials, can be read by anyone who can read that file.
+    or creating a [DuckDB secret](https://duckdb.org/docs/stable/configuration/secrets_manager) with credentials for a private bucket. Note that anything you put directly in datasets.xml, including credentials, can be read by anyone who can read that file; as of ERDDAP™ 2.29.0, you can use environment variables via [StringSubstitutor](#varaibles-in-datasetsxml) to avoid storing credentials in datasets.xml.
 *   [Limiting the memory and threads](#duckdb-memory-and-threads) that DuckDB uses for this dataset.
 *   Creating views, macros, or tables that the &lt;source> uses. For example, these create a view, and the dataset uses it:  
     `<initSql>CREATE VIEW my_view AS SELECT * FROM read_parquet('/data/myDataset/*.parquet') WHERE quality_flag = 1</initSql>`  
